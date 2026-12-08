@@ -178,18 +178,20 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
           {partnerBadges.map((badge) => (
             <li>
               <div>
-                <p class="pH__label">{badge.label}</p>
+                <p class="pH__label"><span>{badge.label}</span></p>
                 <p class="pH__note">{badge.note}</p>
               </div>
-              <img
-                class="badge"
-                src={badge.src}
-                alt={badge.alt}
-                width={badge.width}
-                height={badge.height}
-                loading="eager"
-                decoding="sync"
-              />
+              <span class="pH__badge">
+                <img
+                  class:list={['badge', badge.label.startsWith('Microsoft') && 'badge--microsoft']}
+                  src={badge.src}
+                  alt={badge.alt}
+                  width={badge.width}
+                  height={badge.height}
+                  loading="eager"
+                  decoding="sync"
+                />
+              </span>
             </li>
           ))}
         </ul>

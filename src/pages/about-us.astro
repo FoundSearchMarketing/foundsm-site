@@ -1268,12 +1268,30 @@ const schema = {
       align-items: center;
     }
 
+    .values-layout .values-tabs__nav {
+      display: grid;
+      gap: 1.75rem;
+    }
+
     .values-layout .values-tabs__nav,
     .values-layout .values-tabs__panels,
     .values-layout .values-tabs__panel {
-      display: block;
       width: 100%;
       min-width: 0;
+    }
+
+    .values-layout .values-tabs__panels,
+    .values-layout .values-tabs__panel {
+      display: block;
+    }
+
+    .values-layout .values-tabs__tab-icon img {
+      opacity: 0.55;
+    }
+
+    .values-layout .values-tabs__tab.is-active .values-tabs__tab-icon img,
+    .values-layout .values-tabs__tab[aria-selected='true'] .values-tabs__tab-icon img {
+      opacity: 1;
     }
 
     .values-layout .values-tabs__panel[hidden] {

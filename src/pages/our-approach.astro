@@ -263,7 +263,7 @@ const schema = {
                       <MediaAsset
                         src={tab.media.src}
                         alt={tab.media.alt || tab.label || 'Partnership image'}
-                        loading="lazy"
+                        loading={isSelected ? 'eager' : 'lazy'}
                       />
                     </div>
                   )}

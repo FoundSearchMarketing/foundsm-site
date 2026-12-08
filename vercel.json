@@ -1742,6 +1742,11 @@
       "permanent": true
     },
     {
+      "source": "/services/marketing-analytics/data-visualization-dashboarding",
+      "destination": "/capabilities/data-analytics/reporting/",
+      "permanent": true
+    },
+    {
       "source": "/services/marketing-analytics/google-analytics-app-web",
       "destination": "/capabilities/data-intelligence/",
       "permanent": true
@@ -1960,6 +1965,11 @@
     {
       "source": "/services/marketing-analytics/",
       "destination": "/capabilities/data-intelligence/",
+      "permanent": true
+    },
+    {
+      "source": "/services/marketing-analytics/data-visualization-dashboarding/",
+      "destination": "/capabilities/data-analytics/reporting/",
       "permanent": true
     },
     {

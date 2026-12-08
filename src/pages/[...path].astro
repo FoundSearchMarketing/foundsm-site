@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BlockRenderer from '../components/blocks/BlockRenderer.astro';
+import LandingSections from '../components/LandingSections.astro';
 import CapabilityChildPage from '../components/capabilities/CapabilityChildPage.astro';
 import { usesCapabilityChildTemplate } from '../lib/capabilityChild';
 import { sanityClient, landingPageBySlugQuery, allLandingPagesQuery } from '../lib/sanity';
@@ -52,13 +52,10 @@ const seoDescription = page.seoDescription || '';
   schemaJson={page.schemaJson}
   hideNavigation={page.hideNavigation}
   hideFooter={page.hideFooter}
-  bodyClass={childTemplate ? 'site-2026' : undefined}
 >
   {childTemplate ? (
     <CapabilityChildPage page={page} path={path || ''} />
   ) : (
-    page.sections?.map((section: any) => (
-      <BlockRenderer section={section} />
-    ))
+    <LandingSections sections={page.sections} path={`/${path}/`} />
   )}
 </BaseLayout>

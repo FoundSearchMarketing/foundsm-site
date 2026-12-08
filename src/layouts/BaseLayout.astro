@@ -6,6 +6,7 @@ import { resolveSeo, type JsonLd } from '../lib/seo';
 import { enableThirdPartyScripts } from '../lib/thirdPartyScripts';
 import '../styles/global.css';
 import '../styles/site-2026.css';
+import '../styles/section-bands.css';
 
 interface Props {
   title?: string;
@@ -43,6 +44,14 @@ const {
   ...seoProps
 } = Astro.props;
 const seo = resolveSeo(Astro.url.pathname, seoProps);
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const skip2026Type = path === '/'
+  || path === '/ai/'
+  || path === '/capabilities/'
+  || path.startsWith('/insights/authors/')
+  || path.startsWith('/sanity-page-builder-demo/')
+  || path.startsWith('/events/lunch-and-learn/');
+const resolvedBodyClass = [bodyClass, skip2026Type ? '' : 'site-2026'].filter(Boolean).join(' ');
 ---
 
 <!DOCTYPE html>
@@ -90,7 +99,7 @@ const seo = resolveSeo(Astro.url.pathname, seoProps);
   })();
   </script>
 </head>
-<body class={bodyClass}>
+<body class={resolvedBodyClass}>
   <!-- Google Tag Manager (noscript) -->
   {enableThirdPartyScripts && (
     <noscript><iframe src="https://sst.foundsm.com/ns.html?id=GTM-PG7TGGG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

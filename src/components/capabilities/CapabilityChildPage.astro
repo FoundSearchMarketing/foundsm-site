@@ -77,11 +77,14 @@ const talk = cta?.title
 
 const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   link?.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+
+const gridTone = (index: number) => (index % 2 === 0 ? 'white' : 'mint');
+const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
 ---
 
 <div class="home2 capability-child">
   {hero?.title && (
-    <section class="capability-child__hero" aria-labelledby="capability-child-hero-title">
+    <section class="capability-child__hero s26-band s26-band--white" aria-labelledby="capability-child-hero-title">
       <div class="home2-shell">
         <nav class="capability-child__crumbs" aria-label="Breadcrumb">
           <ol>
@@ -123,7 +126,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   )}
 
   {band?.lead && (
-    <section class="capability-child__band dark-band" aria-label={band.lead}>
+    <section class="capability-child__band s26-band s26-band--ink" aria-label={band.lead}>
       <div class="home2-shell capability-child__band-grid">
         <p class="capability-child__band-lead">{band.lead}</p>
         <div class="capability-child__band-aside">
@@ -137,7 +140,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   )}
 
   {run?.title && (
-    <section class="home2-section capability-child__run" id={RUN_ANCHOR} aria-labelledby="capability-child-run-title">
+    <section class="home2-section capability-child__run s26-band s26-band--mint" id={RUN_ANCHOR} aria-labelledby="capability-child-run-title">
       <div class="home2-shell">
         <div class="wwr-head">
           <div class="home2-head">
@@ -161,7 +164,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   )}
 
   {partners?.title && (
-    <section class="pH" aria-labelledby="capability-child-partners-title">
+    <section class="pH s26-band s26-band--gray" aria-labelledby="capability-child-partners-title">
       <div class="home2-shell pH__intro">
         {partners.eyebrow && <p class="home2-eyebrow">{partners.eyebrow}</p>}
         <div class="pH__split">
@@ -200,7 +203,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
     if (!grid.title && cards.length === 0) return null;
     const titleId = `capability-child-grid-${grid._key || 'cards'}`;
     return (
-      <section class="home2-section home2-section--paper" aria-labelledby={grid.title ? titleId : undefined}>
+      <section class={`home2-section home2-section--paper s26-band s26-band--${gridTone(grids.indexOf(grid))}`} aria-labelledby={grid.title ? titleId : undefined}>
         <div class="home2-shell">
           {grid.title && (
             <div class="home2-head capability-child__grid-title">
@@ -230,7 +233,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   })}
 
   {place.related.cards.length > 0 && (
-    <section class="home2-section" aria-labelledby="capability-child-related-title">
+    <section class={`home2-section s26-band s26-band--${relatedTone}`} aria-labelledby="capability-child-related-title">
       <div class="home2-shell">
         <div class="capability-child__relhead">
           <div class="home2-head">
@@ -244,7 +247,7 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
             const line = card.kind === 'sibling' ? heroTitleBySlug.get(card.slug) : card.description;
             const kicker = card.kind === 'parent' ? card.kicker : '';
             return (
-              <li class:list={['cap-sib', { 'cap-sib--parent': card.kind === 'parent' }]}>
+              <li class:list={['cap-sib', { 'cap-sib--parent s26-on-dark': card.kind === 'parent' }]}>
                 {kicker && <p class="cap-sib__kicker">{kicker}</p>}
                 <h3><a href={card.href}>{card.label}</a></h3>
                 {line && <p>{line}</p>}
@@ -257,5 +260,9 @@ const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
     </section>
   )}
 
-  {talk && <HomeTalk talk={talk} />}
+  {talk && (
+    <div class="s26-band s26-band--ink">
+      <HomeTalk talk={talk} />
+    </div>
+  )}
 </div>

@@ -68,13 +68,13 @@
 
 .capability-child__hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  gap: 2.5rem;
+  align-items: start;
 }
 
 .capability-child__hero-grid--solo {
-  grid-template-columns: minmax(0, 40rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .capability-child__hero-copy {
@@ -136,13 +136,16 @@
   align-items: start;
 }
 
-.capability-child__band-lead {
+.capability-child__band-lead,
+body.site-2026 main .capability-child__band-lead {
   margin: 0;
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.29;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 .capability-child__band-aside {
@@ -191,7 +194,7 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 3rem;
-  align-items: end;
+  align-items: start;
 }
 
 .wwr-head .home2-head {
@@ -271,7 +274,7 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: stretch;
+  align-items: start;
 }
 
 .pH__head {

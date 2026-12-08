@@ -88,7 +88,7 @@ const schema = {
   bodyClass="about-page-modern"
 >
   <article class="about-modern">
-    <section class="about-hero" aria-labelledby="about-hero-heading">
+    <section class="about-hero s26-band s26-band--white" aria-labelledby="about-hero-heading">
       <div class:list={['about-shell about-hero__grid', { 'about-hero__grid--text-only': !heroImage }]}>
         <div class="about-hero__copy">
           <h1 id="about-hero-heading">{page.hero.heading}</h1>
@@ -109,7 +109,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-who" aria-labelledby="about-who-heading">
+    <section class="about-who s26-band s26-band--gray" aria-labelledby="about-who-heading">
       <div class="about-shell about-who__intro fade-in-up">
         {page.who.eyebrow && <p class="about-eyebrow">{page.who.eyebrow}</p>}
         <h2 id="about-who-heading">{page.who.heading}</h2>
@@ -153,7 +153,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-mission" aria-labelledby="about-mission-heading">
+    <section class="about-mission s26-band s26-band--mint" aria-labelledby="about-mission-heading">
       <div class="about-shell">
         <div class="about-section-heading about-section-heading--center fade-in-up">
           {page.mission.eyebrow && <p class="about-eyebrow">{page.mission.eyebrow}</p>}
@@ -179,45 +179,46 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-values" aria-labelledby="about-values-heading" data-about-values-tabs>
-      <div class="about-shell">
-        <div class="values-tabs">
-          <div class="values-tabs__nav fade-in-up">
-            <h2 id="about-values-heading">{page.values.heading}</h2>
-            <div class="values-tabs__tablist" role="tablist" aria-label="FoundSM values">
-              {values.map((value, index) => (
-                <button
-                  class:list={['values-tabs__tab', { 'is-active': index === 0 }]}
-                  type="button"
-                  id={`about-values-tab-${value.id}`}
-                  role="tab"
-                  aria-selected={index === 0 ? 'true' : 'false'}
-                  aria-controls={`about-values-panel-${value.id}`}
-                  tabindex={index === 0 ? undefined : '-1'}
-                >
-                  <span class="values-tabs__tab-bar" aria-hidden="true"></span>
-                  <span class="values-tabs__tab-icon" aria-hidden="true">
-                    {value.iconSrc && <img src={value.iconSrc} alt={`${value.title} icon`} width="50" height="50" loading="lazy" />}
-                  </span>
-                  <span>{value.title}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div class="values-tabs__panels fade-in-up">
+    <section class="about-values s26-band s26-band--ink" aria-labelledby="about-values-heading" data-about-values-tabs>
+      <div class="about-shell values-layout">
+        <div class="values-tabs__nav fade-in-up">
+          <h2 id="about-values-heading">{page.values.heading}</h2>
+          <div class="values-tabs__tablist" role="tablist" aria-label="FoundSM values">
             {values.map((value, index) => (
-              <div
-                class:list={['values-tabs__panel', { 'is-active': index === 0 }]}
-                id={`about-values-panel-${value.id}`}
-                role="tabpanel"
-                aria-labelledby={`about-values-tab-${value.id}`}
-                hidden={index !== 0}
+              <button
+                class:list={['values-tabs__tab', { 'is-active': index === 0 }]}
+                type="button"
+                id={`about-values-tab-${value.id}`}
+                role="tab"
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`about-values-panel-${value.id}`}
+                tabindex={index === 0 ? undefined : '-1'}
               >
+                <span class="values-tabs__tab-bar" aria-hidden="true"></span>
+                <span class="values-tabs__tab-icon" aria-hidden="true">
+                  {value.iconSrc && <img src={value.iconSrc} alt={`${value.title} icon`} width="50" height="50" loading="lazy" />}
+                </span>
+                <span>{value.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="values-tabs__panels fade-in-up">
+          {values.map((value, index) => (
+            <div
+              class:list={['values-tabs__panel', { 'is-active': index === 0 }]}
+              id={`about-values-panel-${value.id}`}
+              role="tabpanel"
+              aria-labelledby={`about-values-tab-${value.id}`}
+              hidden={index !== 0}
+            >
+              <div class="values-card s26-on-dark">
                 <div class="values-tabs__panel-copy">
+                  <span class="values-count">{String(index + 1).padStart(2, '0')} / {String(values.length).padStart(2, '0')}</span>
                   <h3>{value.title}</h3>
                   <div set:html={aboutRichHtml(value.body)} />
-                  <a class="about-link" href="/contact-us/">Let's Talk</a>
+                  <a class="btn btn--primary" href="/contact-us/">Let's Talk</a>
                 </div>
                 {value.media && (
                   <div class="values-tabs__panel-media">
@@ -231,13 +232,13 @@ const schema = {
                   </div>
                 )}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="about-approach" aria-labelledby="about-approach-heading">
+    <section class="about-approach s26-band s26-band--white" aria-labelledby="about-approach-heading">
       <div class:list={['about-shell about-split', { 'about-split--text-only': !approachImage }]}>
         {approachMedia && (
           <div class="about-split__media fade-in-up">
@@ -260,7 +261,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-team" aria-labelledby="about-team-heading">
+    <section class="about-team s26-band s26-band--gray" aria-labelledby="about-team-heading">
       <div class:list={['about-shell about-team__grid', { 'about-team__grid--text-only': !teamMedia }]}>
         <div class="about-team__copy fade-in-up">
           <h2 id="about-team-heading">{page.team.heading}</h2>
@@ -284,7 +285,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-careers" id="careers" aria-labelledby="about-careers-heading">
+    <section class="about-careers s26-band s26-band--mint" id="careers" aria-labelledby="about-careers-heading">
       <div class="about-shell about-careers__inner fade-in-up">
         <p class="about-eyebrow">Careers</p>
         <h2 id="about-careers-heading">Open Positions</h2>
@@ -1257,6 +1258,159 @@ const schema = {
       .credential-card__media {
         width: 5rem;
         height: 5rem;
+      }
+    }
+
+    .values-layout {
+      display: grid;
+      grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .values-layout .values-tabs__nav {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .values-layout .values-tabs__nav,
+    .values-layout .values-tabs__panels,
+    .values-layout .values-tabs__panel {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .values-layout .values-tabs__panels,
+    .values-layout .values-tabs__panel {
+      display: block;
+    }
+
+    .values-layout .values-tabs__tab-icon img {
+      opacity: 0.75;
+    }
+
+    .values-layout .values-tabs__tab.is-active .values-tabs__tab-icon img,
+    .values-layout .values-tabs__tab[aria-selected='true'] .values-tabs__tab-icon img {
+      opacity: 1;
+    }
+
+    .values-layout .values-tabs__panel[hidden] {
+      display: none;
+    }
+
+    .values-layout .values-tabs__tablist {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .values-layout .values-tabs__tab {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1rem 1.25rem;
+      border: 0;
+      border-left: 4px solid rgba(255, 255, 255, 0.18);
+      border-radius: 0.875rem;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.125rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .values-layout .values-tabs__tab[aria-selected='true'],
+    .values-layout .values-tabs__tab.is-active {
+      border-left-color: #8bc53f;
+      color: #fff;
+    }
+
+    .values-layout .values-tabs__tab-bar {
+      display: none;
+    }
+
+    .values-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(12rem, 21.25rem);
+      align-items: stretch;
+      min-height: 30rem;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      background: #2e2a2b;
+    }
+
+    .values-card .values-tabs__panel-copy {
+      align-self: start;
+      align-content: start;
+      justify-items: start;
+      padding: 2.5rem 2rem 2.5rem 2.5rem;
+    }
+
+    body.site-2026 main .values-card .values-count {
+      display: block;
+      margin: 0 0 0.35rem;
+      color: #8dc63f !important;
+      font-family: 'Archivo', sans-serif !important;
+      font-size: 0.9375rem !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.1em;
+      line-height: 1.2 !important;
+    }
+
+    .values-card h3,
+    .values-card p {
+      color: #fff !important;
+    }
+
+    .values-card .btn {
+      margin-top: 0.5rem;
+    }
+
+    .values-card .values-tabs__panel-media,
+    .values-card .values-tabs__panel-media :global(img),
+    .values-card .values-tabs__panel-media :global(.media-asset) {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    @media (max-width: 900px) {
+      .values-layout {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        align-items: start;
+      }
+
+      .values-layout .values-tabs__tablist {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .values-layout .values-tabs__tab {
+        border-left: 0;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.18);
+        border-radius: 0.625rem 0.625rem 0 0;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+      }
+
+      .values-layout .values-tabs__tab[aria-selected='true'],
+      .values-layout .values-tabs__tab.is-active {
+        border-bottom-color: #8bc53f;
+      }
+
+      .values-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .values-card .values-tabs__panel-media {
+        order: -1;
+        height: 18.75rem;
+      }
+
+      .values-card .values-tabs__panel-copy {
+        padding: 2rem 1.625rem 2.25rem;
       }
     }
   </style>

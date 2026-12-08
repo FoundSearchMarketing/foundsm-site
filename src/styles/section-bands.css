@@ -58,13 +58,7 @@ section.s26-band--mint {
 
 .s26-band--mint::before,
 section.s26-band--mint::before {
-  content: '' !important;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: url('/images/pages/our-approach/streets-light.svg') center / cover no-repeat;
-  opacity: 0.22;
-  pointer-events: none;
+  content: none !important;
 }
 
 .s26-band--ink,
@@ -89,17 +83,49 @@ section.s26-band .hero__bg-image {
   display: none;
 }
 
-.s26-band--white :is(h1, h2, h3, h4, p, li),
-.s26-band--gray :is(h1, h2, h3, h4, p, li),
-.s26-band--mint :is(h1, h2, h3, h4, p, li),
-section.s26-band--white :is(h1, h2, h3, h4, p, li),
-section.s26-band--gray :is(h1, h2, h3, h4, p, li),
-section.s26-band--mint :is(h1, h2, h3, h4, p, li) {
+.s26-band--white :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)),
+.s26-band--gray :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)),
+.s26-band--mint :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)),
+section.s26-band--white :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)),
+section.s26-band--gray :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)),
+section.s26-band--mint :is(h1, h2, h3, h4, p, li):not(:where(.s26-on-dark, .s26-on-dark *)) {
   color: #231f20 !important;
 }
 
 .s26-band--ink :is(h1, h2, h3, h4, p, li, label, blockquote, summary),
 section.s26-band--ink :is(h1, h2, h3, h4, p, li, label, blockquote, summary) {
+  color: #fff !important;
+}
+
+/* Dark cards inside a light band keep their own white type.
+   Mark the card `.s26-on-dark`. Section-level dark themes are not included:
+   the band replaces those section backgrounds, so their type stays with the band. */
+section.s26-band .s26-on-dark :is(h1, h2, h3, h4, p, li, summary, blockquote) {
+  color: var(--color-white, #fff) !important;
+}
+
+section.s26-band .approach-partnerships__tab {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+section.s26-band .approach-partnerships__tab[aria-selected='true'] {
+  color: #fff !important;
+}
+
+body.site-2026 main .values-card .values-count {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: #8dc63f !important;
+  font-family: 'Archivo', sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.1em;
+  line-height: 1.2 !important;
+}
+
+body.site-2026 main .approach-partnerships__panel h3 {
+  font-size: var(--approach-h3-size, 2.5rem) !important;
+  line-height: var(--approach-h3-line-height, 1.1) !important;
   color: #fff !important;
 }
 
@@ -149,8 +175,51 @@ body.site-2026 main h4 {
   line-height: 1.1 !important;
 }
 
+body.site-2026 main section.s26-band {
+  margin-block: 0 !important;
+  padding-block: clamp(3.25rem, 6vw, 5.5rem) !important;
+}
+
+@media (min-width: 1025px) {
+  body.site-2026 main section.paid-media-work.s26-band {
+    padding-bottom: 0 !important;
+  }
+
+  body.site-2026 main .paid-media-work__inner {
+    align-items: end !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  body.site-2026 main .approach-hero__grid {
+    grid-template-columns: minmax(0, 58rem) minmax(16rem, 1fr) !important;
+    gap: 2.5rem !important;
+  }
+}
+
+body.site-2026 main .s26-band :is(
+  .approach-hero__grid,
+  .approach-intro__grid,
+  .about-split,
+  .about-team__grid,
+  .about-who__grid,
+  .paid-media-hero__inner
+) {
+  align-items: start !important;
+}
+
+body.site-2026 main .s26-band :is(h1, h2) {
+  max-width: none !important;
+  max-inline-size: none !important;
+}
+
+body.site-2026 main .approach-hero__copy {
+  max-inline-size: none !important;
+}
+
 body.site-2026 main [class*='eyebrow'] {
-  margin: 0;
+  margin-top: 0 !important;
+  margin-bottom: 1.25rem !important;
   color: #8dc63f !important;
   font-family: 'Poppins', sans-serif !important;
   font-size: 0.8125rem !important;
@@ -173,15 +242,49 @@ body.site-2026 main button {
   font-family: 'Poppins', sans-serif !important;
 }
 
+body.site-2026 main .s26-band--mint [class*='eyebrow'],
+body.site-2026 main section.s26-band--mint [class*='eyebrow'] {
+  color: #3d6b12 !important;
+}
+
+body.site-2026 main .approach-callout__grid {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 1.5rem !important;
+}
+
+body.site-2026 main .approach-callout h2 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.35rem, 2.4vw, 2rem) !important;
+  font-stretch: 100% !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  max-width: 46rem !important;
+}
+
+body.site-2026 main .approach-callout__action {
+  justify-content: flex-start !important;
+}
+
 /* One background per section. Patterned or gray/ink insets flatten into the section field. */
-.s26-band :is(.paid-media-tabs__inner, .pc-tabs__inner, .feature-tabs__inner, .values-tabs) {
+.s26-band :is(.paid-media-tabs__inner, .pc-tabs__inner, .feature-tabs__inner) {
   background: transparent !important;
   background-image: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-.s26-band :is(.paid-media-tabs__inner, .pc-tabs__inner, .feature-tabs__inner, .values-tabs)::before {
+/* Ecosystem tabs are a dark card on the band, same as the partnerships panel. */
+.s26-band .feature-tabs--ecosystem .feature-tabs__inner {
+  background: #1a1a1a !important;
+  border-radius: 2.5rem !important;
+  color: #fff;
+}
+
+.s26-band :is(.paid-media-tabs__inner, .pc-tabs__inner, .feature-tabs__inner)::before {
   content: none !important;
 }
 
@@ -210,34 +313,45 @@ section.s26-band .btn--primary {
 }
 
 .s26-loop h2 {
-  max-width: 16ch;
   margin: 0 0 1.25rem;
 }
 
 .s26-loop ol {
   list-style: none;
-  margin: 0;
+  margin: 2.75rem 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1.25rem 1.5rem;
+  gap: 1.5rem 1.75rem;
 }
 
 .s26-loop li {
   border-top: 2px solid #231f20;
-  padding-top: 0.75rem;
+  padding-top: 1rem;
+}
+
+.s26-loop .s26-loop__title {
+  display: flex !important;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin: 0 0 0.5rem;
 }
 
 .s26-loop b {
-  display: block;
+  display: inline;
   color: #8dc63f;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 900;
+  font-stretch: 82%;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .s26-loop h3 {
-  margin: 0.35rem 0;
-  font-size: 1.35rem;
+  display: inline;
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
 }
 
 .s26-loop p {

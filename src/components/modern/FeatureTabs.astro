@@ -45,7 +45,7 @@ const sectionClasses = [
       </div>
     )}
 
-    <div class="feature-tabs__inner" data-feature-tabs data-feature-tabs-auto-rotate={autoRotate ? 'true' : 'false'}>
+    <div class:list={['feature-tabs__inner', layoutPreset === 'ecosystem' && 's26-on-dark']} data-feature-tabs data-feature-tabs-auto-rotate={autoRotate ? 'true' : 'false'}>
       <div class="feature-tabs__nav" role="tablist" aria-label={title ?? 'Feature tabs'}>
         {tabs.map((tab, index) => {
           const tabId = `${idPrefix}-tab-${index + 1}`;

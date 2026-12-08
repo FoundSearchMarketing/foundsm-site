@@ -100,8 +100,10 @@ const schema = {
         <ol>
           {homeV2Content.loop.stages.map((stage) => (
             <li>
-              <b>{stage.number}</b>
-              <h3>{stage.title}</h3>
+              <div class="s26-loop__title">
+                <b>{stage.number}</b>
+                <h3>{stage.title}</h3>
+              </div>
               <p>{stage.body}</p>
             </li>
           ))}
@@ -215,7 +217,7 @@ const schema = {
           <div class="approach-section-header__body" set:html={richHtml(page.partnerships.body)} />
         </div>
 
-        <div class="approach-partnerships__tabs" data-approach-tabs>
+        <div class="approach-partnerships__tabs s26-on-dark" data-approach-tabs>
           <div class="approach-partnerships__tablist" role="tablist" aria-label="Partnership benefits">
             {partnershipTabs.map((tab, index) => {
               const isSelected = index === 0;
@@ -900,7 +902,7 @@ const schema = {
       padding: 0 1.25rem 0 1.5625rem;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.55);
       font-family: var(--font-body);
       font-size: var(--approach-control-size);
       font-weight: 700;

@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingSections from '../components/LandingSections.astro';
-import BlockRenderer from '../components/blocks/BlockRenderer.astro';
+import CapabilityChildPage from '../components/capabilities/CapabilityChildPage.astro';
+import { usesCapabilityChildTemplate } from '../lib/capabilityChild';
 import { sanityClient, landingPageBySlugQuery, allLandingPagesQuery } from '../lib/sanity';
 
 // Renders landingPage documents whose slug is a nested site path
@@ -25,13 +26,13 @@ export async function getStaticPaths() {
 }
 
 const { path } = Astro.params;
-const leaveUnstyled = path === 'capabilities/paid-media/paid-search';
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: path });
 
 if (!page) {
   return Astro.redirect('/404');
 }
 
+const childTemplate = usesCapabilityChildTemplate(path);
 const seoTitle = page.seoTitle || page.title;
 const seoDescription = page.seoDescription || '';
 ---
@@ -52,9 +53,9 @@ const seoDescription = page.seoDescription || '';
   hideNavigation={page.hideNavigation}
   hideFooter={page.hideFooter}
 >
-  {leaveUnstyled ? page.sections?.map((section: any) => (
-    <BlockRenderer section={section} />
-  )) : (
+  {childTemplate ? (
+    <CapabilityChildPage page={page} path={path || ''} />
+  ) : (
     <LandingSections sections={page.sections} path={`/${path}/`} />
   )}
 </BaseLayout>

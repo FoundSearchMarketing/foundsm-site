@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardGrid from '../../components/modern/CardGrid.astro';
+import AccordionBlock from '../../components/blocks/AccordionBlock.astro';
+import FeatureTabs from '../../components/modern/FeatureTabs.astro';
+import LogoMarquee from '../../components/modern/LogoMarquee.astro';
+import CtaPanel from '../../components/modern/CtaPanel.astro';
+import { defaultApproachPageData } from '../../lib/morePageData';
+import { richHtml, richText } from '../../lib/fixedPageRender';
+
+const page = defaultApproachPageData;
+const advantageIcons = [
+  '/images/pages/our-approach/icon-difference-1.svg',
+  '/images/pages/our-approach/icon-difference-2.svg',
+  '/images/pages/our-approach/icon-difference-3.svg',
+  '/images/pages/our-approach/icon-difference-4.svg',
+  '/images/pages/our-approach/icon-difference-5.svg',
+  '/images/pages/our-approach/icon-difference-6.svg',
+  '/images/pages/our-approach/icon-difference-7.svg',
+  '/images/pages/our-approach/icon-difference-8.svg',
+];
+const partnerBadges = [
+  '/images/pages/our-approach/google-marketing-platform-badge.svg',
+  '/images/pages/our-approach/microsoft-badge-2026.svg',
+  '/images/pages/our-approach/google-partner-badge.svg',
+  '/images/pages/our-approach/meta-badge.svg',
+  '/images/pages/our-approach/onetrust-privacy-professional.png',
+];
+const advantageCards = page.advantages.items.map((item, index) => ({
+  title: item.title,
+  body: richText(item.body),
+  bodyHtml: richHtml(item.body),
+  icon: advantageIcons[index],
+}));
+const partnerCards = page.partnerships.tabs.map((tab, index) => ({
+  title: tab.label,
+  body: richText(tab.body),
+  bodyHtml: richHtml(tab.body),
+  icon: partnerBadges[index],
+  image: partnerBadges[index],
+  imageAlt: tab.imageAlt || tab.label,
+}));
+const partnerLogos = page.partnerships.tabs.map((tab, index) => ({
+  src: partnerBadges[index],
+  alt: tab.imageAlt || tab.label,
+}));
+const intro = richText(page.partnerships.body);
+---
+
+<BaseLayout title="Layout options (mockup only)" description="Mockups for Eight Key Advantages and partnerships. Not a live page." robots="noindex, nofollow">
+  <main>
+    <article id="advantages-a">
+      <p class="mock-label">Option A. Four-column icon cards.</p>
+      <div class="s26-band s26-band--white">
+        <CardGrid eyebrow={page.advantages.eyebrow} title={page.advantages.heading} subtitle={richText(page.advantages.body)} cards={advantageCards} columns={4} variant="icon" theme="light" pattern={false} />
+      </div>
+    </article>
+
+    <article id="advantages-b">
+      <p class="mock-label">Option B. Heading and intro on the left, eight items on the right.</p>
+      <div class="s26-band s26-band--white">
+        <AccordionBlock eyebrow={page.advantages.eyebrow} title={page.advantages.heading} body={page.advantages.body} items={page.advantages.items.map((item, index) => ({ title: item.title, body: item.body, icon: advantageIcons[index] }))} theme="light" layoutPreset="twoColumn" pattern={false} />
+      </div>
+    </article>
+
+    <article id="advantages-c">
+      <p class="mock-label">Option C. Two-column numbered cards.</p>
+      <div class="s26-band s26-band--white">
+        <CardGrid eyebrow={page.advantages.eyebrow} title={page.advantages.heading} subtitle={richText(page.advantages.body)} cards={advantageCards} columns={2} variant="numbered" theme="light" pattern={false} />
+      </div>
+    </article>
+
+    <article id="partners-a">
+      <p class="mock-label">Partners A. Icon cards for the five partnerships.</p>
+      <div class="s26-band s26-band--ink">
+        <CardGrid eyebrow={page.partnerships.eyebrow} title={page.partnerships.headingLines.join(' ')} subtitle={intro} cards={partnerCards} columns={4} variant="icon" theme="dark" pattern={false} />
+      </div>
+    </article>
+
+    <article id="partners-b">
+      <p class="mock-label">Partners B. Approved tabs, with the partner badge in the panel.</p>
+      <div class="s26-band s26-band--ink">
+        <FeatureTabs eyebrow={page.partnerships.eyebrow} title={page.partnerships.headingLines.join(' ')} subtitle={intro} tabs={partnerCards} idPrefix="partner-options" theme="muted" layoutPreset="ecosystem" />
+      </div>
+    </article>
+
+    <article id="partners-c">
+      <p class="mock-label">Partners C. Logo strip, one intro sentence, then the callout on its own.</p>
+      <div class="s26-band s26-band--ink">
+        <LogoMarquee title={page.partnerships.headingLines.join(' ')} logos={partnerLogos} theme="light" logoStyle="color" logoSize="default" />
+        <p class="mock-intro">{intro} <a href="/our-approach/#partnerships">See our partnerships</a></p>
+      </div>
+      <div class="s26-band s26-band--gray">
+        <CtaPanel title={page.partnerships.ctaHeadingLines.join(' ')} ctaLabel={page.partnerships.cta.label} ctaHref={page.partnerships.cta.href} theme="light" align="split" />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .mock-label {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: #231f20;
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .mock-intro {
+    width: min(100% - 3rem, 72rem);
+    margin: 0 auto 2rem;
+    color: #fff;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .mock-intro a {
+    color: #8dc63f;
+  }
+</style>

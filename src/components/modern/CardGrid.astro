@@ -15,6 +15,7 @@ interface CardItem {
 }
 
 interface Props {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   cards: CardItem[];
@@ -29,6 +30,7 @@ interface Props {
 }
 
 const {
+  eyebrow,
   title,
   subtitle,
   cards,
@@ -57,6 +59,7 @@ const sectionClasses = [
   <div class="card-grid-section__inner">
     {(title || subtitle) && (
       <div class="card-grid-section__header">
+        {eyebrow && <p class="card-grid-section__eyebrow">{eyebrow}</p>}
         {title && <h2 id={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-heading`}>{title}</h2>}
         {subtitle && <p>{subtitle}</p>}
       </div>

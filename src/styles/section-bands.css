@@ -258,10 +258,11 @@ body.site-2026 main section.s26-band--ink [class*='eyebrow'] {
 }
 
 body.site-2026 main .approach-callout__grid {
-  display: flex !important;
-  flex-direction: column;
-  align-items: flex-start !important;
-  gap: 1.5rem !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 2rem !important;
+  padding-inline: 0 !important;
 }
 
 body.site-2026 main .approach-callout h2 {
@@ -272,7 +273,19 @@ body.site-2026 main .approach-callout h2 {
   line-height: 1.45 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  max-width: 46rem !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+}
+
+/* A black button never sits on a black or dark section. Light cards inside a dark band keep a dark button. */
+body.site-2026 :is(.s26-band--ink, .dark-band, .home2-section--dark, .modern-cta--dark) :is(a.btn--dark, .btn--dark) {
+  background: #8dc63f !important;
+  color: #231f20 !important;
+}
+
+body.site-2026 :is(.s26-band--ink, .dark-band, .home2-section--dark) :is(.form-landing__form-card, .webinar-form-card, .modern-card) :is(a.btn--dark, .btn--dark) {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
 }
 
 body.site-2026 main .approach-callout__action {

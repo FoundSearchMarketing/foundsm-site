@@ -23,6 +23,15 @@
   --stylesheet-revision: "2026-08-26a";
 
   /* Colors */
+  /* Section fields. Green is the homepage paper tint (--h2-paper). Gray and
+     ink match the homepage too. Every mint band reads this green. */
+  --section-green: #eef1ec;
+  --section-gray: #f2f3f2;
+  --section-ink: #231f20;
+  /* Eyebrows. #3d7a1b on --section-green is 4.61:1, which clears AA for the
+     13px eyebrow. Bright green stays on black. */
+  --eyebrow-on-light: #3d7a1b;
+  --eyebrow-on-dark: #8dc63f;
   --color-primary: #8DC63F;
   --color-primary-hover: #B9DC89;
   --color-dark: #1A1A1A;

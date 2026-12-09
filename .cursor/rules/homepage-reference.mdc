@@ -1,0 +1,8 @@
+---
+description: Homepage is the FoundSM design reference for section colors and type
+alwaysApply: true
+---
+
+The homepage is the design reference. Match its section green (`--section-green`, `#eef1ec`), gray (`--section-gray`), and black (`--section-ink`), and its eyebrow, type, padding, gap, buttons, and cards. Change other pages to match the homepage.
+
+Eyebrows are `--eyebrow-on-light` (`#3d7a1b`) on white, gray, and green, and `--eyebrow-on-dark` (`#8dc63f`) on black.

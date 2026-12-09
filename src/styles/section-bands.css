@@ -1,6 +1,7 @@
 /*
   Approved section rhythm for the remaining pages.
-  White #ffffff, one gray #f2f3f2, light green #e7f4d4, and plain ink #231f20.
+  White #ffffff, gray var(--section-gray), green var(--section-green)
+  (the homepage paper tint), and ink var(--section-ink).
   Patterns sit only on gray and light green. White and ink are solid.
 */
 
@@ -32,7 +33,7 @@ section.s26-band--white {
 
 .s26-band--gray,
 section.s26-band--gray {
-  background-color: #f2f3f2 !important;
+  background-color: var(--section-gray) !important;
   background-image: url('/images/pages/our-approach/topography-light.svg') !important;
   background-position: center;
   background-size: cover;
@@ -51,7 +52,7 @@ section.s26-band--gray {
 
 .s26-band--mint,
 section.s26-band--mint {
-  background-color: #e7f4d4 !important;
+  background-color: var(--section-green) !important;
   background-image: none !important;
   color: #231f20;
 }
@@ -65,7 +66,7 @@ section.s26-band--mint::before {
 section.s26-band--ink,
 section.s26-band--ink.dark-band,
 section.s26-band--ink.green-band {
-  background-color: #231f20 !important;
+  background-color: var(--section-ink) !important;
   background-image: none !important;
   color: #fff;
 }
@@ -229,7 +230,7 @@ body.site-2026 main .approach-hero__copy {
 body.site-2026 main [class*='eyebrow'] {
   margin-top: 0 !important;
   margin-bottom: 1.25rem !important;
-  color: #3d6b12 !important;
+  color: var(--eyebrow-on-light) !important;
   font-family: 'Poppins', sans-serif !important;
   font-size: 0.8125rem !important;
   font-weight: 600 !important;
@@ -253,7 +254,7 @@ body.site-2026 main button {
 
 body.site-2026 main .s26-band--ink [class*='eyebrow'],
 body.site-2026 main section.s26-band--ink [class*='eyebrow'] {
-  color: #8dc63f !important;
+  color: var(--eyebrow-on-dark) !important;
 }
 
 body.site-2026 main .approach-callout__grid {

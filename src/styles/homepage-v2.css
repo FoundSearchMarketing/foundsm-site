@@ -28,8 +28,8 @@ html:has(.home2) {
 }
 
 .home2 {
-  --h2-ink: #231f20;
-  --h2-paper: #eef1ec;
+  --h2-ink: var(--section-ink);
+  --h2-paper: var(--section-green);
   --h2-muted: #4a4547;
   --h2-line: #e3e6e1;
   --h2-dark-line: #4a4546;

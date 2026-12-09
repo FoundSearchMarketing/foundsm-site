@@ -19,8 +19,8 @@
 body.site-2026 {
   --font-heading: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
 
-  --s26-ink: #231f20;
-  --s26-paper: #eef1ec;
+  --s26-ink: var(--section-ink);
+  --s26-paper: var(--section-green);
   --s26-muted: #4a4547;
   --s26-line: #e3e6e1;
   --s26-dark-line: #4a4546;

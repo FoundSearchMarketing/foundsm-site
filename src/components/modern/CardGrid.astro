@@ -187,6 +187,14 @@ const sectionClasses = [
     margin-block-end: 2.25rem;
   }
 
+  /* This title is wider than the 48rem measure once the shared heading size
+     reaches its cap, so laptop and desktop use the full content width. */
+  @media (min-width: 1025px) {
+    .card-grid-section__header:has(#what-that-looks-like-on-an-account-heading) {
+      max-inline-size: none;
+    }
+  }
+
   /* Wide title: the whole header (title and subtitle) runs the full content width
      instead of wrapping at the standard heading measure. */
   .card-grid-section--title-wide .card-grid-section__header {

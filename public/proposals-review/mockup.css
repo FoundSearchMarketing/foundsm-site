@@ -94,18 +94,27 @@ body.site-2026 main .m-gray :is(h1, h2, h3, p, li) { color: #231f20; }
 /* Stats: a row of figures, no empty cards. */
 .m-stats { padding: 2.5rem 0; }
 .m-stats h2 { font-size: var(--s26-size-h2); margin-bottom: 1.25rem; }
-.m-stats__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem 1.5rem; }
+.m-stats__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.m-stats__row > * { min-width: 0; }
 .m-stats strong { display: block; font-family: var(--font-heading); font-weight: 900; font-stretch: 82%; font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 0.95; letter-spacing: 0.005em; }
 .m-stats span { display: block; margin-top: 0.35rem; font-size: var(--s26-text-small); max-width: 14ch; }
+.m-stats .m-stat--copy strong { font-family: var(--font-body); font-weight: 600; font-stretch: 100%; font-size: 1.125rem; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.m-stats .m-stat--copy span { font-size: 1rem; line-height: 1.6; max-width: none; }
 
 /* Numbered process. */
 .m-steps { padding: 3rem 0; }
 .m-steps h2 { font-size: var(--s26-size-h2); line-height: 1.05; max-width: 40rem; margin-bottom: 1.25rem; }
 .m-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.m-steps ol:has(> li:nth-child(4):last-child),
+.m-steps ol:has(> li:nth-child(8):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .m-steps li { min-width: 0; border-top: 2px solid #231f20; padding-top: 0.75rem; }
 .m-steps b { display: inline; margin-right: 0.35rem; color: inherit; font-family: var(--font-body); font-weight: 400; font-size: 0.875rem; letter-spacing: 0; }
 .m-steps h3 { font-size: 1.35rem; margin: 0.35rem 0; }
-.m-steps p { margin: 0; font-size: var(--s26-text-small); }
+.m-steps p { margin: 0; font-size: 1rem; line-height: 1.6; }
+.m-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.m-cards article { min-width: 0; }
+.m-cards h3 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 0.35rem; }
+.m-cards p { margin: 0; font-size: 1rem; line-height: 1.5; }
 
 /* Zigzag rows. Each row is only as tall as its copy. */
 .m-zig { padding: 2.5rem 0; }
@@ -200,7 +209,8 @@ body.site-2026 main .m-formband--ink :is(h2, p, label) { color: #fff; }
 
 @media (max-width: 800px) {
   .m-hero--split, .m-formband__grid, .m-profile__grid, .m-split__grid { display: block; direction: ltr; }
-  .m-zig .m-shell, .m-steps ol { grid-template-columns: minmax(0, 1fr); }
+  .m-zig .m-shell, .m-steps ol, .m-steps ol:has(> li:nth-child(4):last-child), .m-steps ol:has(> li:nth-child(8):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .m-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .m-formband__grid { grid-template-columns: minmax(0, 1fr); }
   .m-shell { width: min(72rem, calc(100% - 3rem)); }
   .m-hero, .m-split, .m-steps, .m-zig, .m-formband, .m-prose, .m-faq, .m-stats { padding-block: 3rem; }

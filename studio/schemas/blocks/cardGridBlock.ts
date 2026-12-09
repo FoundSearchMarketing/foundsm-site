@@ -6,6 +6,7 @@ export default defineType({
   title: 'Card Grid',
   type: 'object',
   fields: [
+    defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string', description: 'One short label above this section heading. Leave empty until the copy is approved.' }),
     defineField({ name: 'title', title: 'Title', type: 'string' }),
     defineField({ name: 'subtitle', title: 'Subtitle', type: 'text', rows: 2 }),
     defineField({

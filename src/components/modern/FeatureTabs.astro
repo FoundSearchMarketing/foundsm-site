@@ -13,6 +13,7 @@ interface TabItem {
 }
 
 interface Props {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   tabs: TabItem[];
@@ -24,7 +25,7 @@ interface Props {
   titleWidth?: 'default' | 'wide';
 }
 
-const { title, subtitle, tabs, idPrefix, theme = 'muted', layoutPreset = 'mediaPanel', autoRotate = false, pattern = false, titleWidth = 'default' } = Astro.props;
+const { eyebrow, title, subtitle, tabs, idPrefix, theme = 'muted', layoutPreset = 'mediaPanel', autoRotate = false, pattern = false, titleWidth = 'default' } = Astro.props;
 const sectionClasses = [
   'feature-tabs',
   `feature-tabs--${theme}`,
@@ -40,6 +41,7 @@ const sectionClasses = [
   <div class="feature-tabs__outer">
     {(title || subtitle) && (
       <div class="feature-tabs__header">
+        {eyebrow && <p class="feature-tabs__eyebrow">{eyebrow}</p>}
         {title && <h2 id={`${idPrefix}-heading`}>{title}</h2>}
         {subtitle && <p>{subtitle}</p>}
       </div>

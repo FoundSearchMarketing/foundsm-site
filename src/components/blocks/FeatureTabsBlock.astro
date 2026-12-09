@@ -3,6 +3,7 @@ import FeatureTabs from '../modern/FeatureTabs.astro';
 import { tabsFor } from '../../lib/fixedPageRender';
 
 interface Props {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   idPrefix?: string;
@@ -14,13 +15,14 @@ interface Props {
   titleWidth?: 'default' | 'wide';
 }
 
-const { title, subtitle, idPrefix, tabs = [], theme = 'muted', layoutPreset = 'mediaPanel', autoRotate = false, pattern = false, titleWidth = 'default' } = Astro.props;
+const { eyebrow, title, subtitle, idPrefix, tabs = [], theme = 'muted', layoutPreset = 'mediaPanel', autoRotate = false, pattern = false, titleWidth = 'default' } = Astro.props;
 const safeIdPrefix = idPrefix || (title || 'feature-tabs').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'feature-tabs';
 const preparedTabs = tabsFor(tabs).filter((tab) => tab.title);
 ---
 
 {preparedTabs.length > 0 && (
   <FeatureTabs
+    eyebrow={eyebrow}
     title={title}
     subtitle={subtitle}
     tabs={preparedTabs}

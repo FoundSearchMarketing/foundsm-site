@@ -3,6 +3,7 @@ import CardGrid from '../modern/CardGrid.astro';
 import { cardsFor } from '../../lib/fixedPageRender';
 
 interface Props {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   cards?: any[];
@@ -15,12 +16,13 @@ interface Props {
   pattern?: boolean;
 }
 
-const { title, subtitle, cards = [], columns = 3, theme = 'light', variant = 'standard', density = 'standard', titleWidth = 'default', spacingTop = 'default', pattern = true } = Astro.props;
+const { eyebrow, title, subtitle, cards = [], columns = 3, theme = 'light', variant = 'standard', density = 'standard', titleWidth = 'default', spacingTop = 'default', pattern = true } = Astro.props;
 const preparedCards = cardsFor(cards).filter((card) => card.title);
 ---
 
 {preparedCards.length > 0 && (
   <CardGrid
+    eyebrow={eyebrow}
     title={title}
     subtitle={subtitle}
     cards={preparedCards}

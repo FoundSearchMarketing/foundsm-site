@@ -285,7 +285,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-careers s26-band s26-band--mint" id="careers" aria-labelledby="about-careers-heading">
+    <section class="about-careers s26-band s26-band--white" id="careers" aria-labelledby="about-careers-heading">
       <div class="about-shell about-careers__inner fade-in-up">
         <p class="about-eyebrow">Careers</p>
         <h2 id="about-careers-heading">Open Positions</h2>
@@ -605,7 +605,7 @@ const schema = {
     }
 
     .about-section-heading {
-      margin-bottom: 5.5rem;
+      margin-bottom: 2.5rem;
     }
 
     .about-section-heading--center {
@@ -920,7 +920,7 @@ const schema = {
       padding: clamp(2rem, 5vw, 3.5rem);
       border: 1px solid rgba(26, 26, 26, 0.1);
       border-radius: 1.25rem;
-      background: #f2f3f2;
+      background: #ffffff;
     }
 
     .about-careers__inner h2 {
@@ -1194,7 +1194,7 @@ const schema = {
       }
 
       .about-section-heading {
-        margin-bottom: 3.25rem;
+        margin-bottom: 2.5rem;
       }
 
       .about-section-heading--center {
@@ -1309,7 +1309,6 @@ const schema = {
       gap: 1.1rem;
       padding: 1rem 1.25rem;
       border: 0;
-      border-left: 4px solid rgba(255, 255, 255, 0.18);
       border-radius: 0.875rem;
       background: transparent;
       color: rgba(255, 255, 255, 0.82);
@@ -1320,12 +1319,16 @@ const schema = {
 
     .values-layout .values-tabs__tab[aria-selected='true'],
     .values-layout .values-tabs__tab.is-active {
-      border-left-color: #8bc53f;
       color: #fff;
     }
 
     .values-layout .values-tabs__tab-bar {
-      display: none;
+      display: block;
+      align-self: stretch;
+      flex: 0 0 0.375rem;
+      width: 0.375rem;
+      height: auto;
+      min-height: 2.75rem;
     }
 
     .values-card {

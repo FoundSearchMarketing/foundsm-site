@@ -187,6 +187,30 @@ body.site-2026 main .s26-band {
   padding-block: clamp(3.25rem, 6vw, 5.5rem) !important;
 }
 
+/* Statement bands and closing callouts are compact strips, not full sections. */
+body.site-2026 main .s26-band:is(
+  :has(> .statement-band),
+  :has(> .modern-cta),
+  :has(> .cta-banner),
+  .approach-callout,
+  .paid-media-cta,
+  .da-cta,
+  .di-cta,
+  .cta-banner,
+  .wp-first-party-cta
+) {
+  padding-block: 1.5rem !important;
+}
+
+body.site-2026 main .s26-band:is(:has(> .modern-cta), .paid-media-cta, .da-cta, .di-cta) :is(
+  .modern-cta__inner,
+  .paid-media-cta__inner,
+  .da-cta__inner,
+  .di-cta__inner
+) {
+  padding-block: 0 !important;
+}
+
 /* One padding rhythm. Inner sections keep their side padding and drop the extra block padding. */
 body.site-2026 main .s26-band > section {
   padding-block: 0 !important;

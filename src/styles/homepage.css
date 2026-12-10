@@ -240,7 +240,7 @@ body.home-page {
 /* Field + street-map artwork come from .dark-band in global.css so this strip
    matches every other dark band on the site. */
 .home-cta-strip {
-  padding: 62px 25px 52px;
+  padding: 1.5rem 25px;
 }
 
 .home-cta-strip__inner {

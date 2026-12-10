@@ -1227,7 +1227,7 @@ html.has-menu-open {
    -------------------------------------------------------------------------- */
 .cta-banner {
   position: relative;
-  padding: var(--space-2xl) 0;
+  padding: 1.5rem 0;
   background: var(--color-dark);
   overflow: hidden;
 }

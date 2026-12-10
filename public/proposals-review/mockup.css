@@ -128,7 +128,7 @@ body.site-2026 main .m-gray :is(h1, h2, h3, p, li) { color: #231f20; }
 .m-zig img { width: 100%; max-height: 16rem; object-fit: cover; border-radius: var(--s26-radius); }
 
 /* Pull quote on a light ground, with a bright green rule. */
-.m-quote { padding: 2.75rem 0; }
+.m-quote, .m-callout { padding-block: 1.5rem; }
 body.site-2026 main .m-quote :is(h2, p) { color: #231f20; }
 .m-quote blockquote { margin: 0; max-width: 40rem; border-left: 4px solid var(--s26-green); padding-left: 1.25rem; }
 .m-quote p { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.35; }

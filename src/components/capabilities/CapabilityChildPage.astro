@@ -18,6 +18,7 @@ import {
   groupCapabilitySections,
   partnerBadges,
 } from '../../lib/capabilityChild';
+import { sectionSequence } from '../../lib/sectionBands';
 import '../../styles/homepage-v2.css';
 import '../../styles/capabilities-child.css';
 
@@ -79,13 +80,28 @@ const talk = cta?.title
 const linkAttrs = (link?: { href: string; newTab?: boolean }) =>
   link?.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
-const gridTone = (index: number) => (index % 2 === 0 ? 'white' : 'mint');
-const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
+const visibleGridIndexes = grids
+  .map((grid: { title?: string; cards?: unknown[]; _key?: string }, index: number) => {
+    const cards = cardsFor(grid.cards).filter((card: { title?: string }) => card.title);
+    return grid.title || cards.length > 0 ? index : -1;
+  })
+  .filter((index: number) => index >= 0);
+const bandSlots = [
+  hero?.title ? 'hero' : '',
+  band?.lead ? 'band' : '',
+  run?.title ? 'run' : '',
+  partners?.title ? 'partners' : '',
+  ...visibleGridIndexes.map((index: number) => `grid-${index}`),
+  place.related.cards.length > 0 ? 'related' : '',
+  talk ? 'talk' : '',
+].filter(Boolean);
+const bandTones = sectionSequence(bandSlots.length);
+const toneFor = (key: string) => bandTones[bandSlots.indexOf(key)] || 'white';
 ---
 
 <div class="home2 capability-child">
   {hero?.title && (
-    <section class="capability-child__hero s26-band s26-band--white" aria-labelledby="capability-child-hero-title">
+    <section class={`capability-child__hero s26-band s26-band--${toneFor('hero')}`} aria-labelledby="capability-child-hero-title">
       <div class="home2-shell">
         <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, ...place.crumbs]} />
         <div class:list={['capability-child__hero-grid', { 'capability-child__hero-grid--solo': !heroMedia }]}>
@@ -114,7 +130,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   )}
 
   {band?.lead && (
-    <section class="capability-child__band s26-band s26-band--ink" aria-label={band.lead}>
+    <section class={`capability-child__band s26-band s26-band--${toneFor('band')}`} aria-label={band.lead}>
       <div class="home2-shell capability-child__band-grid">
         <p class="capability-child__band-lead">{band.lead}</p>
         <div class="capability-child__band-aside">
@@ -128,7 +144,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   )}
 
   {run?.title && (
-    <section class="home2-section capability-child__run s26-band s26-band--mint" id={RUN_ANCHOR} aria-labelledby="capability-child-run-title">
+    <section class={`home2-section capability-child__run s26-band s26-band--${toneFor('run')}`} id={RUN_ANCHOR} aria-labelledby="capability-child-run-title">
       <div class="home2-shell">
         <div class="wwr-head">
           <div class="home2-head">
@@ -152,7 +168,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   )}
 
   {partners?.title && (
-    <section class="pH s26-band s26-band--gray" aria-labelledby="capability-child-partners-title">
+    <section class={`pH s26-band s26-band--${toneFor('partners')}`} aria-labelledby="capability-child-partners-title">
       <div class="home2-shell pH__intro">
         {partners.eyebrow && <p class="home2-eyebrow">{partners.eyebrow}</p>}
         <div class="pH__split">
@@ -193,7 +209,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
     if (!grid.title && cards.length === 0) return null;
     const titleId = `capability-child-grid-${grid._key || 'cards'}`;
     return (
-      <section class={`home2-section home2-section--paper s26-band s26-band--${gridTone(grids.indexOf(grid))}`} aria-labelledby={grid.title ? titleId : undefined}>
+      <section class={`home2-section s26-band s26-band--${toneFor(`grid-${grids.indexOf(grid)}`)}`} aria-labelledby={grid.title ? titleId : undefined}>
         <div class="home2-shell">
           {grid.title && (
             <div class="home2-head capability-child__grid-title">
@@ -223,7 +239,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   })}
 
   {place.related.cards.length > 0 && (
-    <section class={`home2-section s26-band s26-band--${relatedTone}`} aria-labelledby="capability-child-related-title">
+    <section class={`home2-section s26-band s26-band--${toneFor('related')}`} aria-labelledby="capability-child-related-title">
       <div class="home2-shell">
         <div class="capability-child__relhead">
           <div class="home2-head">
@@ -251,7 +267,7 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   )}
 
   {talk && (
-    <div class="s26-band s26-band--ink">
+    <div class={`s26-band s26-band--${toneFor('talk')}`}>
       <HomeTalk talk={talk} />
     </div>
   )}

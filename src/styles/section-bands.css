@@ -1,8 +1,7 @@
 /*
   Approved section rhythm for the remaining pages.
-  White #ffffff, gray var(--section-gray), green var(--section-green)
-  (the homepage paper tint), and ink var(--section-ink).
-  Patterns sit only on gray and light green. White and ink are solid.
+  White, homepage green (#eef1ec), white, black, repeating.
+  No gray section grounds. The last band is never white, so it does not match the footer.
 */
 
 .s26-band,

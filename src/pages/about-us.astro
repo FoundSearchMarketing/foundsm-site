@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import { aboutPageQuery, sanityClient } from '../lib/sanity';
 import { defaultAboutPageData, mergeAboutPageData } from '../lib/fixedPageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
@@ -91,6 +92,7 @@ const schema = {
     <section class="about-hero s26-band s26-band--white" aria-labelledby="about-hero-heading">
       <div class:list={['about-shell about-hero__grid', { 'about-hero__grid--text-only': !heroImage }]}>
         <div class="about-hero__copy">
+          <HeroBreadcrumbs />
           <h1 id="about-hero-heading">{page.hero.heading}</h1>
           <div class="about-hero__text" set:html={aboutRichHtml(page.hero.body)} />
         </div>
@@ -109,7 +111,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-who s26-band s26-band--gray" aria-labelledby="about-who-heading">
+    <section class="about-who s26-band s26-band--mint" aria-labelledby="about-who-heading">
       <div class="about-shell about-who__intro fade-in-up">
         {page.who.eyebrow && <p class="about-eyebrow">{page.who.eyebrow}</p>}
         <h2 id="about-who-heading">{page.who.heading}</h2>
@@ -153,7 +155,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-mission s26-band s26-band--mint" aria-labelledby="about-mission-heading">
+    <section class="about-mission s26-band s26-band--white" aria-labelledby="about-mission-heading">
       <div class="about-shell">
         <div class="about-section-heading about-section-heading--center fade-in-up">
           {page.mission.eyebrow && <p class="about-eyebrow">{page.mission.eyebrow}</p>}
@@ -261,7 +263,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-team s26-band s26-band--gray" aria-labelledby="about-team-heading">
+    <section class="about-team s26-band s26-band--mint" aria-labelledby="about-team-heading">
       <div class:list={['about-shell about-team__grid', { 'about-team__grid--text-only': !teamMedia }]}>
         <div class="about-team__copy fade-in-up">
           <h2 id="about-team-heading">{page.team.heading}</h2>
@@ -285,7 +287,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="about-careers s26-band s26-band--white" id="careers" aria-labelledby="about-careers-heading">
+    <section class="about-careers s26-band s26-band--ink" id="careers" aria-labelledby="about-careers-heading">
       <div class="about-shell about-careers__inner fade-in-up">
         <p class="about-eyebrow">Careers</p>
         <h2 id="about-careers-heading">Open Positions</h2>
@@ -514,18 +516,13 @@ const schema = {
       margin-top: 3.125rem;
       margin-bottom: 12.5rem;
       padding: 5rem 0 5.5rem;
-      background-color: var(--about-surface);
-      background-image: url("/images/pages/our-approach/topography-light.svg");
-      background-size: cover;
+      background-color: transparent;
+      background-image: none;
       overflow: visible;
     }
 
     .about-who::before {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background: linear-gradient(90deg, rgba(244, 246, 240, 0.96), rgba(244, 246, 240, 0.82));
-      pointer-events: none;
+      content: none;
     }
 
     .about-who > * {
@@ -911,25 +908,30 @@ const schema = {
 
     .about-careers {
       padding: 0 0 7rem;
-      background: #ffffff;
+      background: transparent;
+      color: #fff;
     }
 
     .about-careers__inner {
       display: grid;
       gap: 0.85rem;
-      padding: clamp(2rem, 5vw, 3.5rem);
-      border: 1px solid rgba(26, 26, 26, 0.1);
-      border-radius: 1.25rem;
-      background: #ffffff;
+      padding: clamp(2rem, 5vw, 3.5rem) 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .about-modern .about-careers h2 {
+      color: #fff;
     }
 
     .about-careers__inner h2 {
       margin: 0;
     }
 
-    .about-careers__empty {
+    .about-modern .about-careers__empty {
       margin: 0;
-      color: #231f20;
+      color: rgba(255, 255, 255, 0.82);
       font-size: clamp(1.15rem, 2vw, 1.4rem);
       font-weight: 400;
       line-height: 1.45;

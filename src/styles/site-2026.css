@@ -72,6 +72,59 @@ body.site-2026 .btn--outline:focus-visible {
   background: rgba(35, 31, 32, 0.06);
 }
 
+/* Breadcrumb above an inner-page hero heading. */
+.hero-crumbs {
+  margin: 0 0 1.375rem;
+}
+
+.hero-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--s26-muted, #5c6560);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.hero-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.hero-crumbs li + li::before {
+  content: "/";
+  color: #a7ada2;
+}
+
+.hero-crumbs a {
+  color: var(--s26-ink, #231f20);
+  text-decoration: underline;
+  text-decoration-color: #8dc63f;
+  text-underline-offset: 0.25rem;
+}
+
+.hero-crumbs [aria-current='page'] {
+  color: var(--s26-muted, #5c6560);
+}
+
+:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs,
+:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs [aria-current='page'] {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs a {
+  color: #fff;
+}
+
 /* Eyebrow: the small caps label above a heading. */
 body.site-2026 .eyebrow-2026 {
   margin: 0;

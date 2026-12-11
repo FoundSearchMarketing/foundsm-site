@@ -1,9 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LandingSections from '../../components/LandingSections.astro';
-import { sanityClient, landingPageBySlugQuery } from '../../lib/sanity';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { homePageQuery, landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { mergeHomePageData } from '../../lib/homePageData';
+import { mergeHomeV2Content } from '../../lib/homeV2Data';
+import '../../styles/homepage-v2.css';
 
-const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'results' });
+const [page, homeDoc] = await Promise.all([
+  sanityClient.fetch(landingPageBySlugQuery, { slug: 'results' }),
+  sanityClient.fetch(homePageQuery).catch(() => null),
+]);
+const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 
 const seoTitle = page?.seoTitle || page?.title || 'Results';
 const seoDescription = page?.seoDescription || '';
@@ -26,4 +34,7 @@ const seoDescription = page?.seoDescription || '';
   hideFooter={page?.hideFooter}
 >
   <LandingSections sections={page?.sections} path="/results/" />
+  <div class="s26-band s26-band--ink">
+    <HomeTalk talk={talk} />
+  </div>
 </BaseLayout>

@@ -369,6 +369,12 @@ body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
   margin-inline: auto;
 }
 
+@media (max-width: 767px) {
+  body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
+    width: 100%;
+  }
+}
+
 .s26-loop h2 {
   margin: 0 0 1.25rem;
 }

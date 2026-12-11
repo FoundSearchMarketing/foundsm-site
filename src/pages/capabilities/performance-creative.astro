@@ -1,12 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PerformanceCreativePage from '../../components/modern/PerformanceCreativePage.astro';
-import { capabilityDetailPageQuery, sanityClient } from '../../lib/sanity';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { capabilityDetailPageQuery, homePageQuery, sanityClient } from '../../lib/sanity';
 import { defaultCapabilityDetailPages, mergeCapabilityDetailPageData } from '../../lib/fixedPageData';
 import { cardsFor, imageProps, richHtml, richText, tabsFor } from '../../lib/fixedPageRender';
+import { mergeHomePageData } from '../../lib/homePageData';
+import { mergeHomeV2Content } from '../../lib/homeV2Data';
+import '../../styles/homepage-v2.css';
 
-const sanityPage = await sanityClient.fetch(capabilityDetailPageQuery, { id: 'capabilityPerformanceCreativePage' }).catch(() => null);
+const [sanityPage, homeDoc] = await Promise.all([
+  sanityClient.fetch(capabilityDetailPageQuery, { id: 'capabilityPerformanceCreativePage' }).catch(() => null),
+  sanityClient.fetch(homePageQuery).catch(() => null),
+]);
 const page = mergeCapabilityDetailPageData(defaultCapabilityDetailPages.performanceCreative, sanityPage);
+const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 const title = page.seoTitle || defaultCapabilityDetailPages.performanceCreative.seoTitle;
 const description = page.seoDescription || defaultCapabilityDetailPages.performanceCreative.seoDescription;
 const canonical = page.canonicalUrl || defaultCapabilityDetailPages.performanceCreative.canonicalUrl;
@@ -57,4 +65,7 @@ const proofCards = cardsFor(page.primaryCards?.cards);
     }}
     cards={proofCards}
   />
+  <div class="s26-band s26-band--mint">
+    <HomeTalk talk={talk} />
+  </div>
 </BaseLayout>

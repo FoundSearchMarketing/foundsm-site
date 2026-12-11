@@ -81,15 +81,15 @@ const schema = {
     <InsightsHero headline={page.hero.headline} body={page.hero.body} imageSrc={heroMedia} imageAlt={page.hero.imageAlt} />
     </div>
 
-    <div class="s26-band s26-band--gray">
+    <div class="s26-band s26-band--mint">
     <LatestPostsSection posts={latestPosts} />
     </div>
 
-    <div class="s26-band s26-band--ink">
+    <div class="s26-band s26-band--white">
     <InsightsArticlesTabs tabs={articleTabs} />
     </div>
 
-    <div class="s26-band s26-band--mint">
+    <div class="s26-band s26-band--ink">
     <InsightsArticleCards articles={articleCards} postsPerPage={postsPerPage}>
       <InsightsPagination slot="pagination" pageSize={postsPerPage} totalPages={totalPages} />
     </InsightsArticleCards>

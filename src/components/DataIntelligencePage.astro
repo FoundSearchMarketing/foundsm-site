@@ -20,11 +20,11 @@ const logoTrack = [...logos, ...logos];
 
 const cardStyles = [
   { color: '#8dc63f' },
-  { color: '#ff5a68' },
-  { color: '#ff9f1c' },
-  { color: '#12b6ea' },
-  { color: '#ffffff' },
-  { color: '#bde38f' },
+  { color: '#8dc63f' },
+  { color: '#8dc63f' },
+  { color: '#8dc63f' },
+  { color: '#8dc63f' },
+  { color: '#8dc63f' },
 ];
 
 const stripDuplicateTitle = (title: string, body: string) => {
@@ -188,24 +188,24 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   .di-hero__inner {
     display: grid;
-    grid-template-columns: var(--split-hero-grid-columns);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: start;
-    gap: var(--split-hero-gap);
-    width: var(--split-hero-content-width);
+    gap: 2.5rem 3rem;
+    width: var(--s26-shell);
     margin-inline: auto;
   }
 
   .di-hero__copy {
     display: grid;
     gap: 1.5rem;
-    max-inline-size: var(--split-hero-copy-max-width);
+    max-inline-size: none;
     align-content: start;
-    padding-block-start: var(--split-hero-copy-padding-block-start);
-    padding-inline-start: var(--split-hero-copy-padding-inline-start);
+    padding-block-start: 0;
+    padding-inline-start: 0;
   }
 
   .di-hero h1 {
-    max-width: var(--split-hero-copy-max-width);
+    max-width: none;
     margin: 0;
     font-size: var(--split-hero-title-size);
     line-height: var(--split-hero-title-line-height);
@@ -220,7 +220,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
   }
 
   .di-hero__body {
-    max-inline-size: var(--split-hero-body-max-width);
+    max-inline-size: none;
   }
 
   .di-hero__body :global(p),
@@ -231,15 +231,15 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   .di-hero__media {
     overflow: hidden;
-    justify-self: end;
+    justify-self: stretch;
     width: 100%;
-    margin-block-start: var(--split-hero-media-margin-block-start);
-    aspect-ratio: var(--split-hero-media-aspect-ratio);
-    border-radius: var(--split-hero-media-radius);
+    margin-block-start: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
     --media-asset-inline-size: 100%;
-    --media-asset-aspect-ratio: var(--split-hero-media-aspect-ratio);
+    --media-asset-aspect-ratio: 16 / 9;
     --media-asset-fit: cover;
-    --media-asset-radius: var(--split-hero-media-radius);
+    --media-asset-radius: 1rem;
   }
 
   .di-hero__media :global(.media-asset) {
@@ -250,28 +250,40 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   @media (min-width: 1025px) {
     .di-hero__inner {
-      width: var(--split-hero-content-width);
+      width: var(--s26-shell);
     }
   }
 
   .di-work {
-    background: #ffffff;
+    background: transparent;
   }
 
   .di-work__inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    width: min(100%, 87.5rem);
-    min-height: 31.25rem;
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 3rem);
+    width: var(--s26-shell);
+    min-height: 0;
     margin-inline: auto;
-    padding-inline: 1.875rem;
+    padding-inline: 0;
   }
 
   .di-work__media {
     display: grid;
-    place-items: center;
-    --media-asset-inline-size: min(100%, 31.25rem);
+    place-items: start;
+    align-self: start;
+    --media-asset-fit: contain;
+    --media-asset-inline-size: 100%;
+  }
+
+  .di-work__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-block-size: 12rem;
+    object-fit: contain;
+    object-position: center;
   }
 
   .di-work__copy {
@@ -287,34 +299,34 @@ const stripDuplicateTitle = (title: string, body: string) => {
   }
 
   .di-intelligence {
-    background: #231f20 url('/images/pages/data-intelligence/contour.png') center / cover;
-    color: #ffffff;
+    background: transparent;
+    color: #231f20;
     padding: 3.125rem 0;
   }
 
   .di-intelligence__inner {
-    width: min(100%, 90rem);
+    width: var(--s26-shell);
     margin-inline: auto;
   }
 
   .di-intelligence__header {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     gap: 1.05rem;
     padding-block: 1.25rem 0;
-    text-align: center;
+    text-align: start;
   }
 
   .di-intelligence__header h2 {
     margin: 0;
-    color: #ffffff;
+    color: #231f20;
     font-size: 3.75rem;
     line-height: 1.083;
   }
 
   .di-intelligence__header p {
     margin: 0;
-    color: #ffffff;
+    color: #231f20;
     font-size: 1rem;
     line-height: 1.5;
   }
@@ -323,7 +335,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 1.875rem;
-    padding: 3.125rem 1.875rem 1.25rem;
+    padding: 3.125rem 0 1.25rem;
   }
 
   .di-intelligence-card {
@@ -336,15 +348,15 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   .di-intelligence-card__tile {
     display: grid;
-    place-items: center;
-    align-content: center;
+    place-items: start;
+    align-content: start;
     gap: 1.125rem;
     min-height: 14.6875rem;
     padding: 1.25rem;
-    border: 4px solid var(--card-accent);
+    border: 4px solid #8dc63f;
     border-radius: 2.5rem;
-    background: rgba(255, 255, 255, 0.08);
-    text-align: center;
+    background: #ffffff;
+    text-align: start;
   }
 
   .di-intelligence-card__tile img {
@@ -356,14 +368,14 @@ const stripDuplicateTitle = (title: string, body: string) => {
   .di-intelligence-card__tile h3 {
     max-width: 13rem;
     margin: 0;
-    color: #ffffff;
+    color: #231f20;
     font-size: 1.375rem;
     font-weight: 700;
     line-height: 1.364;
   }
 
   .di-intelligence-card__body {
-    color: #ffffff;
+    color: #231f20;
     font-size: 1.125rem;
     line-height: 1.778;
   }
@@ -377,9 +389,9 @@ const stripDuplicateTitle = (title: string, body: string) => {
     display: flex;
     align-items: center;
     min-height: 12.5rem;
-    margin: 0 1.25rem;
+    margin: 0;
     border-radius: 4.375rem;
-    background: #ffffff;
+    background: var(--section-green);
   }
 
   .di-logo-marquee__track {
@@ -408,19 +420,20 @@ const stripDuplicateTitle = (title: string, body: string) => {
   }
 
   .di-analytics {
-    background: #ffffff;
-    padding: 5.625rem 2.5rem 6.875rem;
+    background: transparent;
+    padding: 5.625rem 0 6.875rem;
   }
 
   .di-analytics__inner {
-    width: min(100%, 84.375rem);
+    width: var(--s26-shell);
     margin-inline: auto;
   }
 
   .di-analytics h2 {
-    max-width: 49.25rem;
-    margin-inline: auto;
-    text-align: center;
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
+    color: #ffffff;
   }
 
   .di-analytics__content {
@@ -438,14 +451,14 @@ const stripDuplicateTitle = (title: string, body: string) => {
   .di-analytics__list {
     display: grid;
     gap: 1.25rem;
-    margin-left: 3.75rem;
+    margin-left: 0;
   }
 
   .di-analytics__list p {
     margin: 0;
     padding-left: 1.625rem;
-    border-left: 6px solid #d9d9d9;
-    color: #231f20;
+    border-left: 6px solid #8dc63f;
+    color: #ffffff;
     font-size: 1.25rem;
     line-height: 1.8;
   }
@@ -478,9 +491,9 @@ const stripDuplicateTitle = (title: string, body: string) => {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 2rem;
-    width: min(100%, var(--content-max-width));
+    width: var(--s26-shell);
     margin-inline: auto;
-    padding: 2.5rem;
+    padding: 2.5rem 0;
   }
 
   .di-cta__copy {
@@ -503,11 +516,12 @@ const stripDuplicateTitle = (title: string, body: string) => {
   }
 
   @media (min-width: 1025px) {
+    .di-hero__inner,
     .di-work__inner,
     .di-intelligence__inner,
     .di-analytics__inner,
     .di-cta__inner {
-      width: var(--page-visual-content-width);
+      width: var(--s26-shell);
     }
   }
 
@@ -528,7 +542,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
 
     .di-hero__media {
-      display: none;
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
     }
 
     .di-intelligence__grid {
@@ -538,7 +555,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   @media (max-width: 767px) {
     .di-hero__inner {
-      width: var(--split-hero-content-width);
+      width: var(--s26-shell);
     }
 
     .di-hero__copy {
@@ -564,13 +581,13 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
 
     .di-work__media {
-      padding: 1.25rem 0;
-      --media-asset-inline-size: calc(100vw - 1.25rem);
+      padding: 0;
+      --media-asset-inline-size: 100%;
     }
 
     .di-work__copy {
       gap: 1.25rem;
-      padding: 0 0.625rem 1.875rem;
+      padding: 0 0 1.875rem;
     }
 
     .di-work h2,
@@ -585,7 +602,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
 
     .di-intelligence__header {
-      padding: 0 1.25rem;
+      padding: 0;
     }
 
     .di-intelligence__header h2 {
@@ -595,7 +612,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
     .di-intelligence__grid {
       gap: 0;
-      padding: 3.125rem 1.875rem 0;
+      padding: 3.125rem 0 0;
     }
 
     .di-intelligence-card {
@@ -640,7 +657,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
 
     .di-analytics {
-      padding: 5.625rem 1.25rem 5rem;
+      padding: 5.625rem 0 5rem;
     }
 
     .di-analytics__content {
@@ -655,7 +672,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
     .di-analytics__list {
       gap: 1.25rem;
-      margin-left: 2.5rem;
+      margin-left: 0;
     }
 
     .di-analytics__list p {

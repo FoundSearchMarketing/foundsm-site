@@ -211,8 +211,13 @@ body.site-2026 main .s26-band:is(:has(> .modern-cta), .paid-media-cta, .da-cta, 
 }
 
 /* One padding rhythm. Inner sections keep their side padding and drop the extra block padding.
-   The shared talk form keeps the homepage section padding, shell, and card. */
+   The talk form matches the homepage: the band adds no padding, and the section
+   carries the single homepage block padding. */
 body.site-2026 main .s26-band > section {
+  padding-block: 0 !important;
+}
+
+body.site-2026 main .s26-band:has(> .home2-talk) {
   padding-block: 0 !important;
 }
 

@@ -254,17 +254,23 @@ const schema = {
   }
 
   .capabilities-hero__media {
+    inline-size: 100%;
+    min-inline-size: 0;
     overflow: hidden;
-    aspect-ratio: 3 / 2;
-    max-block-size: 24rem;
+    aspect-ratio: 16 / 9;
     border-radius: var(--s26-radius);
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
     --media-asset-radius: var(--s26-radius);
     --media-asset-fit: cover;
+    --media-asset-aspect-ratio: 16 / 9;
   }
 
   .capabilities-hero__media :global(.capabilities-hero__image) {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
+    max-inline-size: 100%;
     border-radius: var(--s26-radius);
     object-fit: cover;
   }
@@ -281,13 +287,9 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 899px) {
     .capabilities-hero__inner {
-      display: block;
-    }
-
-    .capabilities-hero__media {
-      display: none;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

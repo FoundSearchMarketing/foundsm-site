@@ -2,13 +2,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
-import { capabilityDetailPageQuery, sanityClient } from '../../lib/sanity';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { capabilityDetailPageQuery, homePageQuery, sanityClient } from '../../lib/sanity';
 import { defaultCapabilityDetailPages, mergeCapabilityDetailPageData } from '../../lib/fixedPageData';
 import { richHtml, richText, srcFor } from '../../lib/fixedPageRender';
+import { mergeHomePageData } from '../../lib/homePageData';
+import { mergeHomeV2Content } from '../../lib/homeV2Data';
+import '../../styles/homepage-v2.css';
 
 const defaults = defaultCapabilityDetailPages.paidMedia;
-const sanityPage = await sanityClient.fetch(capabilityDetailPageQuery, { id: 'capabilityPaidMediaPage' }).catch(() => null);
+const [sanityPage, homeDoc] = await Promise.all([
+  sanityClient.fetch(capabilityDetailPageQuery, { id: 'capabilityPaidMediaPage' }).catch(() => null),
+  sanityClient.fetch(homePageQuery).catch(() => null),
+]);
 const page = mergeCapabilityDetailPageData(defaults, sanityPage);
+const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 const title = page.seoTitle || defaults.seoTitle;
 const description = page.seoDescription || defaults.seoDescription;
 const canonical = page.canonicalUrl || defaults.canonicalUrl;
@@ -257,6 +265,10 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
         )}
       </div>
     </section>
+
+    <div class="s26-band s26-band--ink">
+      <HomeTalk talk={talk} />
+    </div>
   </div>
 </BaseLayout>
 

@@ -157,7 +157,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="approach-advantages s26-band s26-band--white" aria-labelledby="approach-advantages-title">
+    <section class="approach-advantages s26-band s26-band--mint" aria-labelledby="approach-advantages-title">
       <div class="approach-shell">
         <div class="approach-section-header approach-section-header--center">
           {page.advantages.eyebrow && <p class="approach-eyebrow">{page.advantages.eyebrow}</p>}
@@ -751,16 +751,11 @@ const schema = {
       isolation: isolate;
       padding-block: 6.25rem;
       overflow: hidden;
-      background: var(--approach-color-muted);
+      background: transparent;
     }
 
     .approach-advantages::before {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: url('/images/pages/our-approach/streets-light.svg') center / cover no-repeat;
-      content: '';
-      opacity: 0.5;
+      content: none;
     }
 
     .approach-advantages > .approach-shell {
@@ -793,7 +788,7 @@ const schema = {
       inline-size: 0.375rem;
       overflow: hidden;
       border-radius: 999px;
-      background: #eef1ec;
+      background: rgba(35, 31, 32, 0.16);
     }
 
     .approach-advantages__rail span {
@@ -886,7 +881,7 @@ const schema = {
       grid-template-columns: minmax(17rem, calc(100% / 3 - 5rem)) minmax(0, calc((100% / 3) * 2 + 1.875rem));
       gap: 3.125rem;
       margin-block-start: 3.75rem;
-      padding: 5rem 0;
+      padding: 2rem;
       border-radius: 2.5rem;
       overflow: hidden;
       background: var(--approach-color-text);
@@ -1034,7 +1029,7 @@ const schema = {
 
       .approach-partnerships__tabs {
         gap: 2.1875rem;
-        padding: 3.75rem 2.1875rem;
+        padding: 2rem;
       }
     }
 
@@ -1127,7 +1122,7 @@ const schema = {
       }
 
       .approach-partnerships__tabs {
-        padding: 2.1875rem 0;
+        padding: 1.25rem;
       }
 
       .approach-partnerships__tablist {

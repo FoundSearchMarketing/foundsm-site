@@ -18,6 +18,14 @@ interface Props {
 }
 
 const { title, intro, introHtml, leaders, layout = 'split', showImages = true } = Astro.props;
+const leaderColumns = (() => {
+  const count = leaders.length;
+  if (count <= 1) return 1;
+  for (const columns of [4, 3, 2]) {
+    if (count % columns === 0) return columns;
+  }
+  return Math.min(4, count);
+})();
 const paragraphs = Array.isArray(intro) ? intro : [intro];
 const sectionClass = ['leadership-section', `leadership-section--${layout}`].join(' ');
 ---
@@ -35,7 +43,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
       )}
     </div>
 
-    <div class="leadership-grid">
+    <div class={`leadership-grid leadership-grid--cols-${leaderColumns}`}>
       {leaders.map((leader) => {
         const mediaSrc = leader.videoUrl || leader.image;
         const hasMedia = showImages && Boolean(mediaSrc);
@@ -127,19 +135,29 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
   }
 
   .leadership-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 21rem));
-    justify-content: center;
+    --leader-columns: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
     gap: 1.5rem;
   }
 
+  .leadership-grid--cols-4 { --leader-columns: 4; }
+  .leadership-grid--cols-3 { --leader-columns: 3; }
+  .leadership-grid--cols-2 { --leader-columns: 2; }
+  .leadership-grid--cols-1 { --leader-columns: 1; }
+
   .leader-card {
     position: relative;
+    flex: 1 1 calc((100% - (var(--leader-columns) - 1) * 1.5rem) / var(--leader-columns));
+    min-inline-size: 0;
+    max-inline-size: 100%;
     block-size: clamp(22.75rem, 26vw, 25rem);
     min-block-size: 0;
     overflow: hidden;
     border-radius: 1.875rem;
-    background: #e8ebe6;
+    background: var(--section-green);
     --media-asset-fit: cover;
     --media-asset-position: center;
   }
@@ -175,7 +193,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
     min-block-size: 4.375rem;
     padding: 0.75rem 1rem 0.75rem 0.9375rem;
     border-radius: 0 1.875rem 1.875rem 0;
-    background: #eef1ec;
+    background: var(--section-green);
     color: #1a1a1a;
   }
 
@@ -194,7 +212,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 
   @media (max-width: 1024px) {
     .leadership-grid {
-      grid-template-columns: repeat(2, minmax(0, 21rem));
+      --leader-columns: 2;
     }
 
     .leadership-section--centered .leadership-section__header {
@@ -215,6 +233,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 
     .leadership-section__header,
     .leadership-grid {
+      --leader-columns: 1;
       grid-template-columns: 1fr;
     }
 
@@ -225,6 +244,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 
     .leader-card {
       block-size: 23rem;
+      flex-basis: 100%;
       inline-size: 100%;
       justify-self: stretch;
     }

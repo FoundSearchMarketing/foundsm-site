@@ -496,7 +496,7 @@ body.site-2026 main .capability-child__band-lead {
 
 .cap-sib__kicker {
   margin: 0;
-  color: var(--h2-muted);
+  color: var(--eyebrow);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -515,7 +515,7 @@ body.site-2026 main .capability-child__band-lead {
 }
 
 .cap-sib--parent p.cap-sib__kicker {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--eyebrow);
 }
 
 .capability-child .more-2026 {

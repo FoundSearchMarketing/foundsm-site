@@ -28,10 +28,8 @@
   --section-green: #eef1ec;
   --section-gray: #f2f3f2;
   --section-ink: #231f20;
-  /* Eyebrows. #3d7a1b on --section-green is 4.61:1, which clears AA for the
-     13px eyebrow. Bright green stays on black. */
-  --eyebrow-on-light: #3d7a1b;
-  --eyebrow-on-dark: #8dc63f;
+  /* Every eyebrow, on every background. Brand green, no theme variant. */
+  --eyebrow: #8DC63F;
   --color-primary: #8DC63F;
   --color-primary-hover: #B9DC89;
   --color-dark: #1A1A1A;

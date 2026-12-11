@@ -83,7 +83,7 @@ const schema = {
 <BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={schema} bodyClass="site-2026">
   <div class="capabilities-page">
     <section class="capabilities-hero" aria-labelledby="capabilities-hero-title">
-      <div class:list={['capabilities-hero__inner', { 'capabilities-hero__inner--text-only': !heroMedia }]}>
+      <div class:list={['capabilities-hero__inner home2-hero__grid', { 'capabilities-hero__inner--text-only': !heroMedia }]}>
         <div class="capabilities-hero__copy">
           <h1 id="capabilities-hero-title" class="capabilities-hero__title">
             {heroKeep ? (
@@ -98,7 +98,7 @@ const schema = {
         </div>
 
         {heroMedia && (
-          <div class="capabilities-hero__media" aria-hidden={heroImageAlt ? undefined : 'true'}>
+          <div class="capabilities-hero__media home2-video home2-video--live" aria-hidden={heroImageAlt ? undefined : 'true'}>
             <MediaAsset
               class="capabilities-hero__image"
               src={heroMedia.src}
@@ -208,16 +208,9 @@ const schema = {
   }
 
   .capabilities-hero {
+    --h2-radius: 1rem;
+    --h2-ink: var(--section-ink);
     padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4rem);
-  }
-
-  .capabilities-hero__inner {
-    display: grid;
-    /* Size the copy to "Scalable Growth." so that phrase stays on one line
-       without shrinking the type or eating the gap before the photo. */
-    grid-template-columns: min-content minmax(0, 1fr);
-    align-items: start;
-    gap: 2.5rem 3rem;
   }
 
   .capabilities-hero__inner--text-only {
@@ -254,25 +247,10 @@ const schema = {
   }
 
   .capabilities-hero__media {
-    inline-size: 100%;
     min-inline-size: 0;
-    overflow: hidden;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--s26-radius);
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
-    --media-asset-radius: var(--s26-radius);
     --media-asset-fit: cover;
-    --media-asset-aspect-ratio: 16 / 9;
-  }
-
-  .capabilities-hero__media :global(.capabilities-hero__image) {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    max-inline-size: 100%;
-    border-radius: var(--s26-radius);
-    object-fit: cover;
   }
 
   .capabilities-hero__text :global(p) {
@@ -287,9 +265,4 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
-  @media (max-width: 899px) {
-    .capabilities-hero__inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 </style>

@@ -83,7 +83,7 @@ const schema = {
 
 <BaseLayout title={title} description={description} canonical={canonical} robots={robots} schema={schema} bodyClass="site-2026">
   <div class="capabilities-page">
-    <section class="capabilities-hero" aria-labelledby="capabilities-hero-title">
+    <section class="capabilities-hero s26-band s26-band--white" aria-labelledby="capabilities-hero-title">
       <div class:list={['capabilities-hero__inner home2-hero__grid', { 'capabilities-hero__inner--text-only': !heroMedia }]}>
         <div class="capabilities-hero__copy">
           <HeroBreadcrumbs />
@@ -115,7 +115,7 @@ const schema = {
     </section>
 
     {calloutLead && (
-      <div class="capabilities-callout">
+      <div class="capabilities-callout s26-band s26-band--mint">
         <StatementBand
           lead={calloutLead}
           body=""
@@ -129,7 +129,7 @@ const schema = {
   </div>
 
   <div class="home2 capabilities-hub">
-    <section class="home2-section capabilities-outcomes" id="practices" aria-labelledby="capabilities-outcomes-title">
+    <section class="home2-section capabilities-outcomes s26-band s26-band--white" id="practices" aria-labelledby="capabilities-outcomes-title">
       <div class="home2-shell capabilities-outcomes__inner">
         <div class="capabilities-outcomes__intro">
           {page.outcomes.eyebrow && <p class="home2-eyebrow">{page.outcomes.eyebrow}</p>}
@@ -162,7 +162,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="home2-section home2-section--dark capabilities-ai" id={ai.anchor} aria-labelledby="capabilities-ai-title">
+    <section class="home2-section home2-section--dark capabilities-ai s26-band s26-band--ink" id={ai.anchor} aria-labelledby="capabilities-ai-title">
       <div class="home2-shell capabilities-ai__inner">
         <div class="capabilities-ai__copy">
           <div class="home2-head">
@@ -187,7 +187,9 @@ const schema = {
       </div>
     </section>
 
-    <HomeTalk talk={talk} />
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
   </div>
 </BaseLayout>
 
@@ -265,6 +267,17 @@ const schema = {
 
   .capabilities-callout :global(.statement-band__inner) {
     inline-size: min(84.375rem, 100%);
+  }
+
+  .capabilities-callout :global(.statement-band__button) {
+    background: transparent;
+    color: #231f20 !important;
+    box-shadow: inset 0 0 0 1px #231f20 !important;
+  }
+
+  .capabilities-callout :global(.statement-band__button:hover),
+  .capabilities-callout :global(.statement-band__button:focus-visible) {
+    background: rgba(35, 31, 32, 0.06);
   }
 
 </style>

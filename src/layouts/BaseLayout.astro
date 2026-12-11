@@ -57,6 +57,7 @@ const resolvedBodyClass = [bodyClass, skip2026Type ? '' : 'site-2026'].filter(Bo
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <slot name="head" />
   <SEOHead
     title={seo.title}
     description={seo.description}

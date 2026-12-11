@@ -254,7 +254,7 @@ body.site-2026 main .approach-hero__copy {
 body.site-2026 main [class*='eyebrow'] {
   margin-top: 0 !important;
   margin-bottom: 1.25rem !important;
-  color: var(--eyebrow-on-light) !important;
+  color: var(--eyebrow) !important;
   font-family: 'Poppins', sans-serif !important;
   font-size: 0.8125rem !important;
   font-weight: 600 !important;
@@ -274,11 +274,6 @@ body.site-2026 main :is(.btn, a.btn) {
 
 body.site-2026 main button {
   font-family: 'Poppins', sans-serif !important;
-}
-
-body.site-2026 main .s26-band--ink [class*='eyebrow'],
-body.site-2026 main section.s26-band--ink [class*='eyebrow'] {
-  color: var(--eyebrow-on-dark) !important;
 }
 
 body.site-2026 main .approach-callout__grid {

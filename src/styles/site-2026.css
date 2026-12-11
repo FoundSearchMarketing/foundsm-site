@@ -75,7 +75,7 @@ body.site-2026 .btn--outline:focus-visible {
 /* Eyebrow: the small caps label above a heading. */
 body.site-2026 .eyebrow-2026 {
   margin: 0;
-  color: var(--s26-green);
+  color: var(--eyebrow);
   font-family: var(--font-body);
   font-size: var(--s26-text-eyebrow);
   font-weight: 600;

@@ -148,9 +148,8 @@
   border-radius: var(--h2-radius, 1rem);
 }
 
-/* The dark-band head rule outranks .home2-eyebrow--light. Keep the green eyebrow. */
 .capabilities-hub .home2-section--dark .home2-eyebrow--light {
-  color: var(--h2-green);
+  color: var(--eyebrow);
 }
 
 .capabilities-hub .btn--primary,

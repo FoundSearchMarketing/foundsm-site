@@ -148,7 +148,7 @@ html:has(.home2) {
 
 .home2 .home2-eyebrow {
   margin: 0;
-  color: var(--h2-deep);
+  color: var(--eyebrow);
   font-family: var(--font-body);
   font-size: var(--h2-text-eyebrow);
   font-stretch: normal;
@@ -160,7 +160,7 @@ html:has(.home2) {
 }
 
 .home2 .home2-eyebrow--light {
-  color: var(--h2-green);
+  color: var(--eyebrow);
 }
 
 .home2-more {
@@ -847,14 +847,19 @@ a:hover > .home2-more {
 .rx-lbl {
   position: absolute;
   top: calc(22 * var(--u));
-  color: var(--rx-label);
   font-size: max(9px, calc(11 * var(--u)));
   line-height: 1;
   white-space: nowrap;
 }
 
+.rx-key,
+.rx-lbl {
+  color: var(--rx-label);
+}
+
 .rx-eyebrow {
   left: calc(24 * var(--u));
+  color: var(--eyebrow);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

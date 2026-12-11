@@ -126,7 +126,7 @@ const [firstTitleLine, ...remainingTitleLines] = titleLines;
 
   .event-hero__eyebrow {
     margin: 0;
-    color: inherit;
+    color: var(--eyebrow);
     font-size: 1.125rem;
     font-weight: 300;
     text-transform: uppercase;
@@ -162,7 +162,10 @@ const [firstTitleLine, ...remainingTitleLines] = titleLines;
     opacity: 1;
   }
 
-  .event-hero:not(.event-hero--light) .event-hero__eyebrow,
+  .event-hero:not(.event-hero--light) .event-hero__eyebrow {
+    color: var(--eyebrow);
+  }
+
   .event-hero:not(.event-hero--light) .event-hero__meta-item,
   .event-hero:not(.event-hero--light) .event-hero__chips span,
   .event-hero:not(.event-hero--light) .event-hero__stats p {

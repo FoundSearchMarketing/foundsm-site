@@ -8,6 +8,6 @@ Section fields use the global tokens in `src/styles/global.css`:
 - Gray: `--section-gray` (`#f2f3f2`).
 - Black: `--section-ink` (`#231f20`).
 
-Eyebrows use `--eyebrow-on-light` (`#3d7a1b`) on white, gray, and green, and `--eyebrow-on-dark` (`#8dc63f`) on black. `#3d7a1b` on `#eef1ec` is 4.61:1 and clears AA for the 13px eyebrow.
+Every eyebrow uses one token, `--eyebrow` (`#8DC63F`), on every background. Do not switch the color for light, gray, green, or black sections.
 
 Every section has one eyebrow above its main heading (hero and closing callout excepted pending Megan's call). Card titles, sub-headings, and other headlines inside a section do not get their own eyebrows. Do not add eyebrow copy until Megan approves it. The shared card grid and feature tabs can render an eyebrow when one is supplied.

@@ -1,5 +1,6 @@
 ---
 import MediaAsset from './MediaAsset.astro';
+import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 
 interface Props {
   headline?: string;
@@ -19,6 +20,7 @@ const {
 <section class="insights-hero" aria-label={headline}>
   <div class:list={['insights-hero__inner', { 'insights-hero__inner--text-only': !imageSrc }]}>
     <div class="insights-hero__copy">
+      <HeroBreadcrumbs />
       <h1 class="insights-hero__headline">{headline}</h1>
       <p class="insights-hero__body">{body}</p>
     </div>

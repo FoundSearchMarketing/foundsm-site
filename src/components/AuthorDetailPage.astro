@@ -1,5 +1,6 @@
 ---
 import { normalizeLegacyAssetUrl } from '../lib/legacyAssets';
+import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import { renderSimplePortableText } from '../lib/simplePortableText';
 import type { LegacyAuthorData, LegacyAuthorLatestPost } from '../lib/legacyPageData';
 
@@ -32,6 +33,7 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
 
 <section class="author-detail-hero" aria-labelledby="author-detail-heading">
   <div class="author-detail-hero__inner">
+    <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: 'Authors', href: '/insights/authors/' }, { label: author.name }]} />
     <h2 id="author-detail-heading">About the Author</h2>
     {decorativeImage && <img class="author-detail-hero__mark" src={decorativeImage} alt="" width="70" height="72" loading="eager" decoding="async" />}
   </div>

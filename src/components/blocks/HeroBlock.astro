@@ -1,4 +1,6 @@
 ---
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
+
 interface Props {
   headline: string;
   subheadline?: string;
@@ -21,6 +23,7 @@ const isCenter = alignment === 'center';
     </div>
   )}
   <div class={`container hero__content ${isCenter ? 'lp-hero--center' : ''}`}>
+    <HeroBreadcrumbs />
     <h1 class="hero__headline fade-in-up">{headline}</h1>
     {subheadline && <p class="hero__subtitle fade-in-up">{subheadline}</p>}
     {ctaText && ctaUrl && (

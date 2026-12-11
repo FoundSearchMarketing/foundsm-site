@@ -1,5 +1,6 @@
 ---
 import { legacyUploadAsset, normalizeLegacyAssetUrl } from '../../lib/legacyAssets';
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import type { InsightResourcePage } from '../../lib/insightResourceContent';
 
 interface Props {
@@ -17,22 +18,13 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     <section class="resource-hero s26-band s26-band--white" aria-label={page.heroTitle}>
       <div class="resource-hero__inner">
         <div class="resource-hero__copy">
+          <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: page.breadcrumbLabel }]} />
           <h1>{page.heroTitle}</h1>
           <p>{page.heroDescription}</p>
         </div>
         <img class="resource-hero__image" src={resourceImage(page.heroImage)} alt={page.heroTitle} width="434" height="609" loading="eager" fetchpriority="high" />
       </div>
     </section>
-
-    <nav class="resource-breadcrumb" aria-label="Breadcrumb">
-      <div class="resource-breadcrumb__inner">
-        <a href="/">Home</a>
-        <span aria-hidden="true">»</span>
-        <a href="/insights/">Insights</a>
-        <span aria-hidden="true">»</span>
-        <span>{page.breadcrumbLabel}</span>
-      </div>
-    </nav>
 
     <section class:list={['resource-listing', 's26-band', 's26-band--gray', { 'resource-listing--narrow': page.breadcrumbLabel === 'Tools and Guides' }]} aria-labelledby="resource-listing-title">
       <div class="resource-listing__inner">
@@ -74,6 +66,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     <section class="webinar-hero s26-band s26-band--white" style={`--webinar-hero-bg: url('${webinarHeroBg}')`} aria-label={page.heroTitle}>
       <div class="webinar-hero__inner">
         <div class="webinar-hero__copy">
+          <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: page.heroTitle }]} />
           <h1>{page.heroTitle}</h1>
           {page.kicker && <p class="webinar-hero__kicker">{page.kicker}</p>}
           {page.actionText && (
@@ -115,6 +108,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 {page.kind === 'video' && (
   <section class="video-page s26-band s26-band--white" aria-label={page.heading}>
     <div class="video-page__inner">
+      <HeroBreadcrumbs />
       <h1>{page.heading}</h1>
       <div class="video-page__frame">
         <iframe
@@ -139,6 +133,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
           <path d="m9 16 5 5 9-10"></path>
         </svg>
       </div>
+      <HeroBreadcrumbs />
       <h1>{page.heading}</h1>
       <p>Please use this <a href={page.linkHref}>link</a> if the video does not automatically pop up</p>
     </div>

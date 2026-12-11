@@ -1,5 +1,6 @@
 ---
 import MediaAsset from '../MediaAsset.astro';
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 
 interface HeroImage {
   src: string;
@@ -38,7 +39,6 @@ interface Props {
 }
 
 const {
-  eyebrow,
   title,
   intro,
   introHtml,
@@ -79,7 +79,7 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
 <section class={heroClass} style={heroStyle} aria-labelledby={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hero-heading`}>
   <div class="modern-hero__inner">
     <div class="modern-hero__copy">
-      {eyebrow && <p class="modern-hero__eyebrow">{eyebrow}</p>}
+      <HeroBreadcrumbs />
       <h1 id={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hero-heading`}>{title}</h1>
       {introHtml ? (
         <div class="modern-hero__intro" set:html={introHtml} />

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import { approachPageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
@@ -69,6 +70,7 @@ const schema = {
     <section class="approach-hero s26-band s26-band--white" aria-labelledby="approach-hero-title">
       <div class:list={['approach-shell', 'approach-hero__grid', !heroImage && 'approach-hero__grid--without-media']}>
         <div class="approach-hero__copy">
+          <HeroBreadcrumbs />
           <h1 id="approach-hero-title">
             {heroHeadingLines.map((line, index) => (
               <Fragment>{index > 0 && <br />}{line}</Fragment>

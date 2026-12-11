@@ -1,5 +1,6 @@
 ---
 import InsightResourcePage from './InsightResourcePage.astro';
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import { renderSimplePortableText } from '../../lib/simplePortableText';
 import { getInsightResourcePage } from '../../lib/insightResourceContent';
 import type { LegacyPageData } from '../../lib/legacyPageData';
@@ -22,7 +23,7 @@ const acFormId = page.form?.acFormId;
   <>
     <section class="legacy-hero s26-band s26-band--white" aria-label={page.hero.heading}>
       <div class="container legacy-hero__inner">
-        {page.hero.eyebrow && <p class="legacy-hero__eyebrow">{page.hero.eyebrow}</p>}
+        <HeroBreadcrumbs />
         <h1>{page.hero.heading}</h1>
         {page.hero.subheading && <p class="legacy-hero__subheading">{page.hero.subheading}</p>}
       </div>

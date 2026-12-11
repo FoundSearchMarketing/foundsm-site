@@ -1,6 +1,7 @@
 ---
 // No layout - self-contained page with its own dark theme
 import SEOHead from '../../components/SEOHead.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import { eventLandingPageQuery, sanityClient } from '../../lib/sanity';
 import { defaultEventLandingPageData, mergeEventLandingPageData } from '../../lib/morePageData';
 import { srcFor } from '../../lib/fixedPageRender';
@@ -841,10 +842,7 @@ const eventSchema = {
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot"></span>
-            {page.hero.eyebrow}
-          </div>
+          <HeroBreadcrumbs onDark />
           <h1>
             {page.hero.titleLines?.[0]}<br>
             {page.hero.accentLine && <Fragment><span class="accent">{page.hero.accentLine}</span><br /></Fragment>}

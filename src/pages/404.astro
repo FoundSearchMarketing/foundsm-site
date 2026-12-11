@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { notFoundPageQuery, sanityClient } from '../lib/sanity';
 import { defaultNotFoundPageData, mergeNotFoundPageData } from '../lib/morePageData';
 import { richHtml } from '../lib/fixedPageRender';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 
 const sanityPage = await sanityClient.fetch(notFoundPageQuery).catch(() => null);
 const page = mergeNotFoundPageData(sanityPage);
@@ -34,7 +35,7 @@ const schema = {
   <section class="not-found-hero s26-band s26-band--white" aria-labelledby="not-found-heading">
     <div class="not-found-hero__inner">
       <div class="not-found-hero__copy">
-        <p class="not-found-hero__eyebrow">Error {page.code}</p>
+        <HeroBreadcrumbs />
         <h1 id="not-found-heading">{page.heading}</h1>
         <div class="not-found-hero__body" set:html={richHtml(page.body)} />
 

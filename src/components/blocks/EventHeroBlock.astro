@@ -1,4 +1,6 @@
 ---
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
+
 interface MetaItem {
   icon?: string;
   label?: string;
@@ -25,7 +27,6 @@ interface Props {
 }
 
 const {
-  eyebrow,
   titleLines = [],
   accentLine,
   description,
@@ -43,7 +44,7 @@ const [firstTitleLine, ...remainingTitleLines] = titleLines;
 <section class={`event-hero event-hero--${theme}`} aria-labelledby="event-hero-title">
   <div class="event-hero__inner">
     <div class="event-hero__copy">
-      {eyebrow && <p class="event-hero__eyebrow">{eyebrow}</p>}
+      <HeroBreadcrumbs />
       <h1 id="event-hero-title">
         {firstTitleLine}
         {accentLine && <Fragment><br /><span>{accentLine}</span></Fragment>}

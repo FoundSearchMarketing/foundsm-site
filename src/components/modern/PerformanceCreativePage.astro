@@ -1,5 +1,6 @@
 ---
 import MediaAsset from '../MediaAsset.astro';
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 
 interface ImageProps {
   src: string;
@@ -61,6 +62,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 <section class="pc-hero s26-band s26-band--white" data-s26-pattern="paid" aria-labelledby={`${idPrefix}-hero-heading`}>
   <div class="pc-hero__inner">
     <div class="pc-hero__copy">
+      <HeroBreadcrumbs />
       <h1 id={`${idPrefix}-hero-heading`}>{hero.title}</h1>
       {hero.bodyHtml ? (
         <div class="pc-copy pc-hero__intro" set:html={hero.bodyHtml} />

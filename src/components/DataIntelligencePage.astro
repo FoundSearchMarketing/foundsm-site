@@ -1,5 +1,6 @@
 ---
 import MediaAsset from './MediaAsset.astro';
+import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import type { CapabilityDetailPageData } from '../lib/fixedPageData';
 import { cardsFor, imageProps, logosFor, richHtml } from '../lib/fixedPageRender';
 
@@ -43,6 +44,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
   <section class="di-hero s26-band s26-band--white" aria-labelledby="di-hero-heading">
     <div class="di-hero__inner">
       <div class="di-hero__copy">
+        <HeroBreadcrumbs />
         <h1 id="di-hero-heading">{page.hero.heading}</h1>
         <div class="di-hero__body" set:html={richHtml(page.hero.body)} />
       </div>

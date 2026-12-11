@@ -1,4 +1,6 @@
 ---
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
+
 interface Props {
   eyebrow?: string;
   title: string;
@@ -18,7 +20,6 @@ interface Props {
 }
 
 const {
-  eyebrow,
   title,
   intro,
   introHtml,
@@ -38,7 +39,7 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
 <section id={sectionId} class:list={['form-landing', 's26-band', 's26-band--ink', `form-landing--${variant}`, `form-landing--theme-${theme}`, { 'dark-band': variant === 'contact', 'form-landing--loads-form': loadFormScript }]} aria-labelledby={`${variant}-form-heading`}>
   <div class="form-landing__inner">
     <div class="form-landing__copy">
-      {eyebrow && <p class="form-landing__eyebrow">{eyebrow}</p>}
+      <HeroBreadcrumbs />
       <h1 id={`${variant}-form-heading`}>{title}</h1>
       {lead && <p class="form-landing__lead"><strong>{lead}</strong></p>}
       {introHtml ? <div class="form-landing__intro" set:html={introHtml} /> : introParagraphs.map((item) => <p>{item}</p>)}

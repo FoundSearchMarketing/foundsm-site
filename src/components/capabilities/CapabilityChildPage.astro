@@ -5,6 +5,7 @@
   as it is. Logo bars, stats and other proof blocks are not rendered.
 */
 import HomeTalk from '../home/HomeTalk.astro';
+import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import MediaAsset from '../MediaAsset.astro';
 import { sanityClient } from '../../lib/sanity';
 import { cardsFor, imageProps, richHtml, richText } from '../../lib/fixedPageRender';
@@ -86,22 +87,9 @@ const relatedTone = grids.length % 2 === 1 ? 'mint' : 'white';
   {hero?.title && (
     <section class="capability-child__hero s26-band s26-band--white" aria-labelledby="capability-child-hero-title">
       <div class="home2-shell">
-        <nav class="capability-child__crumbs" aria-label="Breadcrumb">
-          <ol>
-            {place.crumbs.map((crumb) => (
-              <li>
-                {crumb.href ? (
-                  <a href={crumb.href}>{crumb.label}</a>
-                ) : (
-                  <span aria-current="page">{crumb.label}</span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, ...place.crumbs]} />
         <div class:list={['capability-child__hero-grid', { 'capability-child__hero-grid--solo': !heroMedia }]}>
           <div class="capability-child__hero-copy">
-            {place.eyebrow && <p class="home2-eyebrow">{place.eyebrow}</p>}
             <h1 id="capability-child-hero-title">{hero.title}</h1>
             {heroIntro && <div class="capability-child__lead" set:html={heroIntro} />}
             {(heroCta || showRunLink) && (

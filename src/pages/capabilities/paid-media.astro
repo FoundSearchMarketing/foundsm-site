@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import { capabilityDetailPageQuery, sanityClient } from '../../lib/sanity';
 import { defaultCapabilityDetailPages, mergeCapabilityDetailPageData } from '../../lib/fixedPageData';
 import { richHtml, richText, srcFor } from '../../lib/fixedPageRender';
@@ -85,6 +86,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     <section class="paid-media-hero s26-band s26-band--white" aria-labelledby="paid-media-hero-heading">
       <div class="paid-media-hero__inner">
         <div class="paid-media-hero__copy">
+          <HeroBreadcrumbs />
           <h1 id="paid-media-hero-heading">{page.hero.heading || placeholder('hero heading')}</h1>
           <div class="paid-media-rich-text" set:html={sectionHtml(page.hero.body, 'hero copy')} />
         </div>

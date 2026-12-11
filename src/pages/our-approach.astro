@@ -584,7 +584,8 @@ const schema = {
       grid-template-columns: var(--split-hero-grid-columns);
       align-items: start;
       gap: var(--split-hero-gap);
-      inline-size: var(--split-hero-content-width);
+      inline-size: var(--s26-shell);
+      margin-inline: auto;
     }
 
     .approach-hero__grid--without-media {
@@ -1079,6 +1080,11 @@ const schema = {
 
       .approach-hero__media {
         order: 2;
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 1rem;
+        --media-asset-aspect-ratio: 16 / 9;
+        --media-asset-radius: 1rem;
       }
 
       .approach-intro {

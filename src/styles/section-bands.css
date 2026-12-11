@@ -434,11 +434,12 @@ body.site-2026 .btn--primary {
 }
 
 .s26-loop {
-  padding: 3rem 1.25rem;
+  padding: 3rem 0;
 }
 
 .s26-loop__inner {
-  width: min(calc(100% - (2 * var(--page-gutter))), var(--page-visual-content-width));
+  width: var(--s26-shell);
+  inline-size: var(--s26-shell);
   margin-inline: auto;
 }
 

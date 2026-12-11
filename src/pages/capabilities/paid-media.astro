@@ -86,7 +86,7 @@ const logos = mergeIndexed(page.logoMarquee?.logos, defaults.logoMarquee?.logos)
   alt: logo.alt || defaults.logoMarquee?.logos[index]?.alt || placeholder(`logo ${index + 1} alt`),
 }));
 const logoTracks = [...logos, ...logos];
-const journeyTones = ['green', 'red', 'orange', 'blue'];
+const journeyTones = ['green', 'green', 'green', 'green'];
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema}>
@@ -348,10 +348,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
 <style>
   .paid-media-page {
     --paid-media-dark: #231f20;
-    --paid-media-green: #8bc53f;
-    --paid-media-red: #f15a62;
-    --paid-media-orange: #ff9f1c;
-    --paid-media-blue: #28aee4;
+    --paid-media-green: #8dc63f;
     overflow: hidden;
     background: #ffffff;
   }
@@ -373,28 +370,24 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
   .paid-media-journey__inner,
   .paid-media-analytics__inner,
   .paid-media-cta__inner {
-    inline-size: min(100%, var(--content-max-width));
+    inline-size: var(--s26-shell);
     margin-inline: auto;
   }
 
   .paid-media-hero__inner {
-    inline-size: var(--split-hero-content-width);
-  }
-
-  .paid-media-hero__inner {
     display: grid;
-    grid-template-columns: var(--split-hero-grid-columns);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: start;
-    gap: var(--split-hero-gap);
+    gap: 2.5rem 3rem;
   }
 
   .paid-media-hero__copy {
-    padding-block-start: var(--split-hero-copy-padding-block-start);
-    padding-inline-start: var(--split-hero-copy-padding-inline-start);
+    padding-block-start: 0;
+    padding-inline-start: 0;
   }
 
   .paid-media-hero h1 {
-    max-inline-size: var(--split-hero-copy-max-width);
+    max-inline-size: none;
     margin: 0 0 1.5rem;
     font-size: var(--split-hero-title-size);
     line-height: var(--split-hero-title-line-height);
@@ -420,7 +413,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
   }
 
   .paid-media-hero .paid-media-rich-text {
-    max-inline-size: var(--split-hero-body-max-width);
+    max-inline-size: none;
     gap: 1rem;
     font-size: var(--split-hero-body-size);
     line-height: var(--split-hero-body-line-height);
@@ -428,59 +421,39 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
 
   .paid-media-hero__media {
     overflow: hidden;
-    margin-block-start: var(--split-hero-media-margin-block-start);
-    aspect-ratio: var(--split-hero-media-aspect-ratio);
-    border-radius: var(--split-hero-media-radius);
+    margin-block-start: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
     --media-asset-fit: cover;
-    --media-asset-radius: var(--split-hero-media-radius);
-  }
-
-  @media (min-width: 1025px) {
-    .paid-media-work__inner,
-    .paid-media-tabs__inner,
-    .paid-media-journey__inner,
-    .paid-media-analytics__inner,
-    .paid-media-cta__inner {
-      inline-size: var(--page-visual-content-width);
-    }
+    --media-asset-radius: 1rem;
   }
 
   .paid-media-work {
-    padding: 0 var(--gutter) clamp(3rem, 5vw, 5rem);
-  }
-
-  @media (min-width: 1025px) {
-    .paid-media-work {
-      padding-bottom: 0;
-    }
-
-    .paid-media-work__inner {
-      align-items: end;
-    }
-
-    .paid-media-work__media {
-      align-self: end;
-      margin: 0;
-    }
-
-    .paid-media-work__media :global(.media-asset),
-    .paid-media-work__media :global(img) {
-      display: block;
-      margin-bottom: 0;
-    }
+    padding: clamp(3rem, 5vw, 5rem) 0;
   }
 
   .paid-media-work__inner {
     display: grid;
-    grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(3rem, 6vw, 6.5rem);
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 3rem);
   }
 
   .paid-media-work__media {
     display: grid;
-    place-items: center;
-    --media-asset-inline-size: min(100%, 38rem);
+    place-items: start;
+    align-self: start;
+    --media-asset-fit: contain;
+    --media-asset-inline-size: 100%;
+  }
+
+  .paid-media-work__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-block-size: 12rem;
+    object-fit: contain;
+    object-position: center;
   }
 
   .paid-media-work h2,
@@ -496,7 +469,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
   }
 
   .paid-media-tabs {
-    padding: clamp(2rem, 4vw, 3rem) var(--gutter) clamp(1.25rem, 2vw, 1.75rem);
+    padding: clamp(2rem, 4vw, 3rem) 0 clamp(1.25rem, 2vw, 1.75rem);
   }
 
   .paid-media-tabs__inner {
@@ -522,7 +495,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     gap: 1rem;
     min-block-size: 5.55rem;
     padding: 0;
-    color: rgba(26, 26, 26, 0.56);
+    color: #231f20;
     text-align: left;
     font-size: 1.13rem;
     font-weight: 800;
@@ -540,7 +513,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     inline-size: 0.35rem;
     overflow: hidden;
     border-radius: 999px;
-    background: rgba(26, 26, 26, 0.18);
+    background: rgba(141, 198, 63, 0.35);
   }
 
   .paid-media-tabs__rail::before {
@@ -550,7 +523,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     transform: scaleY(0);
     transform-origin: top;
     border-radius: inherit;
-    background: #1a1a1a;
+    background: #8dc63f;
     transition: transform 220ms ease;
   }
 
@@ -562,7 +535,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     inline-size: 3rem;
     block-size: 3rem;
     object-fit: contain;
-    opacity: 0.42;
+    opacity: 1;
   }
 
   .paid-media-tabs__tab.is-active .paid-media-tabs__icon {
@@ -598,7 +571,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
 
   /* Field + street-map artwork come from .dark-band in global.css. */
   .paid-media-journey {
-    padding: clamp(4rem, 5vw, 5rem) var(--gutter) clamp(4rem, 5vw, 5.5rem);
+    padding: clamp(4rem, 5vw, 5rem) 0 clamp(4rem, 5vw, 5.5rem);
   }
 
   .paid-media-section-heading {
@@ -607,8 +580,8 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
   }
 
   .paid-media-section-heading--center {
-    margin-inline: auto;
-    text-align: center;
+    margin-inline: 0;
+    text-align: start;
   }
 
   .paid-media-section-heading--dark h2 {
@@ -641,7 +614,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     padding: 1.35rem 3rem 1.35rem 2rem;
     border: 4px solid var(--card-tone);
     border-radius: 999px;
-    background: #9e9e9f;
+    background: #ffffff;
     color: var(--paid-media-dark);
     transition:
       background-color var(--transition-fast),
@@ -656,16 +629,16 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     transform: translateY(-2px);
   }
 
-  .paid-media-journey-card--green { --card-tone: var(--paid-media-green); }
-  .paid-media-journey-card--red { --card-tone: var(--paid-media-red); }
-  .paid-media-journey-card--orange { --card-tone: var(--paid-media-orange); }
-  .paid-media-journey-card--blue { --card-tone: var(--paid-media-blue); }
+  .paid-media-journey-card--green,
+  .paid-media-journey-card--red,
+  .paid-media-journey-card--orange,
+  .paid-media-journey-card--blue { --card-tone: var(--paid-media-green); }
 
   .paid-media-journey-card__icon {
     inline-size: 8rem;
     block-size: 8rem;
     object-fit: contain;
-    filter: brightness(0) invert(1);
+    filter: none;
   }
 
   .paid-media-journey-card h3 {
@@ -708,7 +681,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
   }
 
   .paid-media-analytics {
-    padding: clamp(4rem, 6vw, 6rem) var(--gutter) clamp(4rem, 6vw, 6rem);
+    padding: clamp(4rem, 6vw, 6rem) 0;
   }
 
   .paid-media-analytics__grid {
@@ -754,7 +727,7 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 2rem;
-    padding: 2.5rem;
+    padding: 2.5rem 0;
   }
 
   .paid-media-cta__copy {
@@ -912,7 +885,9 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
     }
 
     .paid-media-hero__media {
-      border-radius: var(--split-hero-media-radius);
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
     }
 
     .paid-media-work {
@@ -1036,11 +1011,11 @@ const journeyTones = ['green', 'red', 'orange', 'blue'];
 
     .paid-media-cta .paid-media-rich-text {
       font-size: 0.8rem;
-      text-align: center;
+      text-align: start;
     }
 
     .paid-media-cta__button {
-      justify-self: center;
+      justify-self: start;
     }
 
     .paid-media-logos {

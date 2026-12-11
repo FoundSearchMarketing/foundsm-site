@@ -494,7 +494,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   .pc-tabs__panel {
     display: flex;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 1.875rem;
     inline-size: 100%;
   }
@@ -505,8 +505,11 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
   .pc-tabs__panel-copy,
   .pc-tabs__panel-media {
-    flex-basis: 50%;
     min-inline-size: 0;
+  }
+
+  .pc-tabs__panel-copy {
+    flex: 1 1 auto;
   }
 
   .pc-tabs__panel-copy {
@@ -516,10 +519,18 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-tabs__panel-media {
+    flex: 0 0 auto;
+    width: min(100%, 25rem);
+    aspect-ratio: 16 / 9;
+    max-block-size: 16.25rem;
     overflow: hidden;
-    border-radius: 2.5rem;
-    --media-asset-radius: 2.5rem;
+    border-radius: 1rem;
+    --media-asset-radius: 1rem;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
+    --media-asset-fit: cover;
     --media-asset-max-inline-size: 100%;
+    --media-asset-max-block-size: none;
   }
 
   .pc-experience {
@@ -555,29 +566,33 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
   .pc-experience__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(22.5rem, 26.25rem);
+    align-items: start;
     gap: 2rem;
     margin-block-start: 1.875rem;
   }
 
   .pc-experience__media {
+    order: 2;
     display: grid;
     justify-items: start;
     align-self: start;
-    width: min(100%, 14rem);
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
+    border-radius: 1rem;
     --media-asset-radius: 1rem;
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
-    --media-asset-fit: contain;
+    --media-asset-fit: cover;
   }
 
   .pc-experience__copy {
+    order: 1;
     display: grid;
     align-content: start;
     gap: 4.75rem;
-    padding-block-start: 1.5rem;
+    padding-block-start: 0;
   }
 
   .pc-experience__proof-list {
@@ -586,7 +601,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-experience__proof {
-    margin-inline-start: 1.875rem;
+    margin-inline-start: 0;
     padding-inline-start: 1.25rem;
     border-inline-start: 0.3125rem solid #8dc63f;
     color: #ffffff;
@@ -627,6 +642,11 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     .pc-work__inner,
     .pc-experience__grid {
       grid-template-columns: 1fr;
+    }
+
+    .pc-experience__media,
+    .pc-experience__copy {
+      order: 0;
     }
 
     .pc-hero__inner {
@@ -678,7 +698,8 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
     .pc-tabs__inner {
       flex-direction: column;
-      padding: 2.1875rem 1.5625rem;
+      padding-block: 2.1875rem;
+      padding-inline: 0;
     }
 
     .pc-tabs__nav,
@@ -759,8 +780,12 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     .pc-tabs__panel-media {
       order: 2;
       display: block;
-      inline-size: min(100%, 12.5rem);
-      margin-inline: auto;
+      inline-size: 100%;
+      width: 100%;
+      max-inline-size: none;
+      max-block-size: none;
+      margin-inline: 0;
+      aspect-ratio: 16 / 9;
     }
 
     .pc-experience {
@@ -780,7 +805,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     }
 
     .pc-experience__proof {
-      margin-inline-start: 1.875rem;
+      margin-inline-start: 0;
       font-size: 1.125rem;
       line-height: 1.75;
     }

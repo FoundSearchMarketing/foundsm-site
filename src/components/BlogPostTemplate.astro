@@ -1,6 +1,7 @@
 ---
 import type { BlogPost, BlogPostNavigation } from '../lib/blogPosts';
 import StaleNotice from './StaleNotice.astro';
+import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import '../styles/blog-post.css';
 
 interface Props {
@@ -18,7 +19,7 @@ const hasHeroMedia = Boolean(post.featuredVideo || post.heroImage);
     <header class="blog-post__hero s26-band s26-band--white">
       <div class="blog-post__hero-inner">
         <div class="blog-post__hero-copy">
-          <a class="blog-post__back-link" href="/insights/">← All Articles</a>
+          <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.title }]} />
           <h1 class="blog-post__title" id="post-title" itemprop="headline">{post.title}</h1>
           <div class="blog-post__meta" aria-label="Post metadata">
             {authorLabel && (

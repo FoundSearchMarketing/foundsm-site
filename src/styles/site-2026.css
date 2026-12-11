@@ -116,12 +116,12 @@ body.site-2026 .btn--outline:focus-visible {
   color: var(--s26-muted, #5c6560);
 }
 
-:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs,
-:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs [aria-current='page'] {
+:is(.s26-band--ink, .dark-band, .modern-hero--dark, .resource-hero, .webinar-hero) .hero-crumbs,
+:is(.s26-band--ink, .dark-band, .modern-hero--dark, .resource-hero, .webinar-hero) .hero-crumbs [aria-current='page'] {
   color: rgba(255, 255, 255, 0.72);
 }
 
-:is(.s26-band--ink, .dark-band, .modern-hero--dark) .hero-crumbs a {
+:is(.s26-band--ink, .dark-band, .modern-hero--dark, .resource-hero, .webinar-hero) .hero-crumbs a {
   color: #fff;
 }
 

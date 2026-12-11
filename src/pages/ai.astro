@@ -8,6 +8,7 @@
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import StatementBand from '../components/modern/StatementBand.astro';
 import { aiPageQuery, sanityClient } from '../lib/sanity';
 import { mergeAiPageData } from '../lib/aiPageData';
@@ -54,7 +55,7 @@ const schema = {
     <section class="ai-hero" aria-labelledby="ai-hero-title">
       <div class:list={['ai-hero__inner', { 'ai-hero__inner--text-only': !heroMedia }]}>
         <div class="ai-hero__copy">
-          {page.hero.eyebrow && <p class="eyebrow-2026">{page.hero.eyebrow}</p>}
+          <HeroBreadcrumbs />
           <h1 id="ai-hero-title" class="ai-hero__title">{page.hero.heading}</h1>
           <div class="ai-hero__text" set:html={richHtml(page.hero.body)} />
           {page.hero.cta?.label && page.hero.cta?.href && (

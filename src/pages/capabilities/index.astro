@@ -4,6 +4,7 @@ import MediaAsset from '../../components/MediaAsset.astro';
 import StatementBand from '../../components/modern/StatementBand.astro';
 import PracticeCard from '../../components/capabilities/PracticeCard.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import { capabilitiesPageQuery, homePageQuery, sanityClient } from '../../lib/sanity';
 import { defaultCapabilitiesPageData, mergeCapabilitiesPageData } from '../../lib/fixedPageData';
 import { imageProps, richHtml } from '../../lib/fixedPageRender';
@@ -85,6 +86,7 @@ const schema = {
     <section class="capabilities-hero" aria-labelledby="capabilities-hero-title">
       <div class:list={['capabilities-hero__inner home2-hero__grid', { 'capabilities-hero__inner--text-only': !heroMedia }]}>
         <div class="capabilities-hero__copy">
+          <HeroBreadcrumbs />
           <h1 id="capabilities-hero-title" class="capabilities-hero__title">
             {heroKeep ? (
               <>

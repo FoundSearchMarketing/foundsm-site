@@ -1,5 +1,6 @@
 ---
 import MediaAsset from './MediaAsset.astro';
+import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import type { CapabilityDetailPageData } from '../lib/fixedPageData';
 import { cardsFor, imageProps, richHtml } from '../lib/fixedPageRender';
 
@@ -30,6 +31,7 @@ const secondActionColumn = actionItems.slice(3);
   <section class="da-hero s26-band s26-band--white" aria-labelledby="data-activation-hero-heading">
     <div class="da-hero__inner">
       <div class="da-hero__copy">
+        <HeroBreadcrumbs />
         <h1 id="data-activation-hero-heading">{page.hero.heading}</h1>
         <div class="da-hero__body" set:html={richHtml(page.hero.body)} />
       </div>

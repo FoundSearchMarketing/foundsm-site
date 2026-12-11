@@ -548,7 +548,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
 
   .paid-media-tabs__panel {
     display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(18rem, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(22.5rem, 26.25rem);
     align-items: start;
     gap: clamp(2rem, 4vw, 4rem);
   }
@@ -569,18 +569,29 @@ const journeyTones = ['green', 'green', 'green', 'green'];
 
   .paid-media-tabs__panel-media {
     align-self: start;
-    --media-asset-fit: contain;
-    --media-asset-max-inline-size: min(100%, 16rem);
-    --media-asset-max-block-size: 6rem;
+    justify-self: stretch;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-block-size: 16.25rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
+    --media-asset-max-inline-size: 100%;
+    --media-asset-max-block-size: none;
+    --media-asset-aspect-ratio: auto;
+    --media-asset-fit: cover;
+    --media-asset-radius: 1rem;
   }
 
+  .paid-media-tabs__panel-media :global(.media-asset),
   .paid-media-tabs__panel-media :global(img) {
     display: block;
-    width: auto;
-    height: auto;
-    max-block-size: 6rem;
+    width: 100%;
+    height: 100%;
+    max-block-size: none;
     max-inline-size: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   /* Field + street-map artwork come from .dark-band in global.css. */
@@ -858,6 +869,13 @@ const journeyTones = ['green', 'green', 'green', 'green'];
       grid-template-columns: 1fr;
     }
 
+    .paid-media-tabs__panel-media {
+      width: 100%;
+      max-block-size: none;
+      aspect-ratio: 16 / 9;
+      margin-inline: 0;
+    }
+
     .paid-media-journey__grid {
       grid-template-columns: 1fr;
     }
@@ -946,9 +964,9 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     }
 
     .paid-media-tabs__panel-media {
-      --media-asset-max-block-size: 16rem;
-      max-block-size: 16rem;
-      margin-inline: auto;
+      width: 100%;
+      margin-inline: 0;
+      justify-self: stretch;
     }
 
     .paid-media-journey {

@@ -215,7 +215,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="approach-partnerships s26-band s26-band--mint" id="partnerships" aria-labelledby="approach-partnerships-title">
+    <section class="approach-partnerships s26-band s26-band--white" id="partnerships" aria-labelledby="approach-partnerships-title">
       <div class="approach-shell">
         <div class="approach-section-header approach-section-header--center">
           {page.partnerships.eyebrow && <p class="approach-eyebrow">{page.partnerships.eyebrow}</p>}
@@ -295,7 +295,7 @@ const schema = {
       </div>
     </section>
 
-    <div class="s26-band s26-band--ink">
+    <div class="s26-band s26-band--mint">
       <HomeTalk talk={talk} />
     </div>
   </div>
@@ -552,7 +552,7 @@ const schema = {
     }
 
     .approach-section-header--center {
-      text-align: center;
+      text-align: start;
     }
 
     .approach-section-header h2 {
@@ -566,7 +566,7 @@ const schema = {
 
     .approach-section-header p:not(.approach-eyebrow),
     .approach-section-header__body {
-      margin: 1.5rem auto 0;
+      margin: 1.5rem 0 0;
       max-inline-size: 48rem;
       color: var(--approach-color-text);
       font-size: var(--approach-body-size);
@@ -667,7 +667,7 @@ const schema = {
 
     .approach-intro .approach-eyebrow,
     .approach-intro h2 {
-      text-align: center;
+      text-align: start;
     }
 
     .approach-intro h2 {
@@ -682,7 +682,7 @@ const schema = {
     .approach-intro__grid {
       display: grid;
       grid-template-columns: var(--split-hero-grid-columns);
-      align-items: center;
+      align-items: start;
       gap: 3.125rem;
       margin-block-start: 1.5rem;
       padding-inline: 0.625rem;
@@ -704,7 +704,8 @@ const schema = {
 
     .approach-intro__media {
       overflow: hidden;
-      aspect-ratio: var(--split-hero-media-aspect-ratio);
+      aspect-ratio: 16 / 9;
+      max-block-size: 16rem;
       border-radius: var(--split-hero-media-radius);
       background: var(--color-white);
       --media-asset-inline-size: 100%;
@@ -722,10 +723,10 @@ const schema = {
 
     .approach-callout__grid {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 3.125rem;
-      padding-inline: 3.75rem;
+      gap: 2rem 3rem;
+      padding-inline: 0;
     }
 
     .approach-callout h2 {
@@ -790,7 +791,7 @@ const schema = {
       inline-size: 0.375rem;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(35, 31, 32, 0.15);
+      background: #eef1ec;
     }
 
     .approach-advantages__rail span {
@@ -799,7 +800,7 @@ const schema = {
       inset-block-start: 0;
       block-size: 0;
       border-radius: inherit;
-      background: var(--approach-color-text);
+      background: #8dc63f;
       transition: block-size var(--transition-base);
     }
 
@@ -891,12 +892,7 @@ const schema = {
     }
 
     .approach-partnerships__tabs::before {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: url('/images/pages/our-approach/topography-light.svg') center / cover no-repeat;
-      content: '';
-      opacity: 0.05;
+      content: none;
     }
 
     .approach-partnerships__tabs > * {
@@ -916,7 +912,7 @@ const schema = {
       padding: 0 1.25rem 0 1.5625rem;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.55);
+      color: #8dc63f;
       font-family: var(--font-body);
       font-size: var(--approach-control-size);
       font-weight: 700;
@@ -933,7 +929,7 @@ const schema = {
       inline-size: 0.375rem;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(141, 198, 63, 0.35);
     }
 
     .approach-partnerships__tab-rail span {
@@ -942,7 +938,7 @@ const schema = {
       inset-block-start: 0;
       block-size: 0;
       border-radius: inherit;
-      background: var(--color-white);
+      background: #8dc63f;
       transition: block-size var(--transition-base);
     }
 

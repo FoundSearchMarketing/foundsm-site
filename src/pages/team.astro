@@ -92,7 +92,7 @@ const leaders = leaderSource
   />
   </div>
 
-  <div class="s26-band s26-band--mint">
+  <div class="s26-band s26-band--ink">
     <HomeTalk talk={talk} />
   </div>
 
@@ -101,9 +101,13 @@ const leaders = leaderSource
 <style>
   :global(.leadership-section--centered .leadership-section__header),
   :global(.leadership-section--centered .leadership-section__header h2),
+  :global(.leadership-section--centered .leadership-section__header div),
   :global(.leadership-section--centered .leadership-section__header p) {
-    justify-items: start;
-    margin-inline: 0;
+    justify-items: stretch !important;
+    justify-self: start !important;
+    inline-size: 100%;
+    max-inline-size: none !important;
+    margin-inline: 0 !important;
     text-align: start !important;
   }
 

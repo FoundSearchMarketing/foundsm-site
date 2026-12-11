@@ -50,7 +50,7 @@ const imageAlt = (item: { imageAlt?: string; alt?: string; title?: string } = {}
   item.imageAlt || item.alt || fallback.imageAlt || fallback.alt || item.title || fallback.title || '';
 
 const heroImage = mediaSrc(page.hero, defaults.hero);
-const splitImage = mediaSrc(page.split, defaults.split);
+const splitImage = '/images/pages/capabilities/performance-media-ecosystem.webp';
 const tabs = mergeIndexed(page.featureTabs?.tabs, defaults.featureTabs?.tabs).map((tab, index) => {
   const fallback = defaults.featureTabs?.tabs[index] || {};
   return {
@@ -441,19 +441,23 @@ const journeyTones = ['green', 'green', 'green', 'green'];
 
   .paid-media-work__media {
     display: grid;
+    justify-self: start;
     place-items: start;
     align-self: start;
+    width: max-content;
+    max-inline-size: 100%;
     --media-asset-fit: contain;
-    --media-asset-inline-size: 100%;
+    --media-asset-inline-size: auto;
   }
 
   .paid-media-work__media :global(img) {
     display: block;
-    width: 100%;
+    width: auto;
     height: auto;
     max-block-size: 12rem;
+    max-inline-size: 12rem;
     object-fit: contain;
-    object-position: center;
+    object-position: left center;
   }
 
   .paid-media-work h2,
@@ -545,7 +549,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   .paid-media-tabs__panel {
     display: grid;
     grid-template-columns: minmax(0, 0.82fr) minmax(18rem, 1fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2rem, 4vw, 4rem);
   }
 
@@ -564,9 +568,19 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   }
 
   .paid-media-tabs__panel-media {
+    align-self: start;
     --media-asset-fit: contain;
-    --media-asset-max-inline-size: min(100%, 31rem);
-    --media-asset-max-block-size: 26rem;
+    --media-asset-max-inline-size: min(100%, 16rem);
+    --media-asset-max-block-size: 6rem;
+  }
+
+  .paid-media-tabs__panel-media :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-block-size: 6rem;
+    max-inline-size: 100%;
+    object-fit: contain;
   }
 
   /* Field + street-map artwork come from .dark-band in global.css. */
@@ -637,7 +651,11 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   .paid-media-journey-card__icon {
     inline-size: 8rem;
     block-size: 8rem;
+    padding: 1.15rem;
+    box-sizing: border-box;
     object-fit: contain;
+    background: #8dc63f;
+    border-radius: 1.25rem;
     filter: none;
   }
 
@@ -658,26 +676,13 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   }
 
   .paid-media-journey-card__detail {
-    max-block-size: 0;
-    margin-block-start: 0;
-    overflow: hidden;
-    opacity: 0;
+    max-block-size: none;
+    margin-block-start: 0.65rem;
+    overflow: visible;
+    opacity: 1;
     font-size: 0.95rem;
     font-weight: 500;
     line-height: 1.5;
-    transition:
-      max-block-size 220ms ease,
-      margin-block-start 220ms ease,
-      opacity 180ms ease;
-  }
-
-  .paid-media-journey-card:hover .paid-media-journey-card__detail,
-  .paid-media-journey-card:focus .paid-media-journey-card__detail,
-  .paid-media-journey-card:focus-visible .paid-media-journey-card__detail,
-  .paid-media-journey-card:focus-within .paid-media-journey-card__detail {
-    max-block-size: 18rem;
-    margin-block-start: 0.65rem;
-    opacity: 1;
   }
 
   .paid-media-analytics {
@@ -960,12 +965,12 @@ const journeyTones = ['green', 'green', 'green', 'green'];
 
     .paid-media-journey-card {
       grid-template-columns: 1fr;
-      justify-items: center;
+      justify-items: start;
       gap: 0.75rem;
-      min-block-size: 14.5rem;
-      padding: 1.5rem 2rem;
-      border-radius: 5rem;
-      text-align: center;
+      min-block-size: 0;
+      padding: 1.5rem 1.25rem;
+      border-radius: 1.5rem;
+      text-align: start;
     }
 
     .paid-media-journey-card__icon {

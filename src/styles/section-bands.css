@@ -221,6 +221,66 @@ body.site-2026 main .s26-band:has(> .home2-talk) {
   padding-block: 0 !important;
 }
 
+/* The closing form is the homepage green on every page, so the white card
+   sits on green the way it does above the white footer on the homepage. */
+.s26-band:has(> .home2-talk) {
+  background-color: var(--section-green) !important;
+  background-image: none !important;
+}
+
+.s26-band:has(> .home2-talk) :is(h1, h2, h3, h4, li),
+.s26-band:has(> .home2-talk) .home2-head h2 {
+  color: #231f20 !important;
+}
+
+.s26-band:has(> .home2-talk) .home2-head p:not([class*='eyebrow']) {
+  color: #4a4547 !important;
+}
+
+/* A green form cannot follow a green section. That section becomes black. */
+:is(
+  .s26-band--mint:has(+ .s26-band > .home2-talk),
+  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+) {
+  background-color: var(--section-ink) !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+:is(
+  .s26-band--mint:has(+ .s26-band > .home2-talk),
+  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+)::before {
+  content: none !important;
+}
+
+:is(
+  .s26-band--mint:has(+ .s26-band > .home2-talk),
+  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+) :is(h1, h2, h3, h4, p, li):not([class*='eyebrow']) {
+  color: #fff !important;
+}
+
+:is(
+  .s26-band--mint:has(+ .s26-band > .home2-talk),
+  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+) :is(
+  .modern-card,
+  .proof-card--metric,
+  .resource-card__inner,
+  .webinar-form-card
+) :is(h1, h2, h3, h4, p, li, a, span, label) {
+  color: #231f20 !important;
+}
+
+:is(
+  .s26-band--mint:has(+ .s26-band > .home2-talk),
+  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+) :is(a.btn--dark, .btn--dark, a.btn--primary, .btn--primary) {
+  background: #8dc63f !important;
+  color: #231f20 !important;
+}
+
 body.site-2026 main .s26-band > section.home2-talk {
   padding-block: var(--h2-section) !important;
 }
@@ -276,9 +336,17 @@ body.site-2026 main [class*='eyebrow'] {
   text-transform: uppercase !important;
 }
 
-/* The talk form stacks its eyebrow with the homepage's 14px head gap.
+/* Stacks that already gap 14px between an eyebrow and its heading.
    The shared eyebrow margin would add a second 14px. */
-body.site-2026 main .home2-talk .home2-eyebrow {
+body.site-2026 main :is(
+  .home2-head,
+  .capabilities-outcomes__intro,
+  .home2-case__copy,
+  .home2-engage__copy,
+  .home2-panel__copy,
+  .home2-team__copy,
+  .home2-research__col
+) > [class*='eyebrow'] {
   margin-bottom: 0 !important;
 }
 

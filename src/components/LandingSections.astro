@@ -5,10 +5,15 @@ import { assignBands, patternForPath } from '../lib/sectionBands';
 interface Props {
   sections?: any[];
   path: string;
+  /** When a homepage-green form follows, the last section stays white so green does not stack. */
+  beforeGreenForm?: boolean;
 }
 
-const { sections = [], path } = Astro.props;
+const { sections = [], path, beforeGreenForm = false } = Astro.props;
 const bands = assignBands(sections.map((section) => section?._type || 'textBlock'));
+if (beforeGreenForm && bands.length > 1 && bands[bands.length - 1] === 'mint') {
+  bands[bands.length - 1] = 'white';
+}
 const pattern = patternForPath(path);
 ---
 

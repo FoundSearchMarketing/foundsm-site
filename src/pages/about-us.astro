@@ -268,7 +268,7 @@ const schema = {
           <h2 id="about-approach-heading">{page.approach.heading}</h2>
           <div set:html={aboutRichHtml(page.approach.body)} />
           {page.approach.cta?.label && page.approach.cta?.href && (
-            <a class="btn btn--dark btn--lg about-button" href={page.approach.cta.href}>{page.approach.cta.label}</a>
+            <a class="btn btn--primary btn--lg about-button" href={page.approach.cta.href}>{page.approach.cta.label}</a>
           )}
         </div>
       </div>
@@ -280,7 +280,7 @@ const schema = {
           <h2 id="about-team-heading">{page.team.heading}</h2>
           <div class="about-team__text" set:html={aboutRichHtml(page.teamCta.body)} />
           {page.teamCta.cta?.label && page.teamCta.cta?.href && (
-            <a class="btn btn--dark btn--lg about-button about-team__button" href={page.teamCta.cta.href}>{page.teamCta.cta.label}</a>
+            <a class="btn btn--primary btn--lg about-button about-team__button" href={page.teamCta.cta.href}>{page.teamCta.cta.label}</a>
           )}
         </div>
 
@@ -733,7 +733,7 @@ const schema = {
       height: 100%;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(141, 198, 63, 0.45);
     }
 
     .values-tabs__tab-bar::before {
@@ -1044,7 +1044,22 @@ const schema = {
 
       .about-split {
         grid-template-columns: minmax(20rem, 38rem) minmax(0, 1fr);
+        align-items: stretch;
         gap: 4rem;
+      }
+
+      .about-split__media {
+        align-self: stretch;
+        aspect-ratio: auto;
+        min-block-size: 0;
+      }
+
+      .about-split__media :global(.media-asset) {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
       }
 
       .about-split--text-only {
@@ -1128,7 +1143,17 @@ const schema = {
       }
 
       .about-who__media {
-        display: none;
+        display: block;
+        justify-self: stretch;
+        inline-size: 100%;
+        max-width: none;
+        margin-inline: 0;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        --media-asset-aspect-ratio: 16 / 9;
+        --media-asset-inline-size: 100%;
+        --media-asset-block-size: 100%;
+        --media-asset-fit: cover;
       }
     }
 
@@ -1181,7 +1206,9 @@ const schema = {
 
       .about-who__media {
         order: -1;
-        max-width: min(100%, 21.25rem);
+        inline-size: 100%;
+        max-width: none;
+        margin-inline: 0;
         margin-bottom: 0;
       }
 
@@ -1359,7 +1386,8 @@ const schema = {
       min-height: 0;
       overflow: hidden;
       border-radius: 1.75rem;
-      background: #2e2a2b;
+      background: #231f20;
+      box-shadow: inset 0 0 0 1px rgba(141, 198, 63, 0.7);
     }
 
     .values-card .values-tabs__panel-copy {
@@ -1422,7 +1450,7 @@ const schema = {
 
       .values-layout .values-tabs__tab {
         border-left: 0;
-        border-bottom: 3px solid rgba(255, 255, 255, 0.18);
+        border-bottom: 3px solid rgba(141, 198, 63, 0.45);
         border-radius: 0.625rem 0.625rem 0 0;
         padding: 0.75rem;
         font-size: 0.875rem;
@@ -1430,7 +1458,7 @@ const schema = {
 
       .values-layout .values-tabs__tab[aria-selected='true'],
       .values-layout .values-tabs__tab.is-active {
-        border-bottom-color: #8bc53f;
+        border-bottom-color: #8dc63f;
       }
 
       .values-card {

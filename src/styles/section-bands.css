@@ -105,7 +105,7 @@ section.s26-band .s26-on-dark :is(h1, h2, h3, h4, p, li, summary, blockquote) {
 }
 
 section.s26-band .approach-partnerships__tab {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: #8dc63f !important;
 }
 
 section.s26-band .approach-partnerships__tab[aria-selected='true'] {

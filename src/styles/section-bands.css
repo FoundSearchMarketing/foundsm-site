@@ -455,6 +455,27 @@ body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
   margin-inline: auto !important;
 }
 
+/* Proof, card grids, and closing callouts use that same shell. */
+body.site-2026 main .s26-band :is(.proof-mosaic, .card-grid-section, .modern-cta) {
+  padding-inline: 0 !important;
+}
+
+body.site-2026 main .s26-band :is(.proof-mosaic__inner, .card-grid-section__inner, .modern-cta__inner) {
+  width: var(--s26-shell) !important;
+  inline-size: var(--s26-shell) !important;
+  max-inline-size: none !important;
+  margin-inline: auto !important;
+}
+
+body.site-2026 main .s26-band .modern-cta--panel .modern-cta__inner {
+  padding-inline: 0 !important;
+}
+
+body.site-2026 main .modern-cta--green :is(a.btn, .btn) {
+  background: #8dc63f !important;
+  color: #231f20 !important;
+}
+
 .s26-loop h2 {
   margin: 0 0 1.25rem;
 }

@@ -27,7 +27,7 @@ const buttonOnly = !title && paragraphs.length === 0 && !bodyHtml;
 const bandClass = theme === 'green' ? 'green-band' : theme === 'dark' ? 'dark-band' : '';
 const classes = ['modern-cta', `modern-cta--${theme}`, `modern-cta--${align}`, `modern-cta--${layoutPreset}`, bandClass, buttonOnly ? 'modern-cta--button-only' : ''].filter(Boolean).join(' ');
 const bodyClasses = ['modern-cta__body', bandClass ? `${bandClass}__body` : ''].filter(Boolean).join(' ');
-const buttonVariant = theme === 'green' || theme === 'light' ? 'btn--dark' : 'btn--primary';
+const buttonVariant = theme === 'light' ? 'btn--dark' : 'btn--primary';
 const buttonSize = buttonOnly ? ' btn--lg' : '';
 ---
 

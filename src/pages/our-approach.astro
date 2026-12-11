@@ -215,7 +215,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="approach-partnerships s26-band s26-band--white" id="partnerships" aria-labelledby="approach-partnerships-title">
+    <section class="approach-partnerships s26-band s26-band--mint" id="partnerships" aria-labelledby="approach-partnerships-title">
       <div class="approach-shell">
         <div class="approach-section-header approach-section-header--center">
           {page.partnerships.eyebrow && <p class="approach-eyebrow">{page.partnerships.eyebrow}</p>}
@@ -295,7 +295,7 @@ const schema = {
       </div>
     </section>
 
-    <div class="s26-band s26-band--mint">
+    <div class="s26-band s26-band--white">
       <HomeTalk talk={talk} />
     </div>
   </div>
@@ -547,8 +547,8 @@ const schema = {
     }
 
     .approach-section-header {
-      max-inline-size: 58rem;
-      margin-inline: auto;
+      max-inline-size: none;
+      margin-inline: 0;
     }
 
     .approach-section-header--center {
@@ -685,7 +685,7 @@ const schema = {
       align-items: start;
       gap: 3.125rem;
       margin-block-start: 1.5rem;
-      padding-inline: 0.625rem;
+      padding-inline: 0;
     }
 
     .approach-intro__grid--without-media {
@@ -723,25 +723,26 @@ const schema = {
 
     .approach-callout__grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 2rem 3rem;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
       padding-inline: 0;
     }
 
     .approach-callout h2 {
       margin: 0;
+      max-inline-size: none;
       color: var(--color-white);
       font-family: var(--font-body);
-      font-size: var(--approach-callout-size);
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem) !important;
       font-weight: 700;
-      line-height: var(--approach-callout-line-height);
+      line-height: 1.25 !important;
       letter-spacing: 0;
     }
 
     .approach-callout__action {
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
 
     .approach-advantages {

@@ -113,7 +113,6 @@ const leaders = leaderSource
 
   :global(.team-hero) {
     padding-block: 6.25rem 4.5rem;
-    padding-inline: 1.5625rem;
   }
 
   :global(.team-hero .modern-hero__inner) {
@@ -130,22 +129,9 @@ const leaders = leaderSource
     --media-asset-position: center top;
   }
 
-  @media (min-width: 1025px) {
-    :global(.team-hero .modern-hero__inner) {
-      gap: var(--split-hero-gap);
-      inline-size: var(--split-hero-content-width);
-    }
-
-  }
-
   @media (max-width: 1024px) {
     :global(.team-hero) {
-      padding: 1.25rem 1.25rem 3rem;
+      padding-block: 1.25rem 3rem;
     }
-
-    :global(.team-hero .modern-hero__media) {
-      display: none;
-    }
-
   }
 </style>

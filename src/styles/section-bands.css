@@ -276,6 +276,12 @@ body.site-2026 main [class*='eyebrow'] {
   text-transform: uppercase !important;
 }
 
+/* The talk form stacks its eyebrow with the homepage's 14px head gap.
+   The shared eyebrow margin would add a second 14px. */
+body.site-2026 main .home2-talk .home2-eyebrow {
+  margin-bottom: 0 !important;
+}
+
 body.site-2026 main :is(.btn, a.btn) {
   font-family: 'Poppins', sans-serif !important;
   font-size: 0.875rem !important;
@@ -363,16 +369,21 @@ body.site-2026 .btn--primary {
   padding: 3rem 1.25rem;
 }
 
-.s26-loop__inner,
-body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
+.s26-loop__inner {
   width: min(calc(100% - (2 * var(--page-gutter))), var(--page-visual-content-width));
   margin-inline: auto;
 }
 
-@media (max-width: 767px) {
-  body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
-    width: 100%;
-  }
+/* Hero and statement copy share the homepage shell: one content edge. */
+body.site-2026 main .s26-band :is(.modern-hero, .statement-band) {
+  padding-inline: 0 !important;
+}
+
+body.site-2026 main .s26-band :is(.modern-hero__inner, .statement-band__inner) {
+  width: var(--s26-shell) !important;
+  inline-size: var(--s26-shell) !important;
+  max-inline-size: none !important;
+  margin-inline: auto !important;
 }
 
 .s26-loop h2 {

@@ -581,9 +581,9 @@ const schema = {
 
     .approach-hero__grid {
       display: grid;
-      grid-template-columns: var(--split-hero-grid-columns);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       align-items: start;
-      gap: var(--split-hero-gap);
+      gap: 2.5rem 3rem;
       inline-size: var(--s26-shell);
       margin-inline: auto;
     }
@@ -627,14 +627,14 @@ const schema = {
 
     .approach-hero__media {
       overflow: hidden;
-      margin-block-start: var(--split-hero-media-margin-block-start);
-      aspect-ratio: var(--split-hero-media-aspect-ratio);
-      border-radius: var(--split-hero-media-radius);
+      margin-block-start: 0;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
       background: var(--color-surface-muted);
       --media-asset-fit: cover;
       --media-asset-position: top;
-      --media-asset-aspect-ratio: var(--split-hero-media-aspect-ratio);
-      --media-asset-radius: var(--split-hero-media-radius);
+      --media-asset-aspect-ratio: 16 / 9;
+      --media-asset-radius: 1rem;
     }
 
     @media (min-width: 1025px) {

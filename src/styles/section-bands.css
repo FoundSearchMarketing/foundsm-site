@@ -291,8 +291,8 @@ body.site-2026 main .s26-band .home2-form label {
 
 @media (min-width: 1100px) {
   body.site-2026 main .approach-hero__grid {
-    grid-template-columns: minmax(0, 58rem) minmax(16rem, 1fr) !important;
-    gap: 2.5rem !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    gap: 2.5rem 3rem !important;
   }
 }
 

@@ -329,6 +329,17 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
       min-block-size: var(--modern-hero-media-height-mobile, 17.1875rem);
       block-size: var(--modern-hero-media-height-mobile, 17.1875rem);
     }
+  }
 
+  /* Stacked hero media matches the homepage: full column, 16:9, 16px radius.
+     A fixed height or a circle keeps its own shape. */
+  @media (max-width: 1024px) {
+    .modern-hero--split .modern-hero__media:not(.modern-hero__media--fixed):not(.modern-hero__media--circle) {
+      inline-size: 100%;
+      min-block-size: 0;
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+    }
   }
 </style>

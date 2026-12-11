@@ -2,15 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
-import { approachPageQuery, sanityClient } from '../lib/sanity';
+import HomeTalk from '../components/home/HomeTalk.astro';
+import { approachPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
 import { homeV2Content } from '../lib/homeV2Content';
+import { mergeHomePageData } from '../lib/homePageData';
+import { mergeHomeV2Content } from '../lib/homeV2Data';
+import '../styles/homepage-v2.css';
 
 const assetPath = '/images/pages/our-approach';
 
-const sanityPage = await sanityClient.fetch(approachPageQuery).catch(() => null);
+const [sanityPage, homeDoc] = await Promise.all([
+  sanityClient.fetch(approachPageQuery).catch(() => null),
+  sanityClient.fetch(homePageQuery).catch(() => null),
+]);
 const page = mergeApproachPageData(sanityPage);
+const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 const title = page.seoTitle || defaultApproachPageData.seoTitle;
 const description = page.seoDescription || defaultApproachPageData.seoDescription;
 const canonical = page.canonicalUrl || defaultApproachPageData.canonicalUrl;
@@ -286,6 +294,10 @@ const schema = {
         </div>
       </div>
     </section>
+
+    <div class="s26-band s26-band--ink">
+      <HomeTalk talk={talk} />
+    </div>
   </div>
 
   <script>

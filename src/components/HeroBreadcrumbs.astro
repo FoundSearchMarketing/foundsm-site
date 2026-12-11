@@ -1,0 +1,61 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs?: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+
+const LABELS: Record<string, string> = {
+  'about-us': 'About',
+  team: 'Team',
+  'our-approach': 'Our approach',
+  'life-at-found': 'Life at Found',
+  capabilities: 'Capabilities',
+  'paid-media': 'Paid media',
+  'data-activation': 'Data activation',
+  'data-analytics': 'Data analytics',
+  'performance-creative': 'Performance creative',
+  insights: 'Insights',
+  'contact-us': 'Contact',
+  results: 'Results',
+  events: 'Events',
+  industry: 'Industry',
+  newsletter: 'Newsletter',
+  'privacy-policy': 'Privacy policy',
+  ai: 'AI',
+};
+
+const labelFor = (part: string) =>
+  LABELS[part] || part.replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const derived: Crumb[] = [{ label: 'Home', href: '/' }];
+if (path !== '/') {
+  const parts = path.split('/').filter(Boolean);
+  let acc = '';
+  parts.forEach((part, index) => {
+    acc += `/${part}`;
+    const last = index === parts.length - 1;
+    derived.push(last ? { label: labelFor(part) } : { label: labelFor(part), href: `${acc}/` });
+  });
+}
+
+const items = crumbs?.length ? crumbs : derived;
+---
+
+{items.length > 1 && (
+  <nav class="hero-crumbs" aria-label="Breadcrumb">
+    <ol>
+      {items.map((crumb) => (
+        <li>
+          {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

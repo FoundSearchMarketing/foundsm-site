@@ -250,13 +250,13 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
     }
 
     .modern-hero--split .modern-hero__inner {
-      grid-template-columns: var(--modern-hero-grid-columns, var(--split-hero-grid-columns));
-      gap: var(--split-hero-gap);
+      grid-template-columns: var(--modern-hero-grid-columns, minmax(0, 1.15fr) minmax(0, 1fr));
+      gap: 2.5rem 3rem;
       inline-size: var(--split-hero-content-width);
     }
 
     .modern-hero--split .modern-hero__copy {
-      max-inline-size: var(--split-hero-copy-max-width);
+      max-inline-size: none;
       padding-block-start: var(--split-hero-copy-padding-block-start);
       padding-inline-start: var(--split-hero-copy-padding-inline-start);
     }
@@ -275,11 +275,17 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
 
     /* Standard split-hero media: shared aspect ratio, top-aligned with the
        headline. An explicit mediaHeight prop opts back into a fixed box. */
-    .modern-hero--split .modern-hero__media:not(.modern-hero__media--fixed) {
+    .modern-hero--split .modern-hero__media:not(.modern-hero__media--fixed):not(.modern-hero__media--circle) {
       min-block-size: 0;
       block-size: auto;
-      aspect-ratio: var(--split-hero-media-aspect-ratio);
-      margin-block-start: var(--split-hero-media-margin-block-start);
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+      margin-block-start: 0;
+      --media-asset-radius: 1rem;
+    }
+
+    .modern-hero--split .modern-hero__media:not(.modern-hero__media--fit-contain):not(.modern-hero__media--plain) {
+      --media-asset-fit: cover;
     }
   }
 

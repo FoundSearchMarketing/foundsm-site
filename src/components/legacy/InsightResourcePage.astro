@@ -1043,4 +1043,10 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
       font-size: 2rem;
     }
   }
+  /* Tablet: four takeaway cards get too narrow (~194-266px) between 900 and 1199px; use two columns. */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .webinar-cards--takeaways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

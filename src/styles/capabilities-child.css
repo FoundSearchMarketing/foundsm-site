@@ -66,10 +66,12 @@
   color: var(--h2-muted);
 }
 
+/* Inner-page hero standard: 696/606 split with a 48px gap, so the media is
+   606x341 at 1440. */
 .capability-child__hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+  gap: 3rem;
   align-items: start;
 }
 
@@ -287,9 +289,10 @@ body.site-2026 main .capability-child__band-lead {
   max-width: none;
 }
 
+/* The eyebrow's own 14px margin is the gap to the heading row. */
 .pH__intro {
   display: grid;
-  gap: 0.875rem;
+  gap: 0;
 }
 
 .pH__rail {
@@ -521,6 +524,23 @@ body.site-2026 main .capability-child__band-lead {
 .capability-child .more-2026 {
   align-self: flex-start;
   margin-top: auto;
+}
+
+/* Light cards on a black band keep their own type. The band rule sets every
+   heading and paragraph white, which hid the partner rail and the related
+   cards. The parent card's kicker stays eyebrow green. */
+.capability-child .s26-band--ink .pH__rail .pH__label,
+.capability-child .s26-band--ink .cap-sib:not(.cap-sib--parent) h3 {
+  color: var(--h2-ink) !important;
+}
+
+.capability-child .s26-band--ink .pH__rail .pH__note,
+.capability-child .s26-band--ink .cap-sib:not(.cap-sib--parent) p:not(.cap-sib__kicker) {
+  color: var(--h2-muted) !important;
+}
+
+.capability-child .s26-band .cap-sib--parent .cap-sib__kicker {
+  color: var(--eyebrow) !important;
 }
 
 @media (max-width: 1024px) {

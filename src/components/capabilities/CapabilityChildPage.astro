@@ -97,6 +97,15 @@ const bandSlots = [
 ].filter(Boolean);
 const bandTones = sectionSequence(bandSlots.length);
 const toneFor = (key: string) => bandTones[bandSlots.indexOf(key)] || 'white';
+// The talk form band is always green (section-bands.css), so a green band
+// right before it shows black. The related band carries the tone it shows,
+// and an outline button never sits on a dark band: there it is the green
+// primary.
+const shownTone = (key: string) => {
+  const tone = toneFor(key);
+  return tone === 'mint' && bandSlots[bandSlots.indexOf(key) + 1] === 'talk' ? 'ink' : tone;
+};
+const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn--outline';
 ---
 
 <div class="home2 capability-child">
@@ -239,14 +248,14 @@ const toneFor = (key: string) => bandTones[bandSlots.indexOf(key)] || 'white';
   })}
 
   {place.related.cards.length > 0 && (
-    <section class={`home2-section s26-band s26-band--${toneFor('related')}`} aria-labelledby="capability-child-related-title">
+    <section class={`home2-section s26-band s26-band--${shownTone('related')}`} aria-labelledby="capability-child-related-title">
       <div class="home2-shell">
         <div class="capability-child__relhead">
           <div class="home2-head">
             <p class="home2-eyebrow">{place.related.eyebrow}</p>
             <h2 id="capability-child-related-title">{place.related.title}</h2>
           </div>
-          <a class="btn btn--outline" href={place.related.back.href}>{place.related.back.label}</a>
+          <a class={`btn ${relatedBackButton}`} href={place.related.back.href}>{place.related.back.label}</a>
         </div>
         <ul class="capability-child__related-grid">
           {place.related.cards.map((card) => {

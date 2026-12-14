@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     # Allow manual triggers (e.g. from Sanity webhook relay)
 
+# A running deploy finishes. Only the newest push waits behind it (GitHub
+# replaces an older pending run), so staging keeps moving forward even when
+# develop gets a merge every few seconds. With cancel-in-progress, a busy
+# develop cancelled every deploy and staging went stale.
 concurrency:
   group: deploy-staging
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

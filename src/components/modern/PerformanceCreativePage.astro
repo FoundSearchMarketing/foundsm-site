@@ -876,4 +876,11 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       font-size: min(2.15rem, 8.6vw) !important;
     }
   }
+
+  /* Phones: the standard 24px between the hero text and the stacked media. */
+  @media (max-width: 640px) {
+    .pc-hero__inner {
+      row-gap: 24px;
+    }
+  }
 </style>

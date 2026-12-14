@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import MediaAsset from '../components/MediaAsset.astro';
+import StatementBand from '../components/modern/StatementBand.astro';
 import LeadershipGrid from '../components/modern/LeadershipGrid.astro';
 import HomeTalk from '../components/home/HomeTalk.astro';
 import { allTeamMembersQuery, homePageQuery, sanityClient, teamPageQuery } from '../lib/sanity';
@@ -85,12 +86,14 @@ const leaders = leaderSource
     </div>
   </section>
 
-  <section class="team-statement s26-band s26-band--mint" aria-labelledby="team-statement-lead">
-    <div class="team-shell">
-      <p class="team-statement__lead" id="team-statement-lead">{page.statement.lead || ''}</p>
-      <div class="team-statement__body" set:html={richHtml(page.statement.body)} />
-    </div>
-  </section>
+  <div class="s26-band s26-band--mint">
+    <StatementBand
+      lead={page.statement.lead || ''}
+      body={richText(page.statement.body)}
+      bodyHtml={richHtml(page.statement.body)}
+      pattern
+    />
+  </div>
 
   <div class="s26-band s26-band--white">
   <LeadershipGrid
@@ -111,8 +114,7 @@ const leaders = leaderSource
 </BaseLayout>
 
 <style>
-  .team-hero,
-  .team-statement {
+  .team-hero {
     overflow-x: clip;
   }
 
@@ -140,8 +142,7 @@ const leaders = leaderSource
     min-width: 0;
   }
 
-  .team-hero h1,
-  .team-statement__lead {
+  .team-hero h1 {
     margin: 0;
     max-width: none;
     text-align: start;
@@ -173,31 +174,6 @@ const leaders = leaderSource
     height: 100%;
     object-fit: cover;
     object-position: center top;
-  }
-
-  .team-statement {
-    padding-block: var(--s26-section);
-  }
-
-  .team-statement .team-shell {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-  }
-
-  .team-statement__lead {
-    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .team-statement__body :global(p) {
-    margin: 0;
-    max-width: none;
-  }
-
-  .team-statement__body :global(p + p) {
-    margin-top: 0.875rem;
   }
 
   :global(section.leadership-section) {

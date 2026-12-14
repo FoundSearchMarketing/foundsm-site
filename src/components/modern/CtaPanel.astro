@@ -25,9 +25,10 @@ const buttonOnly = !title && paragraphs.length === 0 && !bodyHtml;
 // global.css: green or dark field under the same street-map artwork, bold
 // headline, regular-weight body copy.
 const bandClass = theme === 'green' ? 'green-band' : theme === 'dark' ? 'dark-band' : '';
-const classes = ['modern-cta', `modern-cta--${theme}`, `modern-cta--${align}`, `modern-cta--${layoutPreset}`, bandClass, buttonOnly ? 'modern-cta--button-only' : ''].filter(Boolean).join(' ');
+const compactCallout = layoutPreset === 'compact' || layoutPreset === 'strip';
+const classes = ['modern-cta', `modern-cta--${theme}`, `modern-cta--${align}`, `modern-cta--${layoutPreset}`, bandClass, compactCallout ? 's26-callout' : '', buttonOnly ? 'modern-cta--button-only' : ''].filter(Boolean).join(' ');
 const bodyClasses = ['modern-cta__body', bandClass ? `${bandClass}__body` : ''].filter(Boolean).join(' ');
-const buttonVariant = theme === 'light' ? 'btn--dark' : 'btn--primary';
+const buttonVariant = compactCallout || theme !== 'light' ? 'btn--primary' : 'btn--dark';
 const buttonSize = buttonOnly ? ' btn--lg' : '';
 ---
 

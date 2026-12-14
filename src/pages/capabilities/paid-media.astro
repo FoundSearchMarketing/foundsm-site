@@ -261,14 +261,14 @@ const journeyTones = ['green', 'green', 'green', 'green'];
       </div>
     </section>
 
-    <section class="paid-media-cta green-band s26-band s26-band--mint" aria-label={page.cta?.title || page.cta?.cta?.label || 'Paid media call to action'}>
+    <section class="paid-media-cta s26-band s26-callout" aria-label={page.cta?.title || page.cta?.cta?.label || 'Paid media call to action'}>
       <div class="paid-media-cta__inner">
         <div class="paid-media-cta__copy">
           {page.cta?.title && <h2>{page.cta.title}</h2>}
           <div class="paid-media-cta__body green-band__body" set:html={sectionHtml(page.cta?.body, 'CTA copy')} />
         </div>
         {page.cta?.cta?.label && page.cta?.cta?.href ? (
-          <a class="btn btn--dark paid-media-cta__button" href={page.cta.cta.href}>{page.cta.cta.label}</a>
+          <a class="btn btn--primary paid-media-cta__button" href={page.cta.cta.href}>{page.cta.cta.label}</a>
         ) : (
           <span class="paid-media-placeholder">Missing CTA link</span>
         )}

@@ -36,11 +36,12 @@ export type AboutPageData = SeoFields & {
     cards: Card[];
   };
   values: {
+    eyebrow?: string;
     heading?: string;
     tabs: FeatureTab[];
   };
-  approach: RichSection & ImageField & { cta?: Cta };
-  team: ImageField & { heading?: string };
+  approach: RichSection & ImageField & { eyebrow?: string; cta?: Cta };
+  team: ImageField & { eyebrow?: string; heading?: string };
   teamCta: { body?: SimplePortableTextBlock[]; cta?: Cta };
 };
 
@@ -249,6 +250,7 @@ export const defaultAboutPageData: AboutPageData = {
     ],
   },
   values: {
+    eyebrow: 'Our Values',
     heading: 'Rooted In Our Values',
     tabs: [
       { id: 'client-aligned', title: 'Client Aligned', icon: '/images/pages/about-us/icon-about-tab1.svg', image: '/images/pages/about-us/about-tab3.webp', body: [block('We are more than partners - we sit on the same side of the table. We work alongside our clients, driven by trust, shared goals, and a commitment to long-term growth.')], imageAlt: 'Client Aligned' },
@@ -258,6 +260,7 @@ export const defaultAboutPageData: AboutPageData = {
     ],
   },
   approach: {
+    eyebrow: 'Custom Playbooks',
     heading: 'Our Proven Approach',
     body: [block("First-party data. Custom playbooks. Automation. Innovative bid strategies. Bespoke dashboards. Our approach combines all of these things and more to create a self-reinforcing optimization cycle that gives us the complete picture of your paid media ecosystem. It's all about turning your data into better insights - and more clicks into more customers.")],
     image: '/images/pages/about-us/about-approach.webp',
@@ -265,6 +268,7 @@ export const defaultAboutPageData: AboutPageData = {
     cta: { label: 'See What Makes Us Unique', href: '/our-approach/' },
   },
   team: {
+    eyebrow: 'Client-First',
     heading: 'Meet The Team',
     image: '/images/pages/about-us/about-team.webp',
     imageAlt: 'The FoundSM team',

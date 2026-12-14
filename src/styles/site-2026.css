@@ -282,36 +282,6 @@ body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
     margin-block-start: calc(1.7rem + 1.375rem) !important;
     margin-block-end: calc(-1 * (1.7rem + 1.375rem)) !important;
   }
-
-  /* The copy column sets the hero height. The frame starts level with the
-     H1 and stops at the copy's last line, up to its full 16:9 size, so it
-     no longer hangs below the copy. */
-  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child):has(> [class$='__media']) {
-    container-type: inline-size;
-    align-items: stretch;
-  }
-
-  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__copy'] {
-    align-self: start;
-  }
-
-  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] {
-    --hero-media-full: calc((100cqi - 48px) * 606 / 1302 * 9 / 16);
-    contain: size;
-    align-self: stretch;
-    aspect-ratio: auto !important;
-    block-size: auto !important;
-    min-block-size: calc(var(--hero-media-full) * 0.85) !important;
-    max-block-size: var(--hero-media-full) !important;
-    margin-block: calc(1.7rem + 1.375rem) 0 !important;
-  }
-
-  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] .media-asset {
-    inline-size: 100%;
-    block-size: 100% !important;
-    aspect-ratio: auto !important;
-    object-fit: cover;
-  }
 }
 
 @media (min-width: 900px) {

@@ -1,22 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import LandingSections from '../../components/LandingSections.astro';
-import { sanityClient, landingPageBySlugQuery } from '../../lib/sanity';
+import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { richHtml, richText } from '../../lib/fixedPageRender';
+import { homeV2Content } from '../../lib/homeV2Content';
+import '../../styles/homepage-v2.css';
 
-const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'industry' });
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'industry' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
 
-const seoTitle = page?.seoTitle || page?.title || 'Our Approach by Industry';
-const seoDescription = page?.seoDescription || '';
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const grid = sections.find((section: { _type?: string }) => section._type === 'cardGridBlock');
+const closing = sections.find((section: { _type?: string }) => section._type === 'modernCtaBlock');
+const placed = new Set([hero, grid, closing].filter(Boolean));
+const extras = sections.filter((section: unknown) => !placed.has(section));
+
+const heroTitle = hero?.title || "The approach doesn't change. The constraints do.";
+const heroLines = heroTitle.split(/(?<=\.)\s+/).filter(Boolean);
+const heroIntro = richHtml(hero?.intro);
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : { label: "Let's Talk", href: '/contact-us/' };
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+
+const gridTitle = grid?.title || 'Where we go deep';
+const cards = Array.isArray(grid?.cards) ? grid.cards : [];
+
+const closingTitle = closing?.title || 'Not on this list?';
+const closingText = richText(closing?.body).trim() || 'These are the markets where we have gone deepest, not the only ones we work in. Tell us what you are trying to move.';
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : { label: "Let's Talk", href: '/contact-us/' };
+
+const talk = {
+  ...homeV2Content.talk,
+  eyebrow: '',
+  heading: closingTitle,
+  intro: closingText,
+  button: closingCta.label,
+};
+
+const title = page?.seoTitle || 'Our Approach by Industry | Found Search Marketing';
+const description = page?.seoDescription || 'The Found approach, shaped by the constraints of your market: home services, healthcare and pharma, and higher education.';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
 ---
 
 <BaseLayout
-  title={seoTitle}
-  description={seoDescription}
-  canonical={page?.canonicalUrl || 'https://foundsm.com/industry/'}
+  title={title}
+  description={description}
+  canonical={canonical}
   ogTitle={page?.ogTitle}
   ogDescription={page?.ogDescription}
   ogImage={page?.ogImage}
-  robots={page?.robots}
+  robots={page?.robots || 'noindex, nofollow'}
   twitterCard={page?.twitterCard}
   twitterTitle={page?.twitterTitle}
   twitterDescription={page?.twitterDescription}
@@ -24,6 +59,240 @@ const seoDescription = page?.seoDescription || '';
   schemaJson={page?.schemaJson}
   hideNavigation={page?.hideNavigation}
   hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
 >
-  <LandingSections sections={page?.sections} path="/industry/" />
+  <div class="industry-hub">
+    <section class="industry-hero s26-band s26-band--white" aria-labelledby="industry-hero-title">
+      <div class:list={['industry-shell industry-hero__grid', { 'industry-hero__grid--split': Boolean(heroImage) }]}>
+        <div class="industry-hero__copy">
+          <HeroBreadcrumbs />
+          <h1 id="industry-hero-title">
+            {heroLines.map((line) => <span class="industry-hero__line">{line}</span>)}
+          </h1>
+          {heroIntro && <div class="industry-hero__text" set:html={heroIntro} />}
+          <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>
+        </div>
+        {heroImage && (
+          <div class="industry-hero__media">
+            <img src={heroImage} alt={heroAlt} width="606" height="341" />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="industry-deep s26-band s26-band--mint" aria-labelledby="industry-deep-title">
+      <div class="industry-shell">
+        <h2 id="industry-deep-title">{gridTitle}</h2>
+        <ul class="industry-cards">
+          {cards.map((card: { title?: string; lead?: string; body?: unknown; image?: string; imageAlt?: string; cta?: { label?: string; href?: string } }) => (
+            <li class="industry-card">
+              {typeof card.image === 'string' && card.image && (
+                <img class="industry-card__image" src={card.image} alt={card.imageAlt || ''} />
+              )}
+              {card.title && <h3>{card.title}</h3>}
+              {card.lead && <p class="industry-card__lead">{card.lead}</p>}
+              {richHtml(card.body) && <div class="industry-card__body" set:html={richHtml(card.body)} />}
+              {card.cta?.label && card.cta?.href && (
+                <a class="more-2026" href={card.cta.href}>{card.cta.label}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {extras.map((section: { _key?: string }) => (
+      <BlockRenderer section={section} />
+    ))}
+
+    <section class="approach-callout industry-close s26-band s26-callout" aria-labelledby="industry-close-title">
+      <div class="industry-shell approach-callout__grid industry-close__inner">
+        <div class="industry-close__copy">
+          <h2 id="industry-close-title">{closingTitle}</h2>
+          <p>{closingText}</p>
+        </div>
+        <div class="approach-callout__action">
+          <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .industry-hub {
+    overflow-x: clip;
+    background: #fff;
+    color: #231f20;
+  }
+
+  /* Balance would break the hero before the line is full. */
+  .industry-hub :is(h1, h2, h3) {
+    text-wrap: wrap !important;
+  }
+
+  .industry-shell {
+    width: var(--s26-shell);
+    margin-inline: auto;
+  }
+
+  .industry-hero {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .industry-hero__grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .industry-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.375rem;
+    min-width: 0;
+  }
+
+  .industry-hero :global(.hero-crumbs) {
+    margin-bottom: 0;
+  }
+
+  .industry-hero h1 {
+    margin: 0;
+    font-size: var(--s26-size-h1);
+    line-height: 0.94;
+    text-align: start;
+  }
+
+  .industry-hero__line + .industry-hero__line::before {
+    content: ' ';
+  }
+
+  .industry-hero__text {
+    max-width: 40rem;
+    color: var(--s26-muted);
+    font-size: var(--s26-text-lead);
+    line-height: 1.6;
+  }
+
+  .industry-hero__text :global(p) {
+    margin: 0;
+  }
+
+  .industry-hero__media {
+    width: 100%;
+    aspect-ratio: 343 / 193;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .industry-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .industry-deep {
+    padding-block: var(--s26-section);
+  }
+
+  .industry-deep h2 {
+    margin: 0 0 1.75rem;
+    font-size: var(--s26-size-h2);
+    line-height: 1.05;
+    text-align: start;
+  }
+
+  .industry-cards {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .industry-card {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+
+  .industry-card__image {
+    display: block;
+    width: 100%;
+    height: 8.5rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .industry-card h3 {
+    margin: 0;
+    font-size: var(--s26-size-h3);
+    line-height: 1.1;
+    text-align: start;
+  }
+
+  .industry-card__lead {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .industry-card__body {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .industry-card__body :global(p) {
+    margin: 0;
+  }
+
+  .industry-close__copy {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 46rem;
+  }
+
+  .industry-close h2,
+  .industry-close p {
+    margin: 0;
+  }
+
+  :global(.industry-hub .home2-talk .home2-eyebrow:empty) {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .industry-hero__line {
+      display: block;
+    }
+
+    .industry-hero__line + .industry-hero__line::before {
+      content: none;
+    }
+
+    .industry-hero__grid--split {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+
+    .industry-hero__media {
+      aspect-ratio: 606 / 341;
+    }
+
+    .industry-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -9,7 +9,7 @@
   "seoTitle": "Paid Media Pipeline Clarity | FoundSM",
   "seoDescription": "FoundSM helps enterprise marketing teams connect paid media, analytics, first-party data, and creative testing so spend optimizes toward pipeline and revenue.",
   "canonicalUrl": "https://foundsm.com/lp/paid-media-pipeline-clarity/",
-  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "robots": "noindex, nofollow",
   "ogTitle": "Paid Media Pipeline Clarity | FoundSM",
   "ogDescription": "Connect paid media, analytics, first-party data, and performance creative into one measurable growth system.",
   "twitterCard": "summary_large_image",

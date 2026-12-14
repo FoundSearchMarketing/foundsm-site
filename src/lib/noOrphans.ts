@@ -23,10 +23,14 @@ export function tieLastWordsHtml(html: string, max = 20): string {
   );
 }
 
-/** Headings in rendered rich text (h2 to h4), including a closing inline tag such as </strong>. */
-export function tieHeadingWordsHtml(html: string, max = 18): string {
+/** Same rule for H2 to H4 headings in rendered rich text, even when the
+ * heading text sits inside inline tags such as <strong>. */
+export function tieLastWordsHeadingsHtml(html: string, max = 24): string {
   if (typeof html !== 'string' || !html) return html;
-  return html.replace(/([^\s<>]+) +([^\s<>]+)((?:\s*<\/(?:strong|em|b|i|a|span)>)*\s*<\/h[2-4]>)/g, (all, prev: string, last: string, end: string) =>
-    prev.length + 1 + last.length > max ? all : prev + '&nbsp;' + last + end,
-  );
+  return html.replace(/(<h([2-4])\b[^>]*>)([\s\S]*?)(<\/h\2>)/gi, (all, open: string, _level: string, inner: string, close: string) => {
+    const tied = inner.replace(/([^\s<>]+) +([^\s<>]+)((?:\s*<\/[a-z]+>)*\s*)$/i, (pair, prev: string, last: string, end: string) =>
+      prev.length + 1 + last.length > max ? pair : prev + '&nbsp;' + last + end,
+    );
+    return open + tied + close;
+  });
 }

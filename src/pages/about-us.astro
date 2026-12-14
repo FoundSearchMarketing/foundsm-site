@@ -195,7 +195,10 @@ const schema = {
     <section class="about-values s26-band s26-band--ink" aria-labelledby="about-values-heading" data-about-values-tabs>
       <div class="about-shell values-layout">
         <div class="values-tabs__nav fade-in-up">
-          <h2 id="about-values-heading">{page.values.heading}</h2>
+          <div>
+            {page.values.eyebrow && <p class="about-eyebrow">{page.values.eyebrow}</p>}
+            <h2 id="about-values-heading">{page.values.heading}</h2>
+          </div>
           <div class="values-tabs__tablist" role="tablist" aria-label="FoundSM values">
             {values.map((value, index) => (
               <button
@@ -265,7 +268,10 @@ const schema = {
           </div>
         )}
         <div class="about-split__copy fade-in-up">
-          <h2 id="about-approach-heading">{page.approach.heading}</h2>
+          <div>
+            {page.approach.eyebrow && <p class="about-eyebrow">{page.approach.eyebrow}</p>}
+            <h2 id="about-approach-heading">{page.approach.heading}</h2>
+          </div>
           <div set:html={aboutRichHtml(page.approach.body)} />
           {page.approach.cta?.label && page.approach.cta?.href && (
             <a class="btn btn--primary btn--lg about-button" href={page.approach.cta.href}>{page.approach.cta.label}</a>
@@ -277,7 +283,10 @@ const schema = {
     <section class="about-team s26-band s26-band--mint" aria-labelledby="about-team-heading">
       <div class:list={['about-shell about-team__grid', { 'about-team__grid--text-only': !teamMedia }]}>
         <div class="about-team__copy fade-in-up">
-          <h2 id="about-team-heading">{page.team.heading}</h2>
+          <div>
+            {page.team.eyebrow && <p class="about-eyebrow">{page.team.eyebrow}</p>}
+            <h2 id="about-team-heading">{page.team.heading}</h2>
+          </div>
           <div class="about-team__text" set:html={aboutRichHtml(page.teamCta.body)} />
           {page.teamCta.cta?.label && page.teamCta.cta?.href && (
             <a class="btn btn--primary btn--lg about-button about-team__button" href={page.teamCta.cta.href}>{page.teamCta.cta.label}</a>

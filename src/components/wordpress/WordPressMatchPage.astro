@@ -1312,6 +1312,36 @@ const firstPartyBullets = [
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }
+
+    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) {
+      align-items: stretch;
+    }
+
+    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-first-party-aside {
+      position: relative;
+      inset-block-start: auto;
+      align-self: stretch;
+      min-height: 0;
+    }
+
+    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 0;
+    }
+
+    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview__cover {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(100% - 2rem);
+      object-fit: contain;
+      object-position: left top;
+    }
   }
 
   @media (max-width: 900px) {

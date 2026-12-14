@@ -446,4 +446,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     .pmc-tabs__nav > [role='tablist'] { grid-column: 1; align-self: start; }
     .pmc-tabs__panels { grid-column: 2; grid-row: 3; }
   }
+
+  /* Tablet (900-1199): with the tab list beside the panel, the tab card split
+     into a ~200px copy column and a 14-20rem image, so the heading and body
+     ran under the image and were cut off. The card stacks (copy, then image)
+     in that range. 1440 and 375 are unchanged. */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .pmc-tabs .progress-card { grid-template-columns: minmax(0, 1fr); }
+    .pmc-tabs .progress-card__media { aspect-ratio: 16 / 9; min-height: 0; }
+  }
 </style>

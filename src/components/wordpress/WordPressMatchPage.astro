@@ -605,8 +605,7 @@ const firstPartyBullets = [
     text-align: start;
   }
 
-  /* The widget centers a 720px card. Stretch it to the shell and pull the
-     welcome title out of the card padding so it sits on the page edge. */
+  /* The widget centers a 720px card. Pull the welcome block onto the shell edge. */
   .wp-signal-embed :global(.sq-root) {
     inline-size: 100%;
     max-inline-size: none;
@@ -614,12 +613,25 @@ const firstPartyBullets = [
   }
 
   .wp-signal-embed :global(.sq-welcome) {
+    padding: 0;
+    text-align: start;
+    background: transparent;
+  }
+
+  .wp-signal-embed :global(.sq-welcome .sq-step) {
+    margin: 0 0 14px;
+    color: #8dc63f;
+  }
+
+  .wp-signal-embed :global(.sq-welcome .sq-h1),
+  .wp-signal-embed :global(.sq-welcome .sq-lead),
+  .wp-signal-embed :global(.sq-welcome .sq-btn) {
+    margin-inline: 0;
     text-align: start;
   }
 
-  .wp-signal-embed :global(.sq-welcome .sq-h1) {
-    margin-inline: calc(-1 * clamp(1.5rem, 4vw, 2.75rem)) 0;
-    text-align: start;
+  .wp-signal-embed :global(.sq-welcome .sq-lead) {
+    max-width: 46rem;
   }
 
   .wp-dark-hero h1 {
@@ -640,12 +652,9 @@ const firstPartyBullets = [
 
   .wp-signal-embed {
     inline-size: 100%;
-    min-block-size: 32rem;
-    margin: 2rem 0 0;
-    border-radius: 0.75rem;
-    background: #fff;
+    margin: 1.375rem 0 0;
+    background: transparent;
     color: #231f20;
-    overflow: hidden;
   }
 
   :global(.wp-signal-embed iframe) {

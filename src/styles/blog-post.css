@@ -802,3 +802,17 @@ body.blog-post-page.site-2026 .blog-post__stale-notice {
     gap: 48px;
   }
 }
+
+/* Phones: Home and Insights stay whole; only the post title (the H1 right
+   below) shortens, ending in an ellipsis. One line, so the H1 stays at 167.
+   Desktop trail is untouched. */
+@media (max-width: 899px) {
+  body.blog-post-page main .blog-post__hero .hero-crumbs li:not(:last-child) {
+    flex: none !important;
+  }
+
+  body.blog-post-page main .blog-post__hero .hero-crumbs li:last-child {
+    flex: 1 1 0 !important;
+    min-inline-size: 0 !important;
+  }
+}

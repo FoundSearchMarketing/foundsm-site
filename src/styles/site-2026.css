@@ -179,3 +179,39 @@ html:has(body.site-2026) {
     gap: 1.5rem;
   }
 }
+
+/* Desktop inner heroes whose breadcrumb is the first thing in the copy
+   column: the media frame lines up with the H1, not the breadcrumb.
+   The negative end margin keeps the drop from making the section taller
+   than the copy. Author pages are not site-2026 and are left alone.
+   Mobile stays stacked, so this does not apply there. */
+@media (min-width: 900px) {
+  body main :is(.industry-hero__grid, .about-hero__grid):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'],
+  body.site-2026 main [class$='hero__grid']:not(.approach-hero__grid):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] {
+    margin-block-start: calc(1.7rem + 1.375rem);
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem));
+  }
+
+  body.site-2026 main .approach-hero__grid:has(> .approach-hero__copy > .hero-crumbs:first-child) > .approach-hero__media {
+    margin-block-start: calc(0.625rem + 1.7rem + 1.375rem + 1.5rem);
+    margin-block-end: calc(-1 * (0.625rem + 1.7rem + 1.375rem + 1.5rem));
+  }
+
+  /* Block copy, or a grid whose crumb margin is already cleared: one 22px gap. */
+  body.site-2026 main [class$='hero__inner']:not(.authors-hero__inner):not(.author-detail-hero__inner):not(.modern-hero__inner):not(.ai-hero__inner):not(.da-hero__inner):not(.di-hero__inner):not(.pc-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] {
+    margin-block-start: calc(1.7rem + 1.375rem);
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem));
+  }
+
+  /* Grid copy that keeps the crumb margin and adds a 1.5rem gap. */
+  body.site-2026 main :is(.ai-hero__inner, .da-hero__inner, .di-hero__inner, .pc-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] {
+    margin-block-start: calc(1.7rem + 1.375rem + 1.5rem);
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem + 1.5rem));
+  }
+
+  /* Insights archives and webinars: crumb and heading margins collapse to one gap. */
+  body.site-2026 main :is(.resource-hero__inner, .webinar-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > :is(.resource-hero__image, .webinar-form-card) {
+    margin-block-start: calc(1.7rem + 1.375rem);
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem));
+  }
+}

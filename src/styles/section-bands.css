@@ -539,6 +539,12 @@ body.site-2026 main .meetup-hero .hero-crumbs {
   body.site-2026 main .meetup-hero .modern-hero--split .modern-hero__copy {
     padding-block-start: 0 !important;
   }
+
+  /* Crumb line plus the 1.375rem gap. Padding and the crumb margin are already 0. */
+  body.site-2026 main .meetup-hero .modern-hero--split .modern-hero__media {
+    margin-block-start: calc(1.7rem + 1.375rem) !important;
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem)) !important;
+  }
 }
 
 /* Inner-hero image frames are white, matching the other inner pages. */

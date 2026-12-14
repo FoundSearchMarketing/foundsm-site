@@ -441,4 +441,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
   @media (min-width: 600px) and (max-width: 1023px) {
     .epm-cards--three { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* Tablet (900-1199): with the tab list beside the panel, the tab card split
+     into a ~200px copy column and a 14-20rem image, so the heading and body
+     ran under the image and were cut off. The card stacks (copy, then image)
+     in that range. 1440 and 375 are unchanged. */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .epm-tabs .progress-card { grid-template-columns: minmax(0, 1fr); }
+    .epm-tabs .progress-card__media { aspect-ratio: 16 / 9; min-height: 0; }
+  }
 </style>

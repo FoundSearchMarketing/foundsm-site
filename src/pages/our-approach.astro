@@ -280,7 +280,7 @@ const schema = {
                   <div class="progress-card progress-card--on-dark">
                     <div class="progress-card__copy approach-partnerships__panel-copy">
                       <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(partnershipTabs.length).padStart(2, '0')}</span>
-                      <h3>{tieLastWords(tab.heading || tab.label, 24)}</h3>
+                      <h3>{tab.heading || tab.label}</h3>
                       <div class="progress-card__body" set:html={richHtml(tab.body)} />
                     </div>
                     {tab.media && (
@@ -748,13 +748,6 @@ const schema = {
       object-fit: cover;
     }
 
-    /* Compact callout: the statement heading uses the whole copy column up to
-       the button, so it sets in three lines and the strip stays about 162px
-       tall. This callout has no body text, so the 64rem cap is not needed. */
-    .approach-page :global(.modern-cta--compact .modern-cta__copy) {
-      max-inline-size: none;
-    }
-
     /* Field + street-map artwork come from .dark-band in global.css. */
     .approach-callout {
       isolation: isolate;
@@ -965,7 +958,7 @@ const schema = {
       inline-size: 0.375rem;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(141, 198, 63, 0.45);
+      background: rgba(141, 198, 63, 0.35);
     }
 
     .approach-partnerships__tab-rail span {
@@ -1176,16 +1169,6 @@ const schema = {
 
       .approach-partnerships__cta > span {
         display: none;
-      }
-    }
-
-    /* Tablet: the long callout heading ran to seven lines at 768, past where
-       balance works, and left "about." alone. A slightly smaller size there
-       keeps it to five even lines. 1440 and 375 are unchanged. */
-    @media (min-width: 600px) and (max-width: 1023px) {
-      :global(body.site-2026 main .approach-page .modern-cta--compact .modern-cta__copy h2),
-      :global(body.site-2026 main.approach-page .modern-cta--compact .modern-cta__copy h2) {
-        font-size: 1.75rem !important;
       }
     }
 

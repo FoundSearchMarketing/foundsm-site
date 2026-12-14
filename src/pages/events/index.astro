@@ -4,6 +4,7 @@ import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { groupEventsByDate } from '../../lib/eventSchedule';
 import { richHtml, richText } from '../../lib/fixedPageRender';
 import { homeV2Content } from '../../lib/homeV2Content';
 import '../../styles/homepage-v2.css';
@@ -30,11 +31,14 @@ const statementBody = richHtml(statement?.body);
 
 const upcomingTitle = upcoming?.title || '';
 const upcomingSubtitle = upcoming?.subtitle || '';
-const upcomingCards = Array.isArray(upcoming?.cards) ? upcoming.cards : [];
-
 const pastTitle = past?.title || '';
 const pastSubtitle = past?.subtitle || '';
-const pastCards = Array.isArray(past?.cards) ? past.cards : [];
+const groupedEvents = groupEventsByDate(
+  Array.isArray(upcoming?.cards) ? upcoming.cards : [],
+  Array.isArray(past?.cards) ? past.cards : [],
+);
+const upcomingCards = groupedEvents.upcoming;
+const pastCards = groupedEvents.past;
 
 const learningTitle = learning?.title || '';
 const learningSubtitle = learning?.subtitle || '';

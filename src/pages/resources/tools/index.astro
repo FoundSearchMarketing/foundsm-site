@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import CtaPanel from '../../../components/modern/CtaPanel.astro';
+import HomeTalk from '../../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
+import { richHtml, richText } from '../../../lib/fixedPageRender';
+import { homeV2Content } from '../../../lib/homeV2Content';
+import '../../../styles/homepage-v2.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'resources/tools' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const grids = sections.filter((section: { _type?: string }) => section._type === 'cardGridBlock');
+const ctas = sections.filter((section: { _type?: string }) => section._type === 'modernCtaBlock');
+
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const library = grids[0];
+const explore = ctas[0];
+const statement = sections.find((section: { _type?: string }) => section._type === 'statementBandBlock');
+const freeTools = grids[1];
+const split = sections.find((section: { _type?: string }) => section._type === 'splitFeatureBlock');
+const closing = ctas[1];
+
+const heroTitle = hero?.title || '';
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const libraryTitle = library?.title || '';
+const librarySubtitle = library?.subtitle || '';
+const libraryCards = Array.isArray(library?.cards) ? library.cards : [];
+
+const asText = (value: unknown) =>
+  Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
+
+const exploreTitle = asText(explore?.title);
+const exploreText = asText(explore?.body);
+const exploreCta = explore?.cta?.label && explore?.cta?.href ? explore.cta : null;
+
+const statementLead = statement?.lead || '';
+const statementBody = richHtml(statement?.body);
+
+const freeTitle = freeTools?.title || '';
+const freeSubtitle = freeTools?.subtitle || '';
+const freeCards = Array.isArray(freeTools?.cards) ? freeTools.cards : [];
+
+const splitTitle = split?.title || '';
+const splitEyebrow = split?.eyebrow || '';
+const splitBody = richHtml(split?.body);
+const splitImage = typeof split?.image === 'string' ? split.image : '';
+const splitAlt = split?.imageAlt || '';
+const splitCta = split?.cta?.label && split?.cta?.href ? split.cta : null;
+
+const closingTitle = asText(closing?.title);
+const closingText = asText(closing?.body);
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = homeV2Content.talk;
+
+const title = page?.seoTitle || 'Tools & Custom Builds | Found Search Marketing';
+const description = page?.seoDescription || '';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  robots={page?.robots}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="tls-page">
+    <section class="tls-hero s26-band s26-band--white" aria-labelledby="tls-hero-title">
+      <div class="tls-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['tls-hero__grid', { 'tls-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="tls-hero__copy">
+            <h1 id="tls-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="tls-hero__text" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="tls-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {libraryTitle && (
+      <section class="tls-list s26-band s26-band--mint" aria-labelledby="tls-library-title">
+        <div class="tls-shell">
+          <h2 id="tls-library-title">{libraryTitle}</h2>
+          {librarySubtitle && <p class="tls-sub">{librarySubtitle}</p>}
+          <ul class="tls-cards tls-cards--library">
+            {libraryCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
+              <li>
+                {card.meta && <p class="tls-meta">{card.meta}</p>}
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="tls-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="tls-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {(exploreTitle || exploreCta) && (
+      <CtaPanel
+        title={exploreTitle || undefined}
+        body={exploreText || undefined}
+        ctaLabel={exploreCta?.label}
+        ctaHref={exploreCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
+    )}
+
+    {statementLead && (
+      <section class="tls-statement s26-band s26-band--white" aria-labelledby="tls-statement-title">
+        <div class="tls-shell tls-statement__grid">
+          <h2 id="tls-statement-title">{statementLead}</h2>
+          {statementBody && <div class="tls-copy" set:html={statementBody} />}
+        </div>
+      </section>
+    )}
+
+    {freeTitle && (
+      <section class="tls-list s26-band s26-band--mint" aria-labelledby="tls-free-title">
+        <div class="tls-shell">
+          <h2 id="tls-free-title">{freeTitle}</h2>
+          {freeSubtitle && <p class="tls-sub">{freeSubtitle}</p>}
+          <ul class="tls-cards tls-cards--free">
+            {freeCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown; cta?: { label?: string; href?: string; newTab?: boolean } }) => (
+              <li>
+                {card.meta && <p class="tls-meta">{card.meta}</p>}
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="tls-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="tls-copy" set:html={richHtml(card.body)} />}
+                {card.cta?.label && card.cta?.href && (
+                  <a class="btn btn--primary" href={card.cta.href} target={card.cta.newTab ? '_blank' : undefined} rel={card.cta.newTab ? 'noopener noreferrer' : undefined}>{card.cta.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {splitTitle && (
+      <section class="tls-split s26-band s26-band--white" aria-labelledby="tls-split-title">
+        <div class="tls-shell">
+          <div class:list={['tls-split__grid', { 'tls-split__grid--media': Boolean(splitImage) }]}>
+            <div class="tls-split__copy">
+              {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
+              <h2 id="tls-split-title">{splitTitle}</h2>
+              {splitBody && <div class="tls-copy" set:html={splitBody} />}
+              {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+            </div>
+            {splitImage && (
+              <div class="tls-split__media">
+                <img src={splitImage} alt={splitAlt} width="606" height="341" />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {(closingTitle || closingCta) && (
+      <CtaPanel
+        title={closingTitle || undefined}
+        body={closingText || undefined}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tls-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .tls-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .tls-shell { width: var(--s26-shell); margin-inline: auto; }
+  .tls-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .tls-hero__grid { margin-top: 1.375rem; }
+  .tls-hero__grid,
+  .tls-hero__copy,
+  .tls-statement__grid,
+  .tls-split__copy {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .tls-hero__copy { gap: 1.375rem; }
+  .tls-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .tls-copy :global(p),
+  .tls-lead,
+  .tls-sub,
+  .tls-meta { margin: 0; }
+  .tls-copy :global(p + p) { margin-top: 0.875rem; }
+  .tls-hero__text,
+  .tls-sub,
+  .tls-statement .tls-copy,
+  .tls-split .tls-copy { max-width: 46rem; color: #4a4547; }
+  .tls-hero__media,
+  .tls-split__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
+  .tls-hero__media img,
+  .tls-split__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tls-list,
+  .tls-statement,
+  .tls-split { padding-block: var(--s26-section); }
+  .tls-list h2,
+  .tls-split h2 { margin-bottom: 0.75rem; }
+  .tls-sub { margin-bottom: 1.75rem; }
+  .tls-cards { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .tls-cards li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+    color: #231f20;
+  }
+  .tls-meta {
+    color: #8dc63f;
+    font-size: 0.8125rem !important;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tls-lead { font-weight: 700; }
+  .tls-split__copy :global(.home2-eyebrow) { margin-bottom: 0 !important; }
+
+  @media (max-width: 899px) {
+    .tls-hero__grid--split,
+    .tls-split__grid--media { gap: 1.5rem; }
+  }
+
+  @media (min-width: 700px) {
+    .tls-cards--library { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tls-cards--free { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .tls-hero__grid--split,
+    .tls-statement__grid,
+    .tls-split__grid--media {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .tls-hero__media,
+    .tls-split__media { aspect-ratio: 606 / 341; }
+  }
+</style>

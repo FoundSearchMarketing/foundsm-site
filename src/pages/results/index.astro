@@ -50,22 +50,20 @@ const seoDescription = page?.seoDescription || '';
     color: #231f20 !important;
   }
 
-  /* The shared hero frame is #e8ebe6. Its scoped rule beats a plain
-     `main .modern-hero__media` selector, so the gray panel stayed behind
-     this square illustration. White wins, and the artwork fills the
-     frame's height instead of being cropped on the right. */
   :global(body.site-2026 main .modern-hero .modern-hero__media) {
     background-color: #fff;
     min-width: 0;
     max-width: 100%;
   }
 
+  /* The square artwork was shrinking to the frame's height and sitting
+     in the middle. Cover it the way other inner heroes fill their slot. */
   :global(body.site-2026 main .modern-hero .modern-hero__media .media-asset) {
-    inline-size: auto;
+    inline-size: 100%;
     block-size: 100%;
     max-inline-size: 100%;
     max-block-size: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
   }
 

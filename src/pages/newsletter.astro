@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WordPressMatchPage from '../components/wordpress/WordPressMatchPage.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import { formPageQuery, sanityClient } from '../lib/sanity';
 import { defaultNewsletterPageData, mergeFormPageData } from '../lib/morePageData';
 
@@ -9,6 +9,9 @@ const page = mergeFormPageData(defaultNewsletterPageData, sanityPage);
 const title = page.seoTitle || defaultNewsletterPageData.seoTitle;
 const description = page.seoDescription || defaultNewsletterPageData.seoDescription;
 const canonical = page.canonicalUrl || defaultNewsletterPageData.canonicalUrl;
+const heading = page.heading || defaultNewsletterPageData.heading;
+const intro = 'Problem-first strategy from the Found team, the platform changes that actually move your budget, and first invites to our events, plus recaps of the ones you missed.';
+const consent = 'By subscribing, you agree to receive marketing emails from FoundSM. You can unsubscribe anytime.';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -23,6 +26,83 @@ const schema = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema}>
-  <WordPressMatchPage variant="newsletter" />
+<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema} bodyClass="site-2026">
+  <section class="newsletter-page s26-band s26-band--mint" aria-labelledby="newsletter-title">
+    <div class="newsletter-shell">
+      <HeroBreadcrumbs />
+      <h1 id="newsletter-title">{heading}</h1>
+      <div class="newsletter-grid">
+        <div class="newsletter-copy">
+          <p>{intro}</p>
+        </div>
+        <aside class="newsletter-form" aria-label="Newsletter signup form">
+          <div class="_form_4" id="newsletter-ac-form"></div>
+          <p class="newsletter-consent">{consent}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script is:inline src="https://foundsm.activehosted.com/f/embed.php?id=4" charset="utf-8" defer></script>
+
+<style>
+  .newsletter-page {
+    padding-block: var(--s26-section);
+  }
+
+  .newsletter-shell {
+    width: var(--s26-shell);
+    margin-inline: auto;
+  }
+
+  .newsletter-page :global(.hero-crumbs) {
+    margin-bottom: 1.375rem;
+  }
+
+  .newsletter-grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .newsletter-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .newsletter-page h1 {
+    margin: 0 0 1.75rem;
+    text-align: start;
+    text-wrap: wrap;
+  }
+
+  .newsletter-copy p,
+  .newsletter-consent {
+    margin: 0;
+    color: #4a4547;
+    font-size: var(--s26-text-lead);
+    line-height: 1.6;
+  }
+
+  .newsletter-form {
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 1rem;
+    background: #fff;
+  }
+
+  .newsletter-consent {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 900px) {
+    .newsletter-grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+  }
+</style>

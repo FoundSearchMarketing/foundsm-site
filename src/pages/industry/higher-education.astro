@@ -507,4 +507,9 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
       align-content: start;
     }
   }
+
+  /* Tablet (600-1023): the three How we close the gap cards ran three across with narrow text (Inquiry-to- / enrollment / tracking). 1440 and 375 are unchanged. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .he-cards__grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

@@ -611,13 +611,28 @@ body.site-2026 main .di-intelligence-card__tile h3 {
 }
 
 body.site-2026 main .blog-post__body.s26-band {
-  background-color: #fff !important;
+  background-color: var(--section-green) !important;
   background-image: none !important;
-  overflow: visible;
+  overflow-x: clip;
 }
 
 body.site-2026 main .blog-post__body a {
   color: #3d6b12 !important;
+}
+
+body.site-2026 main .blog-post__quote a,
+body.site-2026 main .blog-post__content-section > blockquote a {
+  color: #fff !important;
+}
+
+body.site-2026 main .blog-post__stale-notice-eyebrow {
+  color: var(--eyebrow) !important;
+  text-transform: uppercase !important;
+}
+
+body.site-2026 main .blog-post__content-section > blockquote,
+body.site-2026 main .blog-post__content-section > blockquote :is(p, li) {
+  color: #fff !important;
 }
 
 body.site-2026 main .insights-pagination__item {

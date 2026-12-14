@@ -1452,7 +1452,13 @@ html.has-menu-open {
   list-style: none;
 }
 
+.site-footer__links li {
+  display: block;
+  line-height: 1.2;
+}
+
 .site-footer__links a {
+  display: block;
   color: var(--color-dark);
   font-size: 0.875rem;
   line-height: 1.2;

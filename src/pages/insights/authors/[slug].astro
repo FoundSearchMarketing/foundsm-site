@@ -2,10 +2,11 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AuthorDetailPage from '../../../components/AuthorDetailPage.astro';
 import { loadAuthors } from '../../../lib/legacyPageFetch';
+import { isLocalRedirectSource } from '../../../lib/redirectedRoutes';
 import type { LegacyAuthorData } from '../../../lib/legacyPageData';
 
 export async function getStaticPaths() {
-  const authors = await loadAuthors();
+  const authors = (await loadAuthors()).filter((author) => !isLocalRedirectSource(`/insights/authors/${author.slug}/`));
 
   return authors.map((author) => ({
     params: { slug: author.slug },

@@ -741,4 +741,11 @@ const stripDuplicateTitle = (title: string, body: string) => {
       padding-inline: 1.25rem;
     }
   }
+
+  /* Phones: the standard 24px between the hero text and the stacked media. */
+  @media (max-width: 640px) {
+    .di-hero__inner {
+      row-gap: 24px;
+    }
+  }
 </style>

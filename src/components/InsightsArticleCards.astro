@@ -47,12 +47,11 @@ const normalizedArticles = articles.map((article) => ({
 }));
 ---
 
-<section
+<div
   class="insights-article-cards"
   data-filter-scope={filterScope}
   data-posts-per-page={postsPerPage}
   data-source-page-id="2283"
-  aria-label="Article list"
 >
   <div
     class="insights-article-cards__grid-region"
@@ -149,7 +148,7 @@ const normalizedArticles = articles.map((article) => ({
   </div>
 
   <slot name="pagination" />
-</section>
+</div>
 
 <script>
   const initInsightsArticlePagination = () => {

@@ -86,12 +86,12 @@ const schema = {
     <LatestPostsSection posts={latestPosts} />
     </div>
 
-    <div class="s26-band s26-band--white">
+    <section class="insights-articles s26-band s26-band--white" aria-labelledby="insights-articles-tabs-heading">
     <InsightsArticlesTabs tabs={articleTabs} />
     <InsightsArticleCards articles={articleCards} postsPerPage={postsPerPage}>
       <InsightsPagination slot="pagination" pageSize={postsPerPage} totalPages={totalPages} />
     </InsightsArticleCards>
-    </div>
+    </section>
 
     <div class="s26-band s26-band--mint">
       <HomeTalk talk={homeV2Content.talk} />
@@ -124,12 +124,15 @@ const schema = {
     inline-size: var(--s26-shell);
   }
 
-  .insights-page :global(.insights-articles-tabs) {
-    padding-block: var(--s26-section) 0;
-  }
-
-  .insights-page :global(.insights-article-cards) {
-    padding-block: 0 var(--s26-section);
+  /* One white section: the band owns the section padding. The intro and the
+     cards do not each add another. */
+  .insights-page :global(.insights-articles-tabs),
+  .insights-page :global(.insights-article-cards),
+  .insights-page :global(.insights-article-cards__grid-region) {
+    margin-block: 0 !important;
+    padding-block: 0 !important;
+    background-color: transparent !important;
+    background-image: none !important;
   }
 
   .insights-page :global(.latest-posts__heading),

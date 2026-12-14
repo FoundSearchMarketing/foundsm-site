@@ -80,10 +80,8 @@ const stripDuplicateTitle = (title: string, body: string) => {
       )}
 
       <div class="di-work__copy">
-        <div>
-          <p class="di-eyebrow">Data Intelligence</p>
-          <h2 id="di-work-heading">{page.split?.heading}</h2>
-        </div>
+        <p class="di-eyebrow">Data Intelligence</p>
+        <h2 id="di-work-heading">{page.split?.heading}</h2>
         <div class="di-work__body" set:html={richHtml(page.split?.body)} />
       </div>
     </div>
@@ -297,26 +295,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
     object-position: left center;
   }
 
+  /* Matches Paid Media's How We Work: eyebrow, heading and copy stack as
+     plain blocks, with 24px under the heading. */
   .di-work__copy {
-    display: grid;
-    gap: 1.875rem;
-  }
-
-  /* Two-column desktop: the wheel column hugs the wheel with a 48px gap,
-     and the copy keeps a readable measure (45rem, about 720px). The wheel
-     is sized close to the copy's height but never taller, so the copy sets
-     the band height. Its top lines up with the eyebrow. Phones and tablets
-     keep the stacked sizing. */
-  @media (min-width: 1025px) {
-    .di-work__inner {
-      grid-template-columns: max-content minmax(0, 45rem);
-      gap: 48px;
-    }
-
-    .di-work__media :global(img) {
-      max-block-size: 18rem;
-      max-inline-size: 18rem;
-    }
+    display: block;
   }
 
   .di-work h2,
@@ -324,6 +306,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
     margin: 0;
     font-size: 3.75rem;
     line-height: 1.083;
+  }
+
+  .di-work h2 {
+    margin-block-end: 1.5rem;
   }
 
   .di-intelligence {
@@ -623,15 +609,6 @@ const stripDuplicateTitle = (title: string, body: string) => {
       --media-asset-inline-size: 100%;
     }
 
-    .di-work__media :global(img) {
-      max-block-size: 15rem;
-      max-inline-size: 15rem;
-    }
-
-    .di-work__copy {
-      gap: 1.25rem;
-      padding: 0 0 1.875rem;
-    }
 
     .di-work h2,
     .di-analytics h2 {
@@ -736,6 +713,22 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
     .di-cta__button {
       width: 100%;
+    }
+  }
+
+  /* Phones: the same How We Work sizing as Paid Media. */
+  @media (max-width: 640px) {
+    .di-work {
+      padding-block-end: 2.5rem;
+    }
+
+    .di-work__inner {
+      gap: 2rem;
+    }
+
+    .di-work__media :global(img) {
+      max-block-size: 15rem;
+      max-inline-size: 15rem;
     }
   }
 

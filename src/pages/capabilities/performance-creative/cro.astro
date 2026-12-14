@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -117,7 +118,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
                   {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
                   {card.title && <h3>{card.title}</h3>}
                 </div>
-                {card.lead && <p class="cro-lead">{card.lead}</p>}
+                {card.lead && <p class="cro-lead">{tieLastWords(card.lead)}</p>}
                 {richHtml(card.body) && <div class="cro-copy" set:html={richHtml(card.body)} />}
               </li>
             ))}
@@ -137,7 +138,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
                   {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
                   {card.title && <h3>{card.title}</h3>}
                 </div>
-                {card.lead && <p class="cro-lead">{card.lead}</p>}
+                {card.lead && <p class="cro-lead">{tieLastWords(card.lead)}</p>}
                 {richHtml(card.body) && <div class="cro-copy" set:html={richHtml(card.body)} />}
               </li>
             ))}

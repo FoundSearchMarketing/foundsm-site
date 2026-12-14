@@ -172,3 +172,10 @@ html:has(body.site-2026) {
     scroll-behavior: auto;
   }
 }
+
+/* Stacked inner hero: 24px between the button and the image on every page. */
+@media (max-width: 899px) {
+  body.site-2026 main [class*='hero__grid--split'] {
+    gap: 1.5rem;
+  }
+}

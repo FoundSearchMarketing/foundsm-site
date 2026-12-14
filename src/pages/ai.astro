@@ -24,13 +24,10 @@ const robots = page.robots as string;
 const heroMedia = imageProps(page.hero, 'eager');
 const paidMedia = imageProps(page.paidMedia);
 
-const escapeHtml = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const calloutHtml =
-  richHtml(page.callout.body) +
-  (page.callout.cta?.label && page.callout.cta?.href
-    ? `<p class="ai-callout__link"><a class="more-2026 more-2026--light" href="${escapeHtml(page.callout.cta.href)}">${escapeHtml(page.callout.cta.label)}</a></p>`
-    : '');
+const calloutHtml = richHtml(page.callout.body);
+const calloutCta = page.callout.cta?.label && page.callout.cta?.href
+  ? { label: page.callout.cta.label, href: page.callout.cta.href }
+  : undefined;
 
 const steps = page.process.steps.filter((step) => step.title);
 const systems = page.systems.items.filter((item) => item.title);
@@ -72,7 +69,7 @@ const schema = {
 
     {page.callout.lead && (
       <div class="ai-callout">
-        <StatementBand lead={page.callout.lead} body="" bodyHtml={calloutHtml} theme="dark" pattern />
+        <StatementBand lead={page.callout.lead} body="" bodyHtml={calloutHtml} theme="dark" pattern cta={calloutCta} />
       </div>
     )}
 
@@ -205,6 +202,13 @@ const schema = {
     max-width: 45rem;
   }
 
+  /* The shared eyebrow already carries 14px of margin. These stacks gap 14px
+     themselves, so the margin would make the heading sit 28px down. */
+  .ai-head :global(.eyebrow-2026),
+  .ai-paid__copy :global(.eyebrow-2026) {
+    margin-bottom: 0 !important;
+  }
+
   .ai-head__intro {
     color: var(--s26-muted);
     font-size: var(--s26-text-body);
@@ -227,9 +231,9 @@ const schema = {
 
   .ai-hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
     align-items: start;
-    gap: 2.5rem 3rem;
+    gap: 48px;
   }
 
   .ai-hero__inner--text-only {
@@ -261,8 +265,8 @@ const schema = {
 
   .ai-hero__media {
     overflow: hidden;
-    aspect-ratio: 3 / 2;
-    max-block-size: 24rem;
+    inline-size: 100%;
+    aspect-ratio: 606 / 341;
     border-radius: var(--s26-radius);
     background: var(--s26-ink);
     --media-asset-radius: var(--s26-radius);
@@ -281,10 +285,6 @@ const schema = {
 
   .ai-callout :global(.statement-band__inner) {
     inline-size: min(84.375rem, 100%);
-  }
-
-  .ai-callout :global(.ai-callout__link) {
-    margin-top: 0.25rem;
   }
 
   /* ------------------------------------------------------------- systems */
@@ -447,13 +447,22 @@ const schema = {
     }
   }
 
+  @media (max-width: 899px) {
+    .ai-hero__inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .ai-hero__media {
+      aspect-ratio: 343 / 193;
+    }
+  }
+
   @media (max-width: 1024px) {
-    .ai-hero__inner,
     .ai-paid__inner {
       display: block;
     }
 
-    .ai-hero__media,
     .ai-paid__media {
       display: none;
     }

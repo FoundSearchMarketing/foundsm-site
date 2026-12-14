@@ -78,7 +78,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
       )}
 
       <div class="di-work__copy">
-        <h2 id="di-work-heading">{page.split?.heading}</h2>
+        <div>
+          <p class="di-eyebrow">Data Intelligence</p>
+          <h2 id="di-work-heading">{page.split?.heading}</h2>
+        </div>
         <div class="di-work__body" set:html={richHtml(page.split?.body)} />
       </div>
     </div>
@@ -87,7 +90,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
   <section class="di-intelligence s26-band s26-band--white" aria-labelledby="di-intelligence-heading">
     <div class="di-intelligence__inner">
       <div class="di-intelligence__header">
-        <h2 id="di-intelligence-heading">{page.primaryCards?.title}</h2>
+        <div>
+          <p class="di-eyebrow">Your Data</p>
+          <h2 id="di-intelligence-heading">{page.primaryCards?.title}</h2>
+        </div>
         {page.primaryCards?.subtitle && <p>{page.primaryCards.subtitle}</p>}
       </div>
 
@@ -119,6 +125,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   <section class="di-analytics s26-band s26-band--mint" aria-labelledby="di-analytics-heading">
     <div class="di-analytics__inner">
+      <p class="di-eyebrow">Beyond Dashboards</p>
       <h2 id="di-analytics-heading">{page.secondarySplit?.heading}</h2>
 
       <div class="di-analytics__content">

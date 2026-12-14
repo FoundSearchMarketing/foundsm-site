@@ -1046,7 +1046,8 @@ html.has-menu-open {
     gap: 0;
     min-block-size: var(--header-height);
     padding-block: 0.375rem;
-    padding-inline: 1.5625rem 0;
+    /* Logo on the 16px phone edge, same as the page content. */
+    padding-inline: 1rem 0;
   }
 
   .site-header__logo {
@@ -1533,8 +1534,11 @@ html.has-menu-open {
 
 /* Five link columns mirror the nav. Below 1280px the brand takes its own row. */
 @media (min-width: 1025px) {
+  /* Same box as the header inner, so the footer content starts on the 45px
+     edge with the logo and page content at 1440. */
   .site-footer__inner {
     inline-size: var(--header-content-width);
+    padding-inline: 1.5625rem;
   }
 
   .site-footer__grid {

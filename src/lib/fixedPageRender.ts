@@ -1,5 +1,6 @@
 import type { CapabilityDetailPageData } from './fixedPageData';
 import { imageUrl, portableTextToPlainText, renderSimplePortableText } from './simplePortableText';
+import { wideHeroSrc } from './wideHeroArt';
 
 type CardList = NonNullable<CapabilityDetailPageData['primaryCards']>['cards'];
 type LogoList = NonNullable<CapabilityDetailPageData['logoMarquee']>['logos'];
@@ -30,7 +31,7 @@ export function imageProps(
   item?: { image?: any; imageAlt?: string; videoFile?: any; videoUrl?: string },
   loading: 'eager' | 'lazy' = 'lazy',
 ) {
-  const imageSrc = toImageUrl(item?.image);
+  const imageSrc = wideHeroSrc(toImageUrl(item?.image) || '');
   const videoSrc = toVideoUrl(item);
   const src = videoSrc || imageSrc;
   return src ? { src, alt: item?.imageAlt || '', loading } : undefined;

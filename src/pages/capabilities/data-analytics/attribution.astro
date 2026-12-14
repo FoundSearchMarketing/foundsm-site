@@ -7,6 +7,7 @@ import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
 import { homeV2Content } from '../../../lib/homeV2Content';
 import '../../../styles/homepage-v2.css';
+import { wideHeroSrc } from '../../../lib/wideHeroArt';
 
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'capabilities/data-analytics/attribution' }).catch(() => null);
 const sections = Array.isArray(page?.sections) ? page.sections : [];
@@ -25,7 +26,7 @@ const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value
 const heroTitle = hero?.title || '';
 const heroLines = linesOf(heroTitle);
 const heroIntro = richHtml(hero?.intro);
-const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroImage = wideHeroSrc(typeof hero?.image === 'string' ? hero.image : '');
 const heroAlt = hero?.imageAlt || '';
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 

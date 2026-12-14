@@ -1597,4 +1597,14 @@ const firstPartyBullets = [
       font-size: clamp(2.2rem, 9vw, 2.65rem);
     }
   }
+
+  /* Tablet (901-1279), thank-you page: three insight cards across were ~287px
+     wide at 1024, so the nowrap pill buttons and titles ran past the card and
+     the right column was cut off at the viewport edge. Two across in that
+     range; 1440 and 375 are unchanged. */
+  @media (min-width: 901px) and (max-width: 1279px) {
+    .wp-insights-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

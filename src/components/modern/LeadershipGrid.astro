@@ -9,6 +9,7 @@ interface Leader {
 }
 
 interface Props {
+  eyebrow?: string;
   title: string;
   intro: string | string[];
   introHtml?: string;
@@ -17,7 +18,7 @@ interface Props {
   showImages?: boolean;
 }
 
-const { title, intro, introHtml, leaders, layout = 'split', showImages = true } = Astro.props;
+const { eyebrow, title, intro, introHtml, leaders, layout = 'split', showImages = true } = Astro.props;
 const leaderColumns = (() => {
   const count = leaders.length;
   if (count <= 1) return 1;
@@ -33,7 +34,10 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 <section class={sectionClass} aria-labelledby="leadership-heading">
   <div class="leadership-section__inner">
     <div class="leadership-section__header">
-      <h2 id="leadership-heading">{title}</h2>
+      <div>
+        {eyebrow && <p class="eyebrow-2026">{eyebrow}</p>}
+        <h2 id="leadership-heading">{title}</h2>
+      </div>
       {introHtml ? (
         <div set:html={introHtml} />
       ) : (

@@ -119,6 +119,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
           )}
         </div>
         <div class="paid-media-work__copy">
+          {page.split?.eyebrow && <p class="paid-media-eyebrow">{page.split.eyebrow}</p>}
           <h2 id="paid-media-work-heading">{page.split?.heading || placeholder('How We Work heading')}</h2>
           <div class="paid-media-rich-text" set:html={sectionHtml(page.split?.body, 'How We Work copy')} />
         </div>
@@ -197,6 +198,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     <section class="paid-media-journey dark-band s26-band s26-band--ink" aria-labelledby="paid-media-journey-heading">
       <div class="paid-media-journey__inner">
         <div class="paid-media-section-heading paid-media-section-heading--center paid-media-section-heading--dark">
+          {page.primaryCards?.eyebrow && <p class="paid-media-eyebrow">{page.primaryCards.eyebrow}</p>}
           <h2 id="paid-media-journey-heading">{page.primaryCards?.title || placeholder('journey heading')}</h2>
           <p>{page.primaryCards?.subtitle || placeholder('journey subtitle')}</p>
         </div>
@@ -240,6 +242,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     <section class="paid-media-analytics s26-band s26-band--white" aria-labelledby="paid-media-analytics-heading">
       <div class="paid-media-analytics__inner">
         <div class="paid-media-section-heading paid-media-section-heading--center">
+          {page.secondaryCards?.eyebrow && <p class="paid-media-eyebrow">{page.secondaryCards.eyebrow}</p>}
           <h2 id="paid-media-analytics-heading">{page.secondaryCards?.title || placeholder('analytics heading')}</h2>
           <p>{page.secondaryCards?.subtitle || placeholder('analytics subtitle')}</p>
         </div>

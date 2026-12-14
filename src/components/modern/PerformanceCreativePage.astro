@@ -609,13 +609,13 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     order: 1;
     display: grid;
     align-content: start;
-    gap: 4.75rem;
+    gap: 1.25rem;
     padding-block-start: 0;
   }
 
   .pc-experience__proof-list {
     display: grid;
-    gap: 4.75rem;
+    gap: 1.25rem;
   }
 
   .pc-experience__proof {
@@ -628,7 +628,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-experience__proof:nth-child(2) {
-    padding-block: 1.25rem;
+    padding-block: 0;
   }
 
   .pc-experience__proof strong {
@@ -751,13 +751,9 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       padding: 4.375rem 0;
     }
 
-    .pc-experience__copy {
-      gap: 3rem;
-      padding-block-start: 0;
-    }
-
+    .pc-experience__copy,
     .pc-experience__proof-list {
-      gap: 3rem;
+      gap: 1.25rem;
     }
   }
 

@@ -675,8 +675,43 @@ const firstPartyBullets = [
   .wp-signal-embed :global(.sq-welcome h2.sq-h1) {
     margin-top: 0;
     text-wrap: balance;
-    font-size: clamp(2.15rem, 4vw, 3.5rem) !important;
+    font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
     line-height: 1.05 !important;
+  }
+
+  /* Desktop: step and heading on the left, intro and button on the right,
+     so the white card reads as two balanced columns across the shell. */
+  @media (min-width: 900px) {
+    .wp-signal-embed :global(.sq-welcome) {
+      display: grid;
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 48px;
+      align-items: start;
+    }
+
+    .wp-signal-embed :global(.sq-welcome .sq-step) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .wp-signal-embed :global(.sq-welcome h2.sq-h1) {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+    }
+
+    .wp-signal-embed :global(.sq-welcome .sq-lead) {
+      grid-column: 2;
+      grid-row: 2;
+      margin-block: 0;
+    }
+
+    .wp-signal-embed :global(.sq-welcome .sq-btn) {
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: start;
+      margin-block-start: 1.5rem;
+    }
   }
 
   .wp-signal-embed :global(.sq-btn-primary) {

@@ -95,9 +95,9 @@ const schema = {
   }
 
   .newsletter-form :global(._form),
-  .newsletter-form :global(form) {
-    margin: 0;
-    padding: 0;
+  .newsletter-form :global(form._form_4) {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .newsletter-form :global(input:not([type='hidden']):not([type='submit'])),
@@ -110,7 +110,8 @@ const schema = {
 
   .newsletter-form :global(button),
   .newsletter-form :global(input[type='submit']),
-  .newsletter-form :global(._submit) {
+  .newsletter-form :global(._submit),
+  .newsletter-form :global(#_form_4_submit) {
     border: 0 !important;
     border-radius: 50rem !important;
     background: #8dc63f !important;

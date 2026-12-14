@@ -5,9 +5,12 @@ import LatestPostsSection from '../components/LatestPostsSection.astro';
 import InsightsArticlesTabs from '../components/InsightsArticlesTabs.astro';
 import InsightsArticleCards from '../components/InsightsArticleCards.astro';
 import InsightsPagination from '../components/InsightsPagination.astro';
+import HomeTalk from '../components/home/HomeTalk.astro';
 import { getAllBlogCategories, getAllBlogPosts, toInsightsArticleCards, toLatestPostCards, type BlogPost } from '../lib/blogPosts';
 import { defaultInsightsPageData, mergeInsightsPageData } from '../lib/insightsPageData';
+import { homeV2Content } from '../lib/homeV2Content';
 import { insightsPageQuery, sanityClient, urlFor } from '../lib/sanity';
+import '../styles/homepage-v2.css';
 
 const [sanityPage, posts, categories] = await Promise.all([
   sanityClient.fetch(insightsPageQuery).catch(() => null),
@@ -74,9 +77,7 @@ const schema = {
   schema={schema}
 >
 
-    <!-- ============================================
-         HERO SECTION
-         ============================================ -->
+    <div class="insights-page">
     <div class="s26-band s26-band--white">
     <InsightsHero headline={page.hero.headline} body={page.hero.body} imageSrc={heroMedia} imageAlt={page.hero.imageAlt} />
     </div>
@@ -87,12 +88,58 @@ const schema = {
 
     <div class="s26-band s26-band--white">
     <InsightsArticlesTabs tabs={articleTabs} />
-    </div>
-
-    <div class="s26-band s26-band--ink">
     <InsightsArticleCards articles={articleCards} postsPerPage={postsPerPage}>
       <InsightsPagination slot="pagination" pageSize={postsPerPage} totalPages={totalPages} />
     </InsightsArticleCards>
     </div>
 
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={homeV2Content.talk} />
+    </div>
+    </div>
+
 </BaseLayout>
+
+<style>
+  .insights-page :global(.latest-posts),
+  .insights-page :global(.insights-articles-tabs),
+  .insights-page :global(.insights-article-cards) {
+    margin-block: 0;
+    background: transparent;
+  }
+
+  .insights-page :global(.latest-posts) {
+    padding-block: var(--s26-section);
+  }
+
+  .insights-page :global(.latest-posts::before) {
+    content: none;
+  }
+
+  .insights-page :global(.latest-posts .e-con-inner),
+  .insights-page :global(.insights-articles-tabs__inner),
+  .insights-page :global(.insights-article-cards) {
+    width: var(--s26-shell);
+    max-width: none;
+    inline-size: var(--s26-shell);
+  }
+
+  .insights-page :global(.insights-articles-tabs) {
+    padding-block: var(--s26-section) 0;
+  }
+
+  .insights-page :global(.insights-article-cards) {
+    padding-block: 0 var(--s26-section);
+  }
+
+  .insights-page :global(.latest-posts__heading),
+  .insights-page :global(.insights-articles-tabs__title),
+  .insights-page :global(.insights-articles-tabs__subtitle) {
+    text-align: start;
+  }
+
+  .insights-page :global(.insights-articles-tabs__tab-list) {
+    justify-content: flex-start;
+    background: transparent;
+  }
+</style>

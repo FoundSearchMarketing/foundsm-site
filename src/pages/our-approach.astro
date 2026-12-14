@@ -232,9 +232,7 @@ const schema = {
         <div class="approach-section-header approach-section-header--center">
           {page.partnerships.eyebrow && <p class="approach-eyebrow">{page.partnerships.eyebrow}</p>}
           <h2 id="approach-partnerships-title" class="approach-partnerships__lede">
-            {(page.partnerships.headingLines || []).map((line, index) => (
-              <Fragment>{index > 0 && <br />}{line}</Fragment>
-            ))}
+            {(page.partnerships.headingLines || []).join(' ')}
           </h2>
           <div class="approach-section-header__body" set:html={richHtml(page.partnerships.body)} />
         </div>
@@ -898,6 +896,7 @@ const schema = {
     }
 
     .approach-partnerships__lede {
+      text-wrap: balance;
       font-family: var(--font-heading);
       font-size: var(--approach-h2-size);
       font-weight: 900;

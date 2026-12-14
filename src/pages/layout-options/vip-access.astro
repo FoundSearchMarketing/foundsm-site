@@ -50,7 +50,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
           <div class="vipA__grid">
             <div class="vipA__head">
               {vip.eyebrow && <p class="eyebrow-2026 vip-eyebrow">{vip.eyebrow}</p>}
-              <h2 class="vip-h2">{headingLines.map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</h2>
+              <h2 class="vip-h2">{headingLines.join(' ')}</h2>
               <div class="vip-body" set:html={bodyHtml} />
             </div>
             {items.map((item) => (
@@ -81,8 +81,10 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
         <div class="vip-root vipB">
           <div class="vipB__head">
             {vip.eyebrow && <p class="eyebrow-2026 vip-eyebrow">{vip.eyebrow}</p>}
-            <h2 class="vip-h2">{headingLines.map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</h2>
+            <h2 class="vip-h2">{headingLines.join(' ')}</h2>
             <div class="vip-body" set:html={bodyHtml} />
+          </div>
+          <div class="vipB__side">
             {cta && (
               <div class="vip-cta vipB__cta">
                 <h3>{ctaLines.map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</h3>
@@ -114,7 +116,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
           <div class="vipC__head">
             <div>
               {vip.eyebrow && <p class="eyebrow-2026 vip-eyebrow">{vip.eyebrow}</p>}
-              <h2 class="vip-h2">{headingLines.map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</h2>
+              <h2 class="vip-h2">{headingLines.join(' ')}</h2>
             </div>
             <div class="vip-body" set:html={bodyHtml} />
           </div>
@@ -246,7 +248,12 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
     line-height: 1.05;
   }
 
+  .vip-h2 {
+    text-wrap: balance;
+  }
+
   .vip-body {
+    max-inline-size: 48rem;
     margin-block-start: 1rem;
     font-size: var(--s26-text-body);
     line-height: var(--s26-lh-body);
@@ -347,6 +354,11 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
     gap: 1.25rem;
   }
 
+  .vipA__head {
+    grid-column: 1 / -1;
+    margin-block-end: 1rem;
+  }
+
   .vipA__card {
     padding: 1.5rem;
     border-radius: var(--s26-radius);
@@ -377,8 +389,12 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
     align-items: start;
   }
 
+  .vipB__head {
+    grid-column: 1 / -1;
+  }
+
   .vipB__cta {
-    margin-block-start: 2rem;
+    margin: 0;
   }
 
   .vipB__list {
@@ -408,14 +424,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
 
   /* Option C */
   .vipC__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.5rem 3rem;
-    align-items: end;
-  }
-
-  .vipC__head .vip-body {
-    margin: 0;
+    display: block;
   }
 
   .vipC__tabs {
@@ -503,7 +512,6 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
   }
 
   @media (max-width: 899px) {
-    .vipC__head,
     .vipC__panel-row {
       grid-template-columns: minmax(0, 1fr);
     }

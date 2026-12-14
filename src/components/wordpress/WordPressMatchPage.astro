@@ -237,7 +237,7 @@ const firstPartyBullets = [
         <div class="wp-safelist-hero__grid">
           <div class="wp-safelist-hero__copy">
             <h1 id="safelist-title">Thank You for Signing Up!</h1>
-            <p>So glad you've found your way to us—welcome aboard! To make sure our emails land straight in your inbox and not your spam or junk folder, follow these quick steps to safelist us:</p>
+            <p>So glad you've found your way to us—welcome aboard! To make sure our emails land straight in your inbox and not your spam or junk folder, follow these quick steps to safelist us.</p>
           </div>
           <figure class="wp-safelist-hero__media">
             <img
@@ -838,27 +838,18 @@ const firstPartyBullets = [
   }
 
   @media (min-width: 900px) {
+    /* Standard inner-hero frame: 606x341 at 1440, top level with the H1,
+       copy top-aligned beside it. */
     .wp-safelist-hero__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
-      align-items: stretch;
+      align-items: start;
       gap: 48px;
     }
 
     .wp-safelist-hero__media {
-      position: relative;
-      align-self: stretch;
-      min-height: 0;
-      height: 100%;
-      aspect-ratio: auto;
-    }
-
-    .wp-safelist-hero__media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      align-self: start;
+      height: auto;
+      aspect-ratio: 606 / 341;
     }
   }
 

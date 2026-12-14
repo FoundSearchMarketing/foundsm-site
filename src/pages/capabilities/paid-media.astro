@@ -9,6 +9,7 @@ import { richHtml, richText, srcFor } from '../../lib/fixedPageRender';
 import { mergeHomePageData } from '../../lib/homePageData';
 import { mergeHomeV2Content } from '../../lib/homeV2Data';
 import '../../styles/homepage-v2.css';
+import '../../styles/progress-card.css';
 
 const defaults = defaultCapabilityDetailPages.paidMedia;
 const [sanityPage, homeDoc] = await Promise.all([
@@ -169,13 +170,19 @@ const journeyTones = ['green', 'green', 'green', 'green'];
                   hidden={!selected}
                   data-paid-media-panel
                 >
-                  <div class="paid-media-tabs__panel-copy" set:html={tab.bodyHtml} />
-                  <div class="paid-media-tabs__panel-media">
-                    {tab.imageSrc ? (
-                      <MediaAsset src={tab.imageSrc} alt={tab.imageAlt} loading="eager" />
-                    ) : (
-                      <div class="paid-media-placeholder paid-media-placeholder--media">Missing tab image: {tab.title}</div>
-                    )}
+                  <div class="progress-card">
+                    <div class="progress-card__copy">
+                      <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
+                      <h3>{tab.title}</h3>
+                      <div class="progress-card__body" set:html={tab.bodyHtml} />
+                    </div>
+                    <div class="progress-card__media paid-media-tabs__panel-media">
+                      {tab.imageSrc ? (
+                        <MediaAsset src={tab.imageSrc} alt={tab.imageAlt} loading="eager" />
+                      ) : (
+                        <div class="paid-media-placeholder paid-media-placeholder--media">Missing tab image: {tab.title}</div>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -548,10 +555,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   }
 
   .paid-media-tabs__panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(22.5rem, 26.25rem);
-    align-items: start;
-    gap: clamp(2rem, 4vw, 4rem);
+    display: block;
   }
 
   .paid-media-tabs__panel[hidden] {
@@ -569,13 +573,14 @@ const journeyTones = ['green', 'green', 'green', 'green'];
   }
 
   .paid-media-tabs__panel-media {
-    align-self: start;
+    align-self: stretch;
     justify-self: stretch;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-block-size: 16.25rem;
+    height: 100%;
+    aspect-ratio: auto;
+    max-block-size: none;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: 0;
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
     --media-asset-max-inline-size: 100%;

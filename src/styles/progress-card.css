@@ -1,0 +1,105 @@
+/* Light version of the About values card: green outline, dark type,
+   counter, heading, copy, and the item image flush to the right edge. */
+.progress-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 18rem);
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #fff;
+  color: #231f20;
+  box-shadow: inset 0 0 0 1px rgba(141, 198, 63, 0.7);
+}
+
+.progress-card__copy {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 2rem 1.5rem 2rem 2rem;
+}
+
+.progress-card__count {
+  color: #8dc63f;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.progress-card h3 {
+  margin: 0;
+  color: #231f20;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.progress-card__copy p,
+.progress-card__body p {
+  margin: 0;
+  color: #231f20;
+}
+
+.progress-card__media {
+  min-width: 0;
+  min-height: 12rem;
+}
+
+.progress-card__media img,
+.progress-card__media .media-asset {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.progress-card--icon {
+  grid-template-columns: minmax(0, 1fr) 7.5rem;
+}
+
+.progress-card--icon .progress-card__media {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 1.25rem;
+}
+
+.progress-card--icon .progress-card__media img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .progress-card,
+  .progress-card--icon {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-card > .progress-card__media {
+    order: -1;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .progress-card > .progress-card__media img,
+  .progress-card > .progress-card__media .media-asset {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .progress-card--icon .progress-card__media {
+    order: 0;
+    aspect-ratio: auto;
+    justify-items: start;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .progress-card__copy {
+    padding: 1.25rem;
+  }
+}

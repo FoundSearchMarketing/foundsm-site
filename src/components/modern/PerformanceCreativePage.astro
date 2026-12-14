@@ -1,6 +1,7 @@
 ---
 import MediaAsset from '../MediaAsset.astro';
 import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
+import '../../styles/progress-card.css';
 
 interface ImageProps {
   src: string;
@@ -127,7 +128,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
               aria-controls={panelId}
               tabindex={selected ? '0' : '-1'}
             >
-              <span class="pc-tabs__rail" aria-hidden="true"><span></span></span>
+              <span class="pc-tabs__rail" aria-hidden="true"></span>
               {tab.icon && <img class="pc-tabs__icon" src={tab.icon} alt={`${tab.title} icon`} loading="lazy" decoding="async" />}
               <span>{tab.title}</span>
             </button>
@@ -149,14 +150,18 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
               aria-labelledby={tabId}
               hidden={!selected}
             >
-              <div class="pc-tabs__panel-copy">
-                {tab.bodyHtml ? <div set:html={tab.bodyHtml} /> : bodyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+              <div class="progress-card">
+                <div class="progress-card__copy pc-tabs__panel-copy">
+                  <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
+                  <h3>{tab.title}</h3>
+                  {tab.bodyHtml ? <div class="progress-card__body" set:html={tab.bodyHtml} /> : bodyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                {tab.image && (
+                  <figure class="progress-card__media pc-tabs__panel-media">
+                    <MediaAsset src={tab.image} alt={tab.imageAlt ?? tab.title} loading="lazy" />
+                  </figure>
+                )}
               </div>
-              {tab.image && (
-                <figure class="pc-tabs__panel-media">
-                  <MediaAsset src={tab.image} alt={tab.imageAlt ?? tab.title} loading="lazy" />
-                </figure>
-              )}
             </article>
           );
         })}
@@ -203,6 +208,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
 <script>
   import { setupAutoRotatingTabs } from '../../scripts/autoRotatingTabs';
+  import { createRailProgressFill } from '../../scripts/railProgressFill';
 
   const initPerformanceCreativeTabs = () => {
     document.querySelectorAll<HTMLElement>('[data-pc-tabs]').forEach((container) => {
@@ -229,8 +235,16 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
         });
       };
 
+      const railProgress = createRailProgressFill({
+        bars: () => Array.from(container.querySelectorAll('.pc-tabs__tab.is-active .pc-tabs__rail')),
+        pseudoElement: '::before',
+      });
+
       tabs.forEach((tab) => {
-        tab.addEventListener('click', () => activate(tab));
+        tab.addEventListener('click', () => {
+          railProgress.cancel();
+          activate(tab);
+        });
         tab.addEventListener('keydown', (event) => {
           const current = tabs.indexOf(tab);
           const nextIndex = event.key === 'ArrowDown' || event.key === 'ArrowRight'
@@ -242,6 +256,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
           if (nextIndex >= 0) {
             event.preventDefault();
             tabs[nextIndex].focus();
+            railProgress.cancel();
             activate(tabs[nextIndex]);
           }
         });
@@ -251,6 +266,8 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
         root: container,
         tabs,
         activate,
+        onIntervalStart: railProgress.start,
+        onIntervalPause: railProgress.pause,
       });
     });
   };
@@ -457,19 +474,18 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     background: rgba(141, 198, 63, 0.45);
   }
 
-  .pc-tabs__rail span {
+  .pc-tabs__rail::before {
+    content: '';
     position: absolute;
-    inset-block: auto 0;
-    inset-inline: 0;
-    block-size: 0;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: top;
     border-radius: inherit;
     background: #8dc63f;
-    transition: block-size 180ms ease;
   }
 
-  .pc-tabs__tab.is-active .pc-tabs__rail span,
-  .pc-tabs__tab:hover .pc-tabs__rail span {
-    block-size: 100%;
+  .pc-tabs__tab.is-active .pc-tabs__rail::before {
+    transform: scaleY(1);
   }
 
   .pc-tabs__icon {
@@ -492,10 +508,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-tabs__panel {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 1.875rem;
+    display: block;
     inline-size: 100%;
   }
 
@@ -519,12 +532,12 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-tabs__panel-media {
-    flex: 0 0 auto;
-    width: min(100%, 25rem);
-    aspect-ratio: 16 / 9;
-    max-block-size: 16.25rem;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-block-size: none;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: 0;
     --media-asset-radius: 1rem;
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
@@ -718,12 +731,9 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       inline-size: 100%;
     }
 
-    .pc-tabs__panel-media {
-      order: 1;
-    }
-
+    .pc-tabs__panel-media,
     .pc-tabs__panel-copy {
-      order: 2;
+      order: 0;
     }
 
     .pc-tabs__panel-media,
@@ -771,21 +781,11 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       line-height: 1.28;
     }
 
-    .pc-tabs__panel-copy {
-      order: 1;
-      max-inline-size: 11.25rem;
-      margin-inline: auto;
-    }
-
+    .pc-tabs__panel-copy,
     .pc-tabs__panel-media {
-      order: 2;
-      display: block;
-      inline-size: 100%;
-      width: 100%;
+      order: 0;
       max-inline-size: none;
-      max-block-size: none;
       margin-inline: 0;
-      aspect-ratio: 16 / 9;
     }
 
     .pc-experience {

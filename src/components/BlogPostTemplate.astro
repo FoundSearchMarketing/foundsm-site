@@ -3,6 +3,7 @@ import type { BlogPost, BlogPostNavigation } from '../lib/blogPosts';
 import { isPanoramicImageSource } from '../lib/sanityImageDimensions';
 import StaleNotice from './StaleNotice.astro';
 import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
+import { tieHeadingWordsHtml } from '../lib/noOrphans';
 import '../styles/blog-post.css';
 
 interface Props {
@@ -57,7 +58,7 @@ const panoramicHero = !post.featuredVideo && isPanoramicImageSource(post.heroIma
     <div class="blog-post__body s26-band s26-band--mint">
       <div class="blog-post__body-inner">
         <StaleNotice post={post} />
-        <Fragment set:html={post.contentHtml} />
+        <Fragment set:html={tieHeadingWordsHtml(post.contentHtml)} />
 
         {(navigation.previous || navigation.next) && (
           <nav class="blog-post__pagination" aria-label="Post navigation">

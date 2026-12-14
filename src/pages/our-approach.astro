@@ -8,6 +8,7 @@ import { approachPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
 import { homeV2Content } from '../lib/homeV2Content';
+import { tieLastWords } from '../lib/noOrphans';
 import { mergeHomePageData } from '../lib/homePageData';
 import { mergeHomeV2Content } from '../lib/homeV2Data';
 import '../styles/homepage-v2.css';
@@ -130,7 +131,7 @@ const schema = {
             {page.intro.eyebrow && <p class="approach-eyebrow">{page.intro.eyebrow}</p>}
             <h2 id="approach-intro-title">
               {introHeadingLines.map((line, index) => (
-                <Fragment>{index > 0 && <br />}{line}</Fragment>
+                <Fragment>{index > 0 && <br />}{index === introHeadingLines.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
               ))}
             </h2>
             <div class="approach-intro__copy" set:html={richHtml(page.intro.body)} />
@@ -165,7 +166,7 @@ const schema = {
       <div class="approach-shell">
         <div class="approach-section-header approach-section-header--center">
           {page.advantages.eyebrow && <p class="approach-eyebrow">{page.advantages.eyebrow}</p>}
-          <h2 id="approach-advantages-title">{page.advantages.heading}</h2>
+          <h2 id="approach-advantages-title">{tieLastWords(page.advantages.heading, 24)}</h2>
           <div class="approach-section-header__body" set:html={richHtml(page.advantages.body)} />
         </div>
 
@@ -189,7 +190,7 @@ const schema = {
                       aria-controls={panelId}
                       data-advantage-trigger
                     >
-                      {item.title}
+                      {tieLastWords(item.title, 24)}
                     </button>
                   </h3>
                 </article>
@@ -212,7 +213,7 @@ const schema = {
                   <div class="progress-card progress-card--icon">
                     <div class="progress-card__copy">
                       <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(advantages.length).padStart(2, '0')}</span>
-                      <h3>{item.title}</h3>
+                      <h3>{tieLastWords(item.title, 24)}</h3>
                       <div class="progress-card__body" set:html={richHtml(item.body)} />
                     </div>
                     <div class="progress-card__media">
@@ -232,7 +233,9 @@ const schema = {
         <div class="approach-section-header approach-section-header--center">
           {page.partnerships.eyebrow && <p class="approach-eyebrow">{page.partnerships.eyebrow}</p>}
           <h2 id="approach-partnerships-title" class="approach-partnerships__lede">
-            {(page.partnerships.headingLines || []).join(' ')}
+            {(page.partnerships.headingLines || []).map((line, index, all) => (
+              <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
+            ))}
           </h2>
           <div class="approach-section-header__body" set:html={richHtml(page.partnerships.body)} />
         </div>
@@ -277,7 +280,7 @@ const schema = {
                   <div class="progress-card progress-card--on-dark">
                     <div class="progress-card__copy approach-partnerships__panel-copy">
                       <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(partnershipTabs.length).padStart(2, '0')}</span>
-                      <h3>{tab.heading || tab.label}</h3>
+                      <h3>{tieLastWords(tab.heading || tab.label, 24)}</h3>
                       <div class="progress-card__body" set:html={richHtml(tab.body)} />
                     </div>
                     {tab.media && (
@@ -297,8 +300,8 @@ const schema = {
 
           <div class="approach-partnerships__cta">
             <h3>
-              {(page.partnerships.ctaHeadingLines || []).map((line, index) => (
-                <Fragment>{index > 0 && <br />}{line}</Fragment>
+              {(page.partnerships.ctaHeadingLines || []).map((line, index, all) => (
+                <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
               ))}
             </h3>
             <span aria-hidden="true"></span>
@@ -896,7 +899,6 @@ const schema = {
     }
 
     .approach-partnerships__lede {
-      text-wrap: balance;
       font-family: var(--font-heading);
       font-size: var(--approach-h2-size);
       font-weight: 900;

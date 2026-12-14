@@ -240,7 +240,7 @@ const normalizedTabs = tabs.map((tab, index) => ({
     border-width: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--articles-tabs-text);
+    color: rgba(141, 198, 63, 0.45);
     cursor: pointer;
     font-family: var(--font-body, 'Poppins', system-ui, -apple-system, sans-serif);
     font-size: 14px;
@@ -263,16 +263,12 @@ const normalizedTabs = tabs.map((tab, index) => ({
     background: transparent;
   }
 
-  .insights-articles-tabs__tab:hover:not([aria-pressed='true'])::after {
-    background: var(--articles-tabs-text);
-  }
-
   .insights-articles-tabs__tab[aria-pressed='true'] {
-    color: var(--articles-tabs-accent);
+    color: #8dc63f;
   }
 
   .insights-articles-tabs__tab[aria-pressed='true']::after {
-    background: var(--articles-tabs-accent);
+    background: #8dc63f;
   }
 
   .insights-articles-tabs__tab:focus-visible {
@@ -325,19 +321,6 @@ const normalizedTabs = tabs.map((tab, index) => ({
     .insights-articles-tabs__tab {
       font-size: 13px;
       line-height: 24px;
-      color: rgba(141, 198, 63, 0.45);
-    }
-
-    .insights-articles-tabs__tab::after {
-      background: rgba(141, 198, 63, 0.45);
-    }
-
-    .insights-articles-tabs__tab[aria-pressed='true'] {
-      color: #8dc63f;
-    }
-
-    .insights-articles-tabs__tab[aria-pressed='true']::after {
-      background: #8dc63f;
     }
   }
 </style>

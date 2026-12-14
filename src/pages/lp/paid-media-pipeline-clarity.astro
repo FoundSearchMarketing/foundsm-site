@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import MediaAsset from '../../components/MediaAsset.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { richHtml, richText } from '../../lib/fixedPageRender';
@@ -39,6 +40,18 @@ const splitCta = split?.cta?.label && split?.cta?.href ? split.cta : null;
 const tabsTitle = tabsBlock?.title || '';
 const tabsSubtitle = tabsBlock?.subtitle || '';
 const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
+
+/* Existing wide illustrations from /public/images/heroes/wide. Decorative, so alt stays empty. */
+const heroArt = '/images/heroes/wide/discovery-audit.webp';
+const splitArt = '/images/heroes/wide/ai-automation.webp';
+/* Tab art follows the tab topic so reordered or renamed tabs keep a fitting image. */
+const tabArt = (title = '') => {
+  const t = title.toLowerCase();
+  if (t.includes('creative')) return '/images/heroes/wide/ad-creative.webp';
+  if (t.includes('attribution') || t.includes('analytics')) return '/images/heroes/wide/attribution.webp';
+  if (t.includes('first-party') || t.includes('data')) return '/images/heroes/wide/first-party-data.webp';
+  return '/images/heroes/wide/results.webp';
+};
 
 const answersTitle = answers?.title || '';
 const answersSubtitle = answers?.subtitle || '';
@@ -88,16 +101,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     <section class="pmc-hero s26-band s26-band--white" aria-labelledby="pmc-hero-title">
       <div class="pmc-shell">
         <HeroBreadcrumbs />
-        <div class="pmc-hero__copy">
-          <h1 id="pmc-hero-title">{heroTitle}</h1>
-          {heroIntro && <div class="pmc-copy" set:html={heroIntro} />}
-          {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+        <div class="pmc-hero__grid">
+          <div class="pmc-hero__copy">
+            <h1 id="pmc-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="pmc-copy" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          <div class="pmc-media pmc-hero__media">
+            <MediaAsset src={heroArt} alt="" loading="eager" fill />
+          </div>
         </div>
       </div>
     </section>
 
     {statementLead && (
-      <section class="pmc-statement s26-band s26-band--mint" aria-labelledby="pmc-statement-title">
+      <section class="pmc-statement s26-band s26-band--ink s26-callout" aria-labelledby="pmc-statement-title">
         <div class="pmc-shell pmc-statement__grid">
           <h2 id="pmc-statement-title">{statementLead}</h2>
           {statementBody && <div class="pmc-copy" set:html={statementBody} />}
@@ -107,11 +125,16 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
 
     {splitTitle && (
       <section class="pmc-split s26-band s26-band--white" aria-labelledby="pmc-split-title">
-        <div class="pmc-shell pmc-split__copy">
-          {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
-          <h2 id="pmc-split-title">{splitTitle}</h2>
-          {splitBody && <div class="pmc-copy" set:html={splitBody} />}
-          {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+        <div class="pmc-shell pmc-split__grid">
+          <div class="pmc-split__copy">
+            {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
+            <h2 id="pmc-split-title">{splitTitle}</h2>
+            {splitBody && <div class="pmc-copy" set:html={splitBody} />}
+            {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+          </div>
+          <div class="pmc-media pmc-split__media">
+            <MediaAsset src={splitArt} alt="" loading="lazy" fill />
+          </div>
         </div>
       </section>
     )}
@@ -159,6 +182,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
                         <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
                         <h3>{tab.title}</h3>
                         {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
+                      </div>
+                      <div class="progress-card__media pmc-tabs__media">
+                        <MediaAsset src={tabArt(tab.title)} alt="" loading="eager" fill />
                       </div>
                     </div>
                   </article>
@@ -278,7 +304,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
   .pmc-shell { width: var(--s26-shell); margin-inline: auto; }
   .pmc-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .pmc-hero__copy,
-  .pmc-statement__grid,
   .pmc-split__copy,
   .pmc-tabs__nav {
     display: grid;
@@ -287,7 +312,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     gap: 0.875rem;
     min-width: 0;
   }
-  .pmc-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
+  .pmc-hero__copy { gap: 1.375rem; }
+  .pmc-hero__grid,
+  .pmc-split__grid,
+  .pmc-statement__grid { display: grid; align-items: start; gap: 1.5rem; min-width: 0; }
+  .pmc-hero__grid { margin-top: 1.375rem; }
+  /* Standard inner media frame: 16:9 (606x341 at 1440, 343x193 at 375), white, 16px radius. */
+  .pmc-media {
+    width: 100%;
+    aspect-ratio: 606 / 341;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .pmc-media :global(.media-asset),
+  .pmc-media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pmc-hero :global(.hero-crumbs) { margin-bottom: 0; }
   .pmc-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .pmc-copy :global(p),
@@ -296,13 +335,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
   .pmc-copy :global(p + p) { margin-top: 0.875rem; }
   .pmc-copy,
   .pmc-sub { max-width: 46rem; color: #4a4547; }
-  .pmc-statement,
   .pmc-split,
   .pmc-tabs,
   .pmc-list { padding-block: var(--s26-section); }
   .pmc-list h2 { margin-bottom: 0.75rem; }
   .pmc-sub { margin-bottom: 1.75rem; }
   .pmc-tabs .pmc-sub { color: rgba(255, 255, 255, 0.78); }
+  /* Compact black callout: heading left, copy right, tight padding. */
+  :global(body.site-2026 main) .pmc-statement.s26-band {
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 10.125rem;
+    padding-block: 1.5rem !important;
+    color: #fff;
+  }
+  #pmc-statement-title { color: #fff; font-size: 2rem !important; line-height: 1.05 !important; }
+  .pmc-statement .pmc-copy,
+  .pmc-statement .pmc-copy :global(p) { color: #fff; }
+  .pmc-tabs__nav [role='tablist'] { display: grid; gap: 0.5rem; }
+  .pmc-tabs__media { overflow: hidden; }
+  .pmc-tabs__media :global(.media-asset),
+  .pmc-tabs__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pmc-tabs__layout { display: grid; gap: 1.5rem; }
   .pmc-tabs__tab {
     position: relative;
@@ -362,7 +416,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     .pmc-cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
+  @media (min-width: 768px) {
+    .pmc-tabs .progress-card { grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); }
+  }
+
   @media (min-width: 900px) {
+    .pmc-hero__grid,
+    .pmc-split__grid,
     .pmc-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;

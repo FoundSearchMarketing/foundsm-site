@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import MediaAsset from '../../components/MediaAsset.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
@@ -39,6 +40,18 @@ const splitCta = split?.cta?.label && split?.cta?.href ? split.cta : null;
 const tabsTitle = tabsBlock?.title || '';
 const tabsSubtitle = tabsBlock?.subtitle || '';
 const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
+
+/* Existing wide illustrations from /public/images/heroes/wide. Decorative, so alt stays empty. */
+const heroArt = '/images/heroes/wide/ai-automation.webp';
+const splitArt = '/images/heroes/wide/audience-modeling.webp';
+/* Tab art follows the tab topic so reordered or renamed tabs keep a fitting image. */
+const tabArt = (title = '') => {
+  const t = title.toLowerCase();
+  if (t.includes('creative')) return '/images/heroes/wide/ad-creative.webp';
+  if (t.includes('attribution') || t.includes('analytics')) return '/images/heroes/wide/attribution.webp';
+  if (t.includes('first-party') || t.includes('data')) return '/images/heroes/wide/first-party-data.webp';
+  return '/images/heroes/wide/results.webp';
+};
 
 const answersTitle = answers?.title || '';
 const answersSubtitle = answers?.subtitle || '';
@@ -79,16 +92,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     <section class="ers-hero s26-band s26-band--white" aria-labelledby="ers-hero-title">
       <div class="ers-shell">
         <HeroBreadcrumbs />
-        <div class="ers-hero__copy">
-          <h1 id="ers-hero-title">{heroTitle}</h1>
-          {heroIntro && <div class="ers-copy" set:html={heroIntro} />}
-          {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+        <div class="ers-hero__grid">
+          <div class="ers-hero__copy">
+            <h1 id="ers-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="ers-copy" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          <div class="ers-media ers-hero__media">
+            <MediaAsset src={heroArt} alt="" loading="eager" fill />
+          </div>
         </div>
       </div>
     </section>
 
     {statementLead && (
-      <section class="ers-statement s26-band s26-band--mint" aria-labelledby="ers-statement-title">
+      <section class="ers-statement s26-band s26-band--ink s26-callout" aria-labelledby="ers-statement-title">
         <div class="ers-shell ers-statement__grid">
           <h2 id="ers-statement-title">{statementLead}</h2>
           {statementBody && <div class="ers-copy" set:html={statementBody} />}
@@ -98,11 +116,16 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
 
     {splitTitle && (
       <section class="ers-split s26-band s26-band--white" aria-labelledby="ers-split-title">
-        <div class="ers-shell ers-split__copy">
-          {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
-          <h2 id="ers-split-title">{splitTitle}</h2>
-          {splitBody && <div class="ers-copy" set:html={splitBody} />}
-          {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+        <div class="ers-shell ers-split__grid">
+          <div class="ers-split__copy">
+            {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
+            <h2 id="ers-split-title">{splitTitle}</h2>
+            {splitBody && <div class="ers-copy" set:html={splitBody} />}
+            {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+          </div>
+          <div class="ers-media ers-split__media">
+            <MediaAsset src={splitArt} alt="" loading="lazy" fill />
+          </div>
         </div>
       </section>
     )}
@@ -150,6 +173,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
                         <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
                         <h3>{tab.title}</h3>
                         {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
+                      </div>
+                      <div class="progress-card__media ers-tabs__media">
+                        <MediaAsset src={tabArt(tab.title)} alt="" loading="eager" fill />
                       </div>
                     </div>
                   </article>
@@ -269,7 +295,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
   .ers-shell { width: var(--s26-shell); margin-inline: auto; }
   .ers-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .ers-hero__copy,
-  .ers-statement__grid,
   .ers-split__copy,
   .ers-tabs__nav {
     display: grid;
@@ -278,7 +303,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     gap: 0.875rem;
     min-width: 0;
   }
-  .ers-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
+  .ers-hero__copy { gap: 1.375rem; }
+  .ers-hero__grid,
+  .ers-split__grid,
+  .ers-statement__grid { display: grid; align-items: start; gap: 1.5rem; min-width: 0; }
+  .ers-hero__grid { margin-top: 1.375rem; }
+  /* Standard inner media frame: 16:9 (606x341 at 1440, 343x193 at 375), white, 16px radius. */
+  .ers-media {
+    width: 100%;
+    aspect-ratio: 606 / 341;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .ers-media :global(.media-asset),
+  .ers-media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ers-hero :global(.hero-crumbs) { margin-bottom: 0; }
   .ers-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .ers-copy :global(p),
@@ -287,13 +326,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
   .ers-copy :global(p + p) { margin-top: 0.875rem; }
   .ers-copy,
   .ers-sub { max-width: 46rem; color: #4a4547; }
-  .ers-statement,
   .ers-split,
   .ers-tabs,
   .ers-list { padding-block: var(--s26-section); }
   .ers-list h2 { margin-bottom: 0.75rem; }
   .ers-sub { margin-bottom: 1.75rem; }
   .ers-tabs .ers-sub { color: rgba(255, 255, 255, 0.78); }
+  /* Compact black callout: heading left, copy right, tight padding. */
+  :global(body.site-2026 main) .ers-statement.s26-band {
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 10.125rem;
+    padding-block: 1.5rem !important;
+    color: #fff;
+  }
+  #ers-statement-title { color: #fff; font-size: 2rem !important; line-height: 1.05 !important; }
+  .ers-statement .ers-copy,
+  .ers-statement .ers-copy :global(p) { color: #fff; }
+  .ers-tabs__nav [role='tablist'] { display: grid; gap: 0.5rem; }
+  .ers-tabs__media { overflow: hidden; }
+  .ers-tabs__media :global(.media-asset),
+  .ers-tabs__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ers-tabs__layout { display: grid; gap: 1.5rem; }
   .ers-tabs__tab {
     position: relative;
@@ -348,7 +402,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     .ers-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  @media (min-width: 768px) {
+    .ers-tabs .progress-card { grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); }
+  }
+
   @media (min-width: 900px) {
+    .ers-hero__grid,
+    .ers-split__grid,
     .ers-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;

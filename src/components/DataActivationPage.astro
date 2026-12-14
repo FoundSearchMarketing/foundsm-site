@@ -113,9 +113,9 @@ const secondActionColumn = actionItems.slice(3);
 
   .da-hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 0.9fr);
+    grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
     align-items: start;
-    gap: 2.5rem 3rem;
+    gap: 48px;
     inline-size: var(--s26-shell);
     margin-inline: auto;
     overflow: hidden;
@@ -134,7 +134,7 @@ const secondActionColumn = actionItems.slice(3);
     max-inline-size: none;
     font-size: var(--split-hero-title-size);
     line-height: var(--split-hero-title-line-height);
-    text-wrap: wrap;
+    text-wrap: balance;
   }
 
   .da-hero__body {
@@ -151,13 +151,16 @@ const secondActionColumn = actionItems.slice(3);
   }
 
   .da-hero__media {
+    align-self: start;
     overflow: hidden;
     margin-block-start: 0;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 606 / 341;
     border-radius: 1rem;
     background: var(--section-green);
     --media-asset-fit: cover;
     --media-asset-radius: 1rem;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
   }
 
   @media (min-width: 1025px) {
@@ -303,7 +306,7 @@ const secondActionColumn = actionItems.slice(3);
       inline-size: 100%;
       margin-inline: 0;
       order: 2;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 606 / 341;
       border-radius: 1rem;
     }
 

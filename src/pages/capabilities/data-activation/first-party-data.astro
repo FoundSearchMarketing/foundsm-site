@@ -59,6 +59,27 @@ const closingLines = linesOf(closingTitle);
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
+// Two bands of the same colour never touch. Placement and partners are
+// optional, so a light band takes the other light colour when the band
+// rendered before it already has its colour. The hero is white.
+const bandTone: Record<string, string> = {};
+let previousTone = 's26-band--white';
+const bandOrder: Array<[string, boolean, string]> = [
+  ['statement', Boolean(statementLead), 's26-band--mint'],
+  ['tabs', Boolean(tabsTitle), 's26-band--white'],
+  ['place', Boolean(placementTitle), 's26-band--ink'],
+  ['creative', Boolean(creativeTitle), 's26-band--white'],
+  ['partners', Boolean(partnerTitle), 's26-band--mint'],
+];
+for (const [key, shown, tone] of bandOrder) {
+  if (!shown) continue;
+  const light = tone !== 's26-band--ink';
+  bandTone[key] = light && tone === previousTone
+    ? (tone === 's26-band--white' ? 's26-band--mint' : 's26-band--white')
+    : tone;
+  previousTone = bandTone[key];
+}
+
 const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'First-Party Data & CRM Integration | Found Search Marketing';
@@ -105,7 +126,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     </section>
 
     {statementLead && (
-      <section class="fpd-statement s26-band s26-band--mint" aria-labelledby="fpd-statement-title">
+      <section class={`fpd-statement s26-band ${bandTone.statement}`} aria-labelledby="fpd-statement-title">
         <div class="fpd-shell fpd-statement__grid">
           <h2 id="fpd-statement-title">
             {statementLines.map((line: string, index: number) => <span class="fpd-line">{shown(line, index)}</span>)}
@@ -116,7 +137,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     )}
 
     {tabsTitle && (
-      <section class="fpd-tabs s26-band s26-band--white" aria-labelledby="fpd-tabs-title">
+      <section class={`fpd-tabs s26-band ${bandTone.tabs}`} aria-labelledby="fpd-tabs-title">
         <div class="fpd-shell">
           <h2 id="fpd-tabs-title">{tabsTitle}</h2>
           {tabsSubtitle && <p class="fpd-tabs__sub">{tabsSubtitle}</p>}
@@ -168,7 +189,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     )}
 
     {placementTitle && (
-      <section class="fpd-place s26-band s26-band--ink" aria-labelledby="fpd-place-title">
+      <section class={`fpd-place s26-band ${bandTone.place}`} aria-labelledby="fpd-place-title">
         <div class="fpd-shell">
           <div class="fpd-place__head">
             {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
@@ -188,7 +209,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     )}
 
     {creativeTitle && (
-      <section class="fpd-creative s26-band s26-band--white" aria-labelledby="fpd-creative-title">
+      <section class={`fpd-creative s26-band ${bandTone.creative}`} aria-labelledby="fpd-creative-title">
         <div class="fpd-shell">
           <h2 id="fpd-creative-title">{creativeTitle}</h2>
           <ul class="fpd-creative__grid">
@@ -205,7 +226,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     )}
 
     {partnerTitle && (
-      <section class="fpd-partners s26-band s26-band--mint" aria-labelledby="fpd-partners-title">
+      <section class={`fpd-partners s26-band ${bandTone.partners}`} aria-labelledby="fpd-partners-title">
         <div class="fpd-shell fpd-partners__grid">
           <div>
             <div class="fpd-partners__head">

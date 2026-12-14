@@ -278,14 +278,17 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
       line-height: var(--split-hero-body-line-height);
     }
 
-    /* Standard split-hero media: shared aspect ratio, top-aligned with the
-       headline. An explicit mediaHeight prop opts back into a fixed box. */
+    /* Standard split-hero media: 16:9, top lined up with the H1 rather than
+       the breadcrumb. The negative end margin keeps that drop from making
+       the section taller than the copy column. An explicit mediaHeight prop
+       opts back into a fixed box. */
     .modern-hero--split .modern-hero__media:not(.modern-hero__media--fixed):not(.modern-hero__media--circle) {
       min-block-size: 0;
       block-size: auto;
       aspect-ratio: 16 / 9;
       border-radius: 1rem;
-      margin-block-start: 0;
+      margin-block-start: calc(var(--split-hero-copy-padding-block-start) + 1.7rem + 1.375rem + 1.35rem);
+      margin-block-end: calc(-1 * (var(--split-hero-copy-padding-block-start) + 1.7rem + 1.375rem + 1.35rem));
       --media-asset-radius: 1rem;
     }
 

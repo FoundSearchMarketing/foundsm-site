@@ -477,6 +477,11 @@ a:hover > .home2-more {
   gap: 1.5rem 4rem;
 }
 
+/* At 1440 "account." sat alone. Balance shares the line without changing the words. */
+.home2-loop h2 {
+  text-wrap: balance;
+}
+
 .home2-loop__intro {
   max-width: 29rem;
 }

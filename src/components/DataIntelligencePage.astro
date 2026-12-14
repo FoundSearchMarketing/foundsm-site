@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../lib/noOrphans';
 import CtaPanel from './modern/CtaPanel.astro';
 import MediaAsset from './MediaAsset.astro';
 import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
@@ -160,7 +161,7 @@ const stripDuplicateTitle = (title: string, body: string) => {
   </section>
 
   <CtaPanel
-    title={page.cta?.title || undefined}
+    title={page.cta?.title ? tieLastWords(page.cta.title) : undefined}
     bodyHtml={richHtml(page.cta?.body) || undefined}
     ctaLabel={page.cta?.cta?.label}
     ctaHref={page.cta?.cta?.href}

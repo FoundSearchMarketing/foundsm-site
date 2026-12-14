@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -216,7 +217,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
             {creativeCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
               <li>
                 {card.title && <h3>{card.title}</h3>}
-                {card.lead && <p class="fpd-lead">{card.lead}</p>}
+                {card.lead && <p class="fpd-lead">{tieLastWords(card.lead)}</p>}
                 {richHtml(card.body) && <div class="fpd-copy" set:html={richHtml(card.body)} />}
               </li>
             ))}

@@ -58,12 +58,12 @@ export type CapabilitiesPageData = SeoFields & {
 
 export type CapabilityDetailPageData = SeoFields & {
   hero: RichSection & ImageField;
-  split?: RichSection & ImageField;
+  split?: RichSection & ImageField & { eyebrow?: string };
   statement?: { lead?: string; body?: SimplePortableTextBlock[] };
   featureTabs?: { idPrefix?: string; tabs: FeatureTab[] };
-  primaryCards?: { title?: string; subtitle?: string; cards: Card[] };
-  secondarySplit?: RichSection & ImageField;
-  secondaryCards?: { title?: string; subtitle?: string; cards: Card[] };
+  primaryCards?: { eyebrow?: string; title?: string; subtitle?: string; cards: Card[] };
+  secondarySplit?: RichSection & ImageField & { eyebrow?: string };
+  secondaryCards?: { eyebrow?: string; title?: string; subtitle?: string; cards: Card[] };
   logoMarquee?: { title?: string; logos: Logo[] };
   cta?: { title?: string; body?: SimplePortableTextBlock[]; cta?: Cta };
 };
@@ -420,20 +420,20 @@ export const defaultCapabilityDetailPages: Record<string, CapabilityDetailPageDa
     seoDescription: 'Paid search, social, display, and programmatic engineered as one system — Found blends your data with deep channel expertise to convert higher-quality leads.',
     canonicalUrl: 'https://foundsm.com/capabilities/paid-media',
     hero: { heading: 'Achieve the Perfect Mix of Paid Media', body: [block('Like a great cup of coffee, creating the ideal blend of paid media strategy requires true expertise. Our ability to engineer paid media solutions that convert higher-quality leads, eliminate waste, and drive consistent revenue growth is unmatched.'), block('Blending your data with our comprehensive understanding of the most effective paid media strategy delivers efficiency and continually improves your business outcomes.')], image: '/images/pages/paid-media/coffee-blend.webp', imageAlt: 'Coffee beans blended with Found Search Marketing paid media visuals' },
-    split: { heading: 'How We Work', body: [block("At Found Search Marketing, Paid Media is far more than campaign management. It's the strategic core of an integrated system that works in lockstep with Data Intelligence, Landing Pages, and Performance Creative. Together, this ecosystem informs bid strategies, engineers audience models, drives creative and landing page testing, and refines channel mix to optimize marketing spend and drive profitable growth.")], image: '/images/pages/capabilities/performance-media-ecosystem.webp', imageAlt: 'Found Search Marketing paid media ecosystem diagram' },
+    split: { eyebrow: 'Integrated System', heading: 'How We Work', body: [block("At Found Search Marketing, Paid Media is far more than campaign management. It's the strategic core of an integrated system that works in lockstep with Data Intelligence, Landing Pages, and Performance Creative. Together, this ecosystem informs bid strategies, engineers audience models, drives creative and landing page testing, and refines channel mix to optimize marketing spend and drive profitable growth.")], image: '/images/pages/capabilities/performance-media-ecosystem.webp', imageAlt: 'Found Search Marketing paid media ecosystem diagram' },
     featureTabs: { idPrefix: 'paid-media-capabilities', tabs: [
       { title: 'Platform Mastery and Experimentation', body: [block("We don't just do what's worked in the past. Our team is always learning and testing every ad platform's latest features to find the best use cases.")], icon: '/images/pages/paid-media/tab-icon-platform.png', image: '/images/pages/paid-media/tab-art-platform.webp', imageAlt: 'Platform mastery and experimentation illustration' },
       { title: 'Data-Driven Bid Strategies', body: [block('From target-ROAS to Advantage+ bidding, strategies are intentionally crafted based on your specific business goals to balance volume with efficiency.')], icon: '/images/pages/paid-media/tab-icon-bid.png', image: '/images/pages/paid-media/tab-art-bid.webp', imageAlt: 'Data-driven bid strategy illustration' },
       { title: 'Cross-Channel Synergy', body: [block('We use data from each channel to inform the next, ensuring your customers see the right message at the right moment. By treating every platform as an interconnected engine, your media mix continuously optimizes to maximize returns.')], icon: '/images/pages/paid-media/tab-icon-synergy.png', image: '/images/pages/paid-media/tab-art-synergy.webp', imageAlt: 'Cross-channel synergy illustration' },
       { title: 'Transparent Reporting and Rapid Iteration', body: [block('Performance scorecards, dashboards, and real-time monitoring tools keep us aligned on spend, CPL, downstream performance, and more, allowing our team to quickly adapt while your team has visibility into performance.')], icon: '/images/pages/paid-media/tab-icon-reporting.png', image: '/images/pages/paid-media/tab-art-reporting.webp', imageAlt: 'Transparent reporting and rapid iteration illustration' },
     ] },
-    primaryCards: { title: 'Maximize Impact Across the Full Customer Journey', subtitle: 'Found creates a diverse media mix that builds awareness, nurtures interest, and captures intent at the right moment.', cards: [
+    primaryCards: { eyebrow: 'Media Mix', title: 'Maximize Impact Across the Full Customer Journey', subtitle: 'Found creates a diverse media mix that builds awareness, nurtures interest, and captures intent at the right moment.', cards: [
       { title: 'Paid Search', lead: 'Reach qualified prospects the moment they signal intent.', body: [block('By combining smart data engineering, value-based bidding, and first-party data, we design search strategies that maximize your investment and reach the right prospects at the most impactful point in their research process.')], icon: '/images/pages/paid-media/icon-paid-search.png' },
       { title: 'Paid Social', lead: 'Drive consideration and engagement across key platforms.', body: [block('Paid social can offset rising paid search costs, generate awareness, and help create demand. Layered audiences and creative tests help us identify the ads that drive performance.')], icon: '/images/pages/paid-media/icon-paid-social.png' },
       { title: 'Display', lead: 'Keep your brand top-of-mind and create demand during the research phase.', body: [block('We look beyond last-click attribution to understand the role display has on search and the broader customer journey, then tie every adjustment back to your data.')], icon: '/images/pages/paid-media/icon-display.png' },
       { title: 'Programmatic', lead: 'Expand your reach with precision on programmatic networks and native platforms.', body: [block('Audience-based bid multipliers, frequency capping, and dynamic creative optimization help control ad fatigue and scale efficiently, with every adjustment informed by data.')], icon: '/images/pages/paid-media/icon-programmatic.png' },
     ] },
-    secondaryCards: { title: 'Advanced Analytics & AI', subtitle: "Found's Paid Media and Data Intelligence teams work hand-in-hand to leverage first-party data, media mix modeling, and real-time performance alerts.", cards: [
+    secondaryCards: { eyebrow: 'First-Party Data', title: 'Advanced Analytics & AI', subtitle: "Found's Paid Media and Data Intelligence teams work hand-in-hand to leverage first-party data, media mix modeling, and real-time performance alerts.", cards: [
       { title: 'Attribution & Media Mix Modeling', body: [block("Using a powerful tech stack guided by our team's expertise, we identify what's working and reallocate budgets to the initiatives driving the strongest outcomes.")], icon: '/images/pages/paid-media/icon-attribution.svg' },
       { title: 'AI-Driven Optimization', body: [block('We use AI-driven optimization to detect outliers in CPC and conversion rate, triggering automated bid adjustments before costs spiral.')], icon: '/images/pages/paid-media/icon-optimization.svg' },
       { title: 'Predictive Forecasting', body: [block('Our projections help you anticipate spend pacing and ROI, so you can hit targets without guesswork.')], icon: '/images/pages/paid-media/icon-forecasting.svg' },

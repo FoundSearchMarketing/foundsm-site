@@ -100,7 +100,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
       </section>
     )}
 
-    {upcomingTitle && (
+    {upcomingTitle && upcomingCards.length > 0 && (
       <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-upcoming-title">
         <div class="ev-shell">
           <h2 id="ev-upcoming-title">{upcomingTitle}</h2>

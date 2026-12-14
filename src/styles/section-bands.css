@@ -540,6 +540,15 @@ body.site-2026 main .s26-band .modern-cta--panel .modern-cta__inner {
   padding-inline: 0 !important;
 }
 
+/* Section headings are not centered. A centered callout still uses the shell,
+   so its text starts at the 45px edge at 1440 and 16px at 375. */
+body.site-2026 main .s26-band .modern-cta--centered .modern-cta__inner,
+body.site-2026 main .s26-band .modern-cta--centered :is(h2, .modern-cta__copy, .modern-cta__body, .modern-cta__button) {
+  justify-items: start !important;
+  justify-self: start !important;
+  text-align: start !important;
+}
+
 body.site-2026 main .modern-cta--green :is(a.btn, .btn) {
   background: #8dc63f !important;
   color: #231f20 !important;

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
+import ModernHeroBlock from '../../components/blocks/ModernHeroBlock.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { homeV2Content } from '../../lib/homeV2Content';
@@ -36,7 +37,11 @@ const bands = ['white', 'mint', 'white', 'ink', 'white'];
   <div class="s26-page">
     {sections.map((section, index) => (
       <div class={`s26-band s26-band--${bands[index] || 'white'}`}>
-        <BlockRenderer section={section} />
+        {section._type === 'modernHeroBlock' ? (
+          <ModernHeroBlock {...section} breadcrumbLabel={page?.title} />
+        ) : (
+          <BlockRenderer section={section} />
+        )}
       </div>
     ))}
     <div class="s26-band s26-band--mint">

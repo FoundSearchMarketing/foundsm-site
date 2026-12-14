@@ -26,7 +26,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
       </div>
     </section>
 
-    <section class:list={['resource-listing', 's26-band', 's26-band--mint', { 'resource-listing--narrow': page.breadcrumbLabel === 'Tools and Guides' }]} aria-labelledby="resource-listing-title">
+    <section class="resource-listing s26-band s26-band--mint" aria-labelledby="resource-listing-title">
       <div class="resource-listing__inner">
         <header class="resource-listing__header">
           <h2 id="resource-listing-title">{page.sectionTitle}</h2>
@@ -239,10 +239,6 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     width: var(--s26-shell);
     inline-size: var(--s26-shell);
     margin-inline: auto;
-  }
-
-  .resource-listing--narrow .resource-listing__inner {
-    inline-size: min(calc(100% - 20px), 1260px);
   }
 
   .resource-listing__header {

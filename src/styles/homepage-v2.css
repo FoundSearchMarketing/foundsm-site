@@ -1619,6 +1619,11 @@ a:hover > .home2-more {
   max-width: 46ch;
 }
 
+/* "account." was sitting alone at 1440 and at 375. */
+.home2-talk h2 {
+  text-wrap: balance;
+}
+
 .home2-form {
   display: grid;
   gap: 1.125rem;

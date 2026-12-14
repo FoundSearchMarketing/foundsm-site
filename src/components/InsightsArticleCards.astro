@@ -406,21 +406,25 @@ const normalizedArticles = articles.map((article) => ({
   }
 
   .insights-article-card__image-link {
+    position: relative;
     display: block;
     overflow: hidden;
-    border-radius: 30px;
-    background: #ffffff;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.875rem;
+    background: #e8ebe6;
   }
 
   .insights-article-card__image {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 850 / 500;
-    object-fit: contain;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
     object-position: center center;
-    border-radius: 30px;
+    border-radius: 0;
   }
 
   .insights-article-card__categories {
@@ -525,7 +529,6 @@ const normalizedArticles = articles.map((article) => ({
   @media (max-width: 1599px) {
     .insights-article-card__image {
       object-position: center center;
-      border-radius: 30px;
     }
   }
 
@@ -543,8 +546,8 @@ const normalizedArticles = articles.map((article) => ({
       padding-block-end: 40px;
     }
 
-    .insights-article-card__image {
-      border-radius: 20px;
+    .insights-article-card__image-link {
+      border-radius: 0.875rem;
     }
 
     .insights-article-card__categories {

@@ -273,6 +273,13 @@ const secondActionColumn = actionItems.slice(3);
     .da-hero__inner {
       inline-size: var(--s26-shell);
     }
+
+    /* Balance was breaking the 696px column into four short lines. Filling
+       the column keeps "Revenue" with the line above it. */
+    .da-hero h1 {
+      letter-spacing: 0 !important;
+      text-wrap: wrap;
+    }
   }
 
   @media (max-width: 1024px) {

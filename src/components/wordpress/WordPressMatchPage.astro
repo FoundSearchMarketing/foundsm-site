@@ -15,6 +15,7 @@ interface InsightPost {
   categories?: { label: string }[];
   publishedLabel?: string;
   excerpt?: string;
+  ctaLabel?: string;
 }
 
 interface Props {
@@ -284,7 +285,7 @@ const firstPartyBullets = [
               <h3><a href={post.href}>{post.title}</a></h3>
               {post.publishedLabel && <time>{post.publishedLabel}</time>}
               {post.excerpt && <p class="wp-insight-card__excerpt">{post.excerpt}</p>}
-              <a class="wp-dark-pill" href={post.href}>Read Article →</a>
+              <a class="wp-dark-pill" href={post.href}>{(post.ctaLabel || 'Read Article').replace(/\s*(?:→|->|»)\s*$/u, '')} →</a>
             </article>
           ))}
         </div>

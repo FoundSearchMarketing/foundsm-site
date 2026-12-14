@@ -13,6 +13,11 @@ const [page, homeDoc] = await Promise.all([
 ]);
 const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 
+/* The closing callout uses the site's compact black callout, like every other page. Copy stays in Sanity. */
+const sections = (Array.isArray(page?.sections) ? page.sections : []).map((section: { _type?: string }) =>
+  section?._type === 'modernCtaBlock' ? { ...section, theme: 'dark', align: 'split', layoutPreset: 'compact' } : section,
+);
+
 const seoTitle = page?.seoTitle || page?.title || 'Results';
 const seoDescription = page?.seoDescription || '';
 ---
@@ -33,7 +38,7 @@ const seoDescription = page?.seoDescription || '';
   hideNavigation={page?.hideNavigation}
   hideFooter={page?.hideFooter}
 >
-  <LandingSections sections={page?.sections} path="/results/" />
+  <LandingSections sections={sections} path="/results/" />
   <div class="s26-band s26-band--white">
     <HomeTalk talk={talk} />
   </div>

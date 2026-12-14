@@ -336,4 +336,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
       object-position: center top;
     }
   }
+
+  /* Tablet (700-1023): the six Build Library cards ran three across with ~177px of text, so titles stacked one word a line (One-click / report / refresh). 1440 and 375 are unchanged. */
+  @media (min-width: 700px) and (max-width: 1023px) {
+    .tls-cards--library { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

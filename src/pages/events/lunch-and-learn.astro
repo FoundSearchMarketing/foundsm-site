@@ -13,6 +13,15 @@ const title = page.seoTitle || defaultEventLandingPageData.seoTitle;
 const description = page.seoDescription || defaultEventLandingPageData.seoDescription;
 const canonical = page.canonicalUrl || defaultEventLandingPageData.canonicalUrl;
 const ogImage = srcFor(page.ogImage) || defaultEventLandingPageData.ogImage;
+// Date, time and location chips get a drawn icon; the visible label beside
+// each chip stays the accessible name, so the icon itself is hidden from AT.
+const metaIconKind = (icon?: string, label?: string) => {
+  const key = (icon || label || '').toLowerCase();
+  if (/date|calendar|day/.test(key)) return 'date';
+  if (/time|clock|hour/.test(key)) return 'time';
+  if (/location|place|venue|where|zoom|virtual/.test(key)) return 'location';
+  return '';
+};
 const firstRowFields = page.registration.fields.slice(0, 2);
 const remainingFields = page.registration.fields.slice(2);
 const eventSchema = {
@@ -105,10 +114,11 @@ const eventSchema = {
     background-size: 600px 600px;
   }
 
+  /* Homepage shell: content edge at 45px at 1440 and 16px at 375. */
   .container {
-    max-width: 1120px;
+    width: min(84.375rem, calc(100% - 2 * clamp(1rem, 3vw, 2rem)));
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 0;
     position: relative;
     z-index: 1;
   }
@@ -126,9 +136,9 @@ const eventSchema = {
   }
 
   .header-inner {
-    max-width: 1120px;
+    width: min(84.375rem, calc(100% - 2 * clamp(1rem, 3vw, 2rem)));
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -293,13 +303,24 @@ const eventSchema = {
 
   .hero-meta-icon {
     width: 40px; height: 40px;
+    flex: none;
     border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    background: var(--found-green);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
+  }
+
+  /* Same chip as the webinar pages: white stroke icon on brand green. */
+  .hero-meta-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .hero-meta-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
@@ -925,7 +946,17 @@ const eventSchema = {
           <div class="hero-meta">
             {page.hero.meta.map((item) => (
               <div class="hero-meta-item">
-                <div class="hero-meta-icon">{item.icon}</div>
+                {(() => {
+                  const kind = metaIconKind(item.icon, item.label);
+                  return (
+                    <div class="hero-meta-icon" aria-hidden={kind ? 'true' : undefined}>
+                      {kind === 'date' && <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>}
+                      {kind === 'time' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>}
+                      {kind === 'location' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>}
+                      {!kind && item.icon}
+                    </div>
+                  );
+                })()}
                 <div>
                   <div class="hero-meta-label">{item.label}</div>
                   <div class="hero-meta-value">{item.value}</div>

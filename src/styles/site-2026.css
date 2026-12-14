@@ -417,3 +417,14 @@ body.site-2026 main .not-found-hero__copy > .hero-crumbs:first-child {
     margin-block-end: calc(-1 * (1.7rem + 1.375rem)) !important;
   }
 }
+
+/* Card heads with an icon chip: on phones the chip sits above the title so the
+   title gets the full card width and short last words stay with their line. */
+@media (max-width: 599px) {
+  main [class*="-watch__head"],
+  main .pg-budget__head,
+  main .capability-child__leak-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}

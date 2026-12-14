@@ -325,6 +325,7 @@ const firstPartyBullets = [
     <section class="wp-first-party-hero s26-band s26-band--white" aria-labelledby="first-party-title">
       <div class="wp-first-party-hero__inner">
         <HeroBreadcrumbs />
+        <div class="wp-first-party-hero__grid">
         <div class="wp-first-party-hero__copy">
           <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
           <div class="wp-first-party-hero__intro">
@@ -333,15 +334,16 @@ const firstPartyBullets = [
             <p>In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
           </div>
         </div>
+        <aside class="wp-download-card" id="wp-download-card" aria-label="White paper download">
+          <div class="_form_6"></div>
+        </aside>
+        </div>
       </div>
     </section>
     <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-unlock">
       <div class="wp-first-party-body__grid">
         <div class="wp-first-party-copy">
           <h2 id="first-party-unlock">Unlock the Profit Potential of Your First-Party Data</h2>
-          <aside class="wp-download-card" id="wp-download-card" aria-label="White paper download">
-            <div class="_form_6"></div>
-          </aside>
         </div>
         <aside class="wp-first-party-aside" aria-label="White paper preview">
           <div class="wp-paper-preview">
@@ -1182,10 +1184,35 @@ const firstPartyBullets = [
     padding-block: 0;
   }
 
+  /* Copy on the left, the download form on the upper right (stacked below
+     the copy on mobile). Both start level with the H1. */
   .wp-first-party-hero__grid {
     display: grid;
     align-items: start;
-    gap: 1.5rem;
+    gap: 2rem;
+    margin-top: 1.375rem;
+  }
+
+  .wp-first-party-hero__grid > .wp-first-party-hero__copy {
+    margin-top: 0;
+  }
+
+  .wp-first-party-hero .wp-download-card {
+    padding: 1.5rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+
+  .wp-first-party-hero #wp-download-card :global(form._form_6) {
+    padding-top: 0 !important;
+  }
+
+  @media (min-width: 901px) {
+    .wp-first-party-hero__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
   }
 
   .wp-first-party-hero__copy {
@@ -1519,13 +1546,13 @@ const firstPartyBullets = [
     .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-first-party-aside {
       position: relative;
       inset-block-start: auto;
-      align-self: stretch;
+      align-self: start;
       min-height: 0;
     }
 
+    /* The form moved up to the hero, so the cover keeps its own short size. */
     .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview {
-      position: absolute;
-      inset: 0;
+      position: static;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -1534,10 +1561,10 @@ const firstPartyBullets = [
     }
 
     .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview__cover {
-      width: auto;
+      width: min(100%, 16rem);
       max-width: 100%;
       height: auto;
-      max-height: calc(100% - 2rem);
+      max-height: none;
       object-fit: contain;
       object-position: left top;
     }

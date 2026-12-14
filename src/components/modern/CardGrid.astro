@@ -362,13 +362,19 @@ const sectionClasses = [
     border-radius: 0.7rem;
   }
 
+  /* Desktop: the stat sits on the same line as its label ("46% ROAS increase
+     in 60 days"), baseline-aligned. Phones stack the stat above the label (see
+     the 640px query) because the label alone is wider than the column there. */
   .card-grid-section--account .modern-card__stat {
-    display: block;
-    margin-bottom: 0.2rem;
+    display: inline;
     color: #231f20;
     font-size: 2.75rem;
     line-height: 0.95;
     letter-spacing: 0;
+  }
+
+  .card-grid-section--account .modern-card h3 {
+    text-wrap: balance;
   }
 
   .modern-card__number {
@@ -461,6 +467,11 @@ const sectionClasses = [
 
     .card-grid-section__header h2 {
       font-size: 2.1rem;
+    }
+
+    .card-grid-section--account .modern-card__stat {
+      display: block;
+      margin-bottom: 0.2rem;
     }
 
     /* Event cards: the date block becomes a strip across the top of the card so the

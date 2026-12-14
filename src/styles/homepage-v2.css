@@ -204,6 +204,11 @@ a:hover > .home2-more {
   text-transform: uppercase;
 }
 
+/* Primary buttons: brand green with #231F20 text. */
+.home2 .btn--primary {
+  color: #231f20;
+}
+
 .home2 .btn--outline {
   background: transparent;
   color: var(--h2-ink);
@@ -224,6 +229,11 @@ a:hover > .home2-more {
 .home2-hero__inner {
   display: grid;
   gap: 1.5rem;
+}
+
+/* 14px from the eyebrow to the heading below it. */
+.home2-hero__inner > .home2-eyebrow {
+  margin-block-end: calc(14px - 1.5rem);
 }
 
 .home2-hero__grid {
@@ -1233,6 +1243,12 @@ a:hover > .home2-more {
   align-self: flex-start;
 }
 
+/* Secondary action on the dark panel: green text link with the arrow mark
+   (.more-2026 style), not an outline button. */
+.home2 .home2-panel__cta.home2-more {
+  color: var(--eyebrow);
+}
+
 @media (max-width: 640px) {
   .home2-panel {
     padding-bottom: 6.5rem;
@@ -1322,6 +1338,10 @@ a:hover > .home2-more {
 .home2-research__inner {
   display: grid;
   gap: 1.75rem;
+}
+
+.home2-research__inner > .home2-eyebrow {
+  margin-block-end: calc(14px - 1.75rem);
 }
 
 .home2-research__grid {

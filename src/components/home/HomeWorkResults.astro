@@ -17,6 +17,7 @@ interface Props {
 
 const { work, logos, quote, quoteName, quoteRole, dots } = Astro.props;
 const logoLoop = [...logos, ...logos];
+import { tieLastWords } from '../../lib/noOrphans';
 ---
 
 <section class="home2-section home2-work" id="work" aria-labelledby="home2-work-title">

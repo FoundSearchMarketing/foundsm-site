@@ -298,6 +298,11 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
+  /* Balance the heading so "to." never sits alone on its own line. */
+  .ai-callout :global(.statement-band__lead) {
+    text-wrap: balance;
+  }
+
   /* ------------------------------------------------------------- systems */
 
   .ai-systems {

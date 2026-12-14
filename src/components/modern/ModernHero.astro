@@ -356,4 +356,11 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
       border-radius: 1rem;
     }
   }
+
+  /* Phones: the standard 24px between the hero text and the stacked media. */
+  @media (max-width: 640px) {
+    .modern-hero--split .modern-hero__inner {
+      row-gap: 24px;
+    }
+  }
 </style>

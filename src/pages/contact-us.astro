@@ -59,10 +59,10 @@ const schema = [
   <section class="contact-page s26-band s26-band--white" aria-labelledby="contact-heading">
     <div class="home2">
       <div class="contact-page__shell">
+        <HeroBreadcrumbs />
+        {page.eyebrow && <p class="home2-eyebrow">{page.eyebrow}</p>}
         <div class="contact-page__split">
         <div class="contact-page__copy">
-          <HeroBreadcrumbs />
-          {page.eyebrow && <p class="home2-eyebrow">{page.eyebrow}</p>}
           <h1 id="contact-heading">{page.heading || ''}</h1>
           <div class="contact-page__text" set:html={richHtml(heroCopy)} />
         </div>
@@ -176,6 +176,7 @@ const schema = [
     display: grid;
     align-items: start;
     gap: 1.5rem;
+    margin-top: 1.375rem;
     min-width: 0;
   }
 
@@ -213,7 +214,16 @@ const schema = [
   }
 
   .contact-page__form {
+    box-sizing: border-box;
     width: 100%;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: #eef1ec;
+  }
+
+  .contact-page__form :global(input:not([type='hidden'])),
+  .contact-page__form :global(textarea) {
+    background: #fff;
   }
 
   .contact-page :global(.home2-eyebrow:empty) {
@@ -224,6 +234,10 @@ const schema = [
     .contact-page__split {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
+    }
+
+    .contact-page__form {
+      padding: 2rem;
     }
   }
 </style>

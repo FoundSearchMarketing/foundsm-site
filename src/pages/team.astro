@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ModernHero from '../components/modern/ModernHero.astro';
-import StatementBand from '../components/modern/StatementBand.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
+import MediaAsset from '../components/MediaAsset.astro';
 import LeadershipGrid from '../components/modern/LeadershipGrid.astro';
 import HomeTalk from '../components/home/HomeTalk.astro';
 import { allTeamMembersQuery, homePageQuery, sanityClient, teamPageQuery } from '../lib/sanity';
@@ -58,28 +58,39 @@ const leaders = leaderSource
   .filter((leader) => leader.name);
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema}>
-  <div class="s26-band s26-band--white">
-  <ModernHero
-    tone="light"
-    title={page.hero.heading || ''}
-    intro={richText(page.hero.body)}
-    introHtml={richHtml(page.hero.body)}
-    cta={heroCta}
-    image={heroMedia}
-    imageShape="rounded"
-    className="team-hero"
-  />
-  </div>
+<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema} bodyClass="site-2026">
+  <section class="team-hero s26-band s26-band--white" aria-labelledby="team-hero-heading">
+    <div class="team-shell">
+      <HeroBreadcrumbs />
+      <div class:list={['team-hero__grid', { 'team-hero__grid--split': Boolean(heroMedia) }]}>
+        <div class="team-hero__copy">
+          <h1 id="team-hero-heading">{page.hero.heading || ''}</h1>
+          <div class="team-hero__text" set:html={richHtml(page.hero.body)} />
+          {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+        </div>
+        {heroMedia && (
+          <div class="team-hero__media">
+            <MediaAsset
+              src={heroMedia.src}
+              alt={heroMedia.alt}
+              width={606}
+              height={341}
+              loading="eager"
+              fill
+              fit="cover"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
 
-  <div class="s26-band s26-band--mint">
-  <StatementBand
-    lead={page.statement.lead || ''}
-    body={richText(page.statement.body)}
-    bodyHtml={richHtml(page.statement.body)}
-    pattern
-  />
-  </div>
+  <section class="team-statement s26-band s26-band--mint" aria-labelledby="team-statement-lead">
+    <div class="team-shell">
+      <p class="team-statement__lead" id="team-statement-lead">{page.statement.lead || ''}</p>
+      <div class="team-statement__body" set:html={richHtml(page.statement.body)} />
+    </div>
+  </section>
 
   <div class="s26-band s26-band--white">
   <LeadershipGrid
@@ -100,11 +111,110 @@ const leaders = leaderSource
 </BaseLayout>
 
 <style>
+  .team-hero,
+  .team-statement {
+    overflow-x: clip;
+  }
+
+  .team-shell {
+    width: var(--s26-shell);
+    margin-inline: auto;
+  }
+
+  .team-hero {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .team-hero__grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: 1.375rem;
+    min-width: 0;
+  }
+
+  .team-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .team-hero h1,
+  .team-statement__lead {
+    margin: 0;
+    max-width: none;
+    text-align: start;
+    text-wrap: wrap;
+  }
+
+  .team-hero__text :global(p) {
+    margin: 0;
+  }
+
+  .team-hero__text :global(p + p) {
+    margin-top: 0.875rem;
+  }
+
+  .team-hero__media {
+    width: 100%;
+    aspect-ratio: 343 / 193;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
+    --media-asset-fit: cover;
+    --media-asset-position: center top;
+  }
+
+  .team-hero__media :global(.media-asset) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .team-statement {
+    padding-block: var(--s26-section);
+  }
+
+  .team-statement .team-shell {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .team-statement__lead {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .team-statement__body :global(p) {
+    margin: 0;
+    max-width: none;
+  }
+
+  .team-statement__body :global(p + p) {
+    margin-top: 0.875rem;
+  }
+
+  :global(section.leadership-section) {
+    padding-inline: 0 !important;
+    background: transparent;
+  }
+
+  :global(.leadership-section__inner) {
+    inline-size: var(--s26-shell) !important;
+    margin-inline: auto !important;
+  }
+
   :global(.leadership-section--centered .leadership-section__header),
   :global(.leadership-section--centered .leadership-section__header h2),
   :global(.leadership-section--centered .leadership-section__header div),
   :global(.leadership-section--centered .leadership-section__header p) {
-    justify-items: stretch !important;
+    justify-items: start !important;
     justify-self: start !important;
     inline-size: 100%;
     max-inline-size: none !important;
@@ -112,27 +222,14 @@ const leaders = leaderSource
     text-align: start !important;
   }
 
-  :global(.team-hero) {
-    padding-block: 6.25rem 4.5rem;
-  }
+  @media (min-width: 900px) {
+    .team-hero__grid--split {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
 
-  :global(.team-hero .modern-hero__inner) {
-    align-items: start;
-  }
-
-  :global(.team-hero .modern-hero__intro) {
-    max-inline-size: 43rem;
-  }
-
-  /* The source photo is a 604x658 portrait cropped to 3:2; centring the crop
-     cut the top of both men's heads off. Anchor it to the top of the frame. */
-  :global(.team-hero .modern-hero__media) {
-    --media-asset-position: center top;
-  }
-
-  @media (max-width: 1024px) {
-    :global(.team-hero) {
-      padding-block: 1.25rem 3rem;
+    .team-hero__media {
+      aspect-ratio: 606 / 341;
     }
   }
 </style>

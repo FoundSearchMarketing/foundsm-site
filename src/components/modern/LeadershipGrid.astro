@@ -145,10 +145,9 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 
   .leadership-grid {
     --leader-columns: 3;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(var(--leader-columns), minmax(0, 1fr));
+    align-items: start;
     gap: 1.5rem;
   }
 
@@ -159,20 +158,19 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 
   .leader-card {
     position: relative;
-    flex: 1 1 calc((100% - (var(--leader-columns) - 1) * 1.5rem) / var(--leader-columns));
+    inline-size: 100%;
     min-inline-size: 0;
-    max-inline-size: 100%;
-    block-size: clamp(22.75rem, 26vw, 25rem);
-    min-block-size: 0;
+    aspect-ratio: 6 / 7;
     overflow: hidden;
     border-radius: 1.875rem;
     background: var(--section-green);
     --media-asset-fit: cover;
-    --media-asset-position: center;
+    --media-asset-position: center top;
   }
 
   .leader-card--no-image,
   .leader-card--text-only {
+    aspect-ratio: auto;
     block-size: auto;
     min-block-size: 4.375rem;
     overflow: visible;
@@ -185,6 +183,12 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
   }
 
   :global(.leader-card .media-asset) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center top;
     transition: transform 360ms ease;
   }
 
@@ -252,8 +256,6 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
     }
 
     .leader-card {
-      block-size: 23rem;
-      flex-basis: 100%;
       inline-size: 100%;
       justify-self: stretch;
     }

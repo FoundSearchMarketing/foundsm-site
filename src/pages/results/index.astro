@@ -56,14 +56,14 @@ const seoDescription = page?.seoDescription || '';
     max-width: 100%;
   }
 
-  /* The square artwork was shrinking to the frame's height and sitting
-     in the middle. Cover it the way other inner heroes fill their slot. */
+  /* Show the whole illustration in the slot. Contain scales it to the
+     largest size that fits, on the white frame. */
   :global(body.site-2026 main .modern-hero .modern-hero__media .media-asset) {
     inline-size: 100%;
     block-size: 100%;
     max-inline-size: 100%;
     max-block-size: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
   }
 

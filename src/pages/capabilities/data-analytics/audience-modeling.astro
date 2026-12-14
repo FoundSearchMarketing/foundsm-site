@@ -185,7 +185,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   .aud-hero__text,
   .aud-statement .aud-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
   .aud-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
-  .aud-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .aud-hero__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .aud-statement, .aud-watch, .aud-research { padding-block: var(--s26-section); }
   .aud-watch h2 { margin-bottom: 1.75rem; }
   .aud-watch__grid, .aud-research__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
@@ -230,5 +230,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }
-  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #fff; }
+  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
 </style>

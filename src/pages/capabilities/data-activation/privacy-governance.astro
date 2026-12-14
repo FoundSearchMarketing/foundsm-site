@@ -185,7 +185,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   .pgov-hero__text,
   .pgov-statement .pgov-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
   .pgov-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
-  .pgov-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pgov-hero__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .pgov-statement, .pgov-watch, .pgov-research { padding-block: var(--s26-section); }
   .pgov-watch h2 { margin-bottom: 1.75rem; }
   .pgov-watch__grid, .pgov-research__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
@@ -230,5 +230,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }
-  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #fff; }
+  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
 </style>

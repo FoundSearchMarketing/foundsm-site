@@ -1,0 +1,416 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import HomeTalk from '../../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
+import { richHtml, richText } from '../../../lib/fixedPageRender';
+import { homeV2Content } from '../../../lib/homeV2Content';
+import '../../../styles/homepage-v2.css';
+import '../../../styles/progress-card.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'capabilities/data-activation/first-party-data' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const byType = (type: string) => sections.find((section: { _type?: string }) => section._type === type);
+
+const hero = byType('modernHeroBlock');
+const statement = byType('statementBandBlock');
+const tabsBlock = byType('featureTabsBlock');
+const placement = byType('accordionBlock');
+const creative = byType('cardGridBlock');
+const partners = byType('splitFeatureBlock');
+const closing = byType('modernCtaBlock');
+
+const linesOf = (value: string) => value.split(/(?<=\.)\s+/).map((line) => line.trim()).filter(Boolean);
+const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value);
+
+const heroTitle = hero?.title || '';
+const heroLines = linesOf(heroTitle);
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const statementLead = statement?.lead || '';
+const statementLines = linesOf(statementLead);
+const statementBody = richHtml(statement?.body);
+
+const tabsTitle = tabsBlock?.title || '';
+const tabsSubtitle = tabsBlock?.subtitle || '';
+const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
+
+const placementEyebrow = placement?.eyebrow || '';
+const placementTitle = placement?.title || '';
+const placementBody = richHtml(placement?.body);
+const placementItems = Array.isArray(placement?.items) ? placement.items : [];
+
+const creativeTitle = creative?.title || '';
+const creativeCards = Array.isArray(creative?.cards) ? creative.cards : [];
+
+const partnerEyebrow = partners?.eyebrow || '';
+const partnerTitle = partners?.title || '';
+const partnerBody = richHtml(partners?.body);
+const partnerImage = typeof partners?.image === 'string' ? partners.image : '';
+const partnerAlt = partners?.imageAlt || '';
+
+const closingTitle = closing?.title || '';
+const closingLines = linesOf(closingTitle);
+const closingText = richText(closing?.body).trim();
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = {
+  ...homeV2Content.talk,
+  eyebrow: '',
+  heading: closingTitle,
+  intro: closingText,
+  button: closingCta?.label || homeV2Content.talk.button,
+};
+
+const title = page?.seoTitle || 'First-Party Data & CRM Integration | Found Search Marketing';
+const description = page?.seoDescription || 'Connect your CRM and warehouse to the ad platforms: offline conversion import, customer match audiences, and closed-won signal feeding the bidding algorithms.';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-activation/first-party-data/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  robots={page?.robots || 'noindex, nofollow'}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="fpd-page">
+    <section class="fpd-hero s26-band s26-band--white" aria-labelledby="fpd-hero-title">
+      <div class="fpd-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['fpd-hero__grid', { 'fpd-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="fpd-hero__copy">
+            <h1 id="fpd-hero-title">
+              {heroLines.map((line: string, index: number) => <span class="fpd-line">{shown(line, index)}</span>)}
+            </h1>
+            {heroIntro && <div class="fpd-hero__text" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="fpd-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {statementLead && (
+      <section class="fpd-statement s26-band s26-band--mint" aria-labelledby="fpd-statement-title">
+        <div class="fpd-shell fpd-statement__grid">
+          <h2 id="fpd-statement-title">
+            {statementLines.map((line: string, index: number) => <span class="fpd-line">{shown(line, index)}</span>)}
+          </h2>
+          {statementBody && <div class="fpd-copy" set:html={statementBody} />}
+        </div>
+      </section>
+    )}
+
+    {tabsTitle && (
+      <section class="fpd-tabs s26-band s26-band--white" aria-labelledby="fpd-tabs-title">
+        <div class="fpd-shell">
+          <h2 id="fpd-tabs-title">{tabsTitle}</h2>
+          {tabsSubtitle && <p class="fpd-tabs__sub">{tabsSubtitle}</p>}
+          <div class="fpd-tabs__layout" data-fpd-tabs>
+            <div class="fpd-tabs__nav" role="tablist" aria-label={tabsTitle}>
+              {tabs.map((tab: { title: string }, index: number) => {
+                const selected = index === 0;
+                return (
+                  <button
+                    class:list={['fpd-tabs__tab', { 'is-active': selected }]}
+                    id={`fpd-tab-${index + 1}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={String(selected)}
+                    aria-controls={`fpd-panel-${index + 1}`}
+                    tabindex={selected ? '0' : '-1'}
+                  >
+                    <span class="fpd-tabs__rail" aria-hidden="true"></span>
+                    <span>{tab.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div class="fpd-tabs__panels">
+              {tabs.map((tab: { title: string; body?: unknown }, index: number) => {
+                const selected = index === 0;
+                return (
+                  <article
+                    class:list={['fpd-tabs__panel', { 'is-active': selected }]}
+                    id={`fpd-panel-${index + 1}`}
+                    role="tabpanel"
+                    aria-labelledby={`fpd-tab-${index + 1}`}
+                    hidden={!selected}
+                  >
+                    <div class="progress-card">
+                      <div class="progress-card__copy">
+                        <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
+                        <h3>{tab.title}</h3>
+                        {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {placementTitle && (
+      <section class="fpd-place s26-band s26-band--ink" aria-labelledby="fpd-place-title">
+        <div class="fpd-shell">
+          <div class="fpd-place__head">
+            {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
+            <h2 id="fpd-place-title">{placementTitle}</h2>
+          </div>
+          {placementBody && <div class="fpd-copy fpd-place__intro" set:html={placementBody} />}
+          <ul class="fpd-place__list">
+            {placementItems.map((item: { title?: string; body?: unknown }) => (
+              <li>
+                {item.title && <h3>{item.title}</h3>}
+                {richHtml(item.body) && <div class="fpd-copy" set:html={richHtml(item.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {creativeTitle && (
+      <section class="fpd-creative s26-band s26-band--white" aria-labelledby="fpd-creative-title">
+        <div class="fpd-shell">
+          <h2 id="fpd-creative-title">{creativeTitle}</h2>
+          <ul class="fpd-creative__grid">
+            {creativeCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+              <li>
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="fpd-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="fpd-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {partnerTitle && (
+      <section class="fpd-partners s26-band s26-band--mint" aria-labelledby="fpd-partners-title">
+        <div class="fpd-shell fpd-partners__grid">
+          <div>
+            <div class="fpd-partners__head">
+              {partnerEyebrow && <p class="home2-eyebrow">{partnerEyebrow}</p>}
+              <h2 id="fpd-partners-title">{partnerTitle}</h2>
+            </div>
+            {partnerBody && <div class="fpd-copy" set:html={partnerBody} />}
+          </div>
+          {partnerImage && (
+            <div class="fpd-partners__badge">
+              <img src={partnerImage} alt={partnerAlt} width="293" height="285" />
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {closingTitle && (
+      <section class="approach-callout fpd-close s26-band s26-callout" aria-labelledby="fpd-close-title">
+        <div class="fpd-shell approach-callout__grid">
+          <div class="fpd-close__copy">
+            <h2 id="fpd-close-title">
+              {closingLines.map((line: string, index: number) => <span class="fpd-line">{shown(line, index)}</span>)}
+            </h2>
+            {closingText && <p>{closingText}</p>}
+          </div>
+          {closingCta && (
+            <div class="approach-callout__action">
+              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { setupAutoRotatingTabs } from '../../../scripts/autoRotatingTabs';
+  import { createRailProgressFill } from '../../../scripts/railProgressFill';
+
+  const initFirstPartyTabs = () => {
+    document.querySelectorAll<HTMLElement>('[data-fpd-tabs]').forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+      const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(container.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const activate = (tab: HTMLButtonElement) => {
+        const panelId = tab.getAttribute('aria-controls');
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.id === panelId;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      };
+      const railProgress = createRailProgressFill({
+        bars: () => Array.from(container.querySelectorAll('.fpd-tabs__tab.is-active .fpd-tabs__rail')),
+        pseudoElement: '::before',
+      });
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          railProgress.cancel();
+          activate(tab);
+        });
+      });
+      setupAutoRotatingTabs({
+        root: container,
+        tabs,
+        activate,
+        onIntervalStart: railProgress.start,
+        onIntervalPause: railProgress.pause,
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFirstPartyTabs);
+  else initFirstPartyTabs();
+</script>
+
+<style>
+  .fpd-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .fpd-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .fpd-shell { width: var(--s26-shell); margin-inline: auto; }
+  .fpd-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .fpd-hero__grid { margin-top: 1.375rem; }
+  .fpd-hero__grid,
+  .fpd-hero__copy,
+  .fpd-statement__grid,
+  .fpd-place__head,
+  .fpd-partners__head,
+  .fpd-partners__grid,
+  .fpd-close__copy {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .fpd-hero__copy { gap: 1.375rem; }
+  .fpd-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .fpd-copy :global(p),
+  .fpd-lead,
+  .fpd-tabs__sub,
+  .fpd-close p { margin: 0; }
+  .fpd-copy :global(p + p) { margin-top: 0.875rem; }
+  .fpd-hero__text,
+  .fpd-statement .fpd-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
+  .fpd-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
+  .fpd-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fpd-statement, .fpd-tabs, .fpd-place, .fpd-creative, .fpd-partners { padding-block: var(--s26-section); }
+  .fpd-tabs h2, .fpd-creative h2 { margin-bottom: 0.75rem; }
+  .fpd-tabs__sub { margin-bottom: 1.75rem; max-width: 40rem; }
+  .fpd-tabs__layout, .fpd-creative__grid, .fpd-place__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .fpd-tabs__nav { display: grid; gap: 0.75rem; }
+  .fpd-tabs__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border: 0;
+    background: transparent;
+    color: #231f20;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .fpd-tabs__rail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    width: 0.375rem;
+    border-radius: 0.1875rem;
+    background: rgba(141, 198, 63, 0.45);
+  }
+  .fpd-tabs__rail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    border-radius: inherit;
+    background: #8dc63f;
+  }
+  .fpd-tabs__tab.is-active .fpd-tabs__rail::before { transform: scaleY(1); }
+  .fpd-tabs__panel[hidden] { display: none; }
+  .fpd-tabs .progress-card { grid-template-columns: minmax(0, 1fr); }
+  .fpd-place__head, .fpd-partners__head { margin-bottom: 1.25rem; }
+  .fpd-place__head :global(.home2-eyebrow),
+  .fpd-partners__head :global(.home2-eyebrow) { margin-bottom: 0 !important; }
+  .fpd-place__intro { max-width: 46rem; margin-bottom: 1.75rem; }
+  .fpd-place__list li {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 0.375rem solid #8dc63f;
+  }
+  .fpd-creative__grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+  .fpd-lead { font-weight: 700; }
+  .fpd-partners__badge { width: min(100%, 16rem); }
+  .fpd-partners__badge img { display: block; width: 100%; height: auto; }
+  .fpd-close__copy { max-width: 46rem; }
+  :global(.fpd-page .home2-talk .home2-eyebrow:empty) { display: none; }
+
+  @media (min-width: 700px) {
+    .fpd-creative__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .fpd-line { display: block; }
+    .fpd-hero__grid--split,
+    .fpd-statement__grid,
+    .fpd-tabs__layout,
+    .fpd-partners__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .fpd-hero__media { aspect-ratio: 606 / 341; }
+    .fpd-partners__badge { justify-self: end; }
+  }
+</style>

@@ -22,6 +22,11 @@ const closing = byType('modernCtaBlock');
 
 const linesOf = (value: string) => value.split(/(?<=\.)\s+/).map((line) => line.trim()).filter(Boolean);
 const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value);
+// Keep the last two words together on desktop only; on phones a long pair must be free to wrap.
+const keepPair = (value: string, max = 20) => {
+  const m = (value || '').match(/^([\s\S]*?)(\S+ \S+)\s*$/);
+  return m && m[2].length <= max ? { head: m[1], pair: m[2] } : { head: value, pair: '' };
+};
 
 const heroTitle = hero?.title || '';
 const heroLines = linesOf(heroTitle);
@@ -39,6 +44,7 @@ const watchCards = Array.isArray(watch?.cards) ? watch.cards : [];
 
 const researchEyebrow = research?.eyebrow || '';
 const researchTitle = research?.title || '';
+const researchPair = keepPair(researchTitle);
 const researchBody = richHtml(research?.body);
 const researchItems = Array.isArray(research?.items) ? research.items : [];
 
@@ -96,7 +102,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
       <section class="sst-statement s26-band s26-band--mint" aria-labelledby="sst-statement-title">
         <div class="sst-shell sst-statement__grid">
           <h2 id="sst-statement-title">
-            {statementLines.map((line: string, index: number) => <span class="sst-line">{index > 0 && index === statementLines.length - 1 ? `\u00a0${line}` : shown(line, index)}</span>)}
+            {statementLines.map((line: string, index: number) => {
+              const n = statementLines.length;
+              if (n > 1 && index === n - 1) return null;
+              if (n > 1 && index === n - 2) {
+                const m = line.match(/^([\s\S]*?)(\S+)$/);
+                return <span class="sst-line">{shown(m ? m[1] : '', index)}<span class="sst-keep">{m ? m[2] : line} {statementLines[n - 1]}</span></span>;
+              }
+              return <span class="sst-line">{shown(line, index)}</span>;
+            })}
           </h2>
           {statementBody && <div class="sst-copy" set:html={statementBody} />}
         </div>
@@ -128,7 +142,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
         <div class="sst-shell">
           <div class="sst-research__head">
             {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-            <h2 id="sst-research-title">{tieLastWords(researchTitle)}</h2>
+            <h2 id="sst-research-title">{researchPair.head}{researchPair.pair && <span class="sst-keep">{researchPair.pair}</span>}</h2>
           </div>
           {researchBody && <div class="sst-copy sst-research__intro" set:html={researchBody} />}
           <ul class="sst-research__list">
@@ -221,7 +235,10 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     .sst-watch__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  .sst-keep { white-space: normal; }
+
   @media (min-width: 900px) {
+    .sst-keep { white-space: nowrap; }
 
     .sst-hero__grid--split,
     .sst-statement__grid {

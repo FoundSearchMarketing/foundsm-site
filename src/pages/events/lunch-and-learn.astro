@@ -1,11 +1,10 @@
 ---
-// No layout - self-contained page with its own dark theme
-import SEOHead from '../../components/SEOHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import { eventLandingPageQuery, sanityClient } from '../../lib/sanity';
 import { defaultEventLandingPageData, mergeEventLandingPageData } from '../../lib/morePageData';
 import { srcFor } from '../../lib/fixedPageRender';
-import { enableThirdPartyScripts } from '../../lib/thirdPartyScripts';
+import '../../styles/homepage-v2.css';
 
 const sanityPage = await sanityClient.fetch(eventLandingPageQuery).catch(() => null);
 const page = mergeEventLandingPageData(sanityPage);
@@ -33,6 +32,13 @@ const topicIconKind = (icon?: string) => {
   if (/^(privacy|shield|security|lock)$/.test(key)) return 'privacy';
   if (/^(q&a|qa|question|questions|chat)$/.test(key)) return 'qa';
   return '';
+};
+// Keeps the last two words of a heading together (splitting after a space or hyphen) so a
+// wrapped heading never leaves one word alone. The text itself is unchanged.
+const keepTail = (text = '') => {
+  const pieces = text.split(/(?<=[ -])/);
+  if (pieces.length < 3) return { head: '', tail: text };
+  return { head: pieces.slice(0, -2).join(''), tail: pieces.slice(-2).join('') };
 };
 const firstRowFields = page.registration.fields.slice(0, 2);
 const remainingFields = page.registration.fields.slice(2);
@@ -66,1091 +72,283 @@ const eventSchema = {
 };
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <SEOHead
-    title={title}
-    description={description}
-    canonical={canonical}
-    ogImage={ogImage}
-    ogType="website"
-    robots={page.robots}
-    schema={eventSchema}
-    colorScheme="dark"
-    fontHref="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Poppins:wght@300;400;500;600;700;900&display=swap"
-  />
-
-  <style>
-  :root {
-    --found-green: #8DC63F;
-    --found-green-dim: rgba(141,198,63,0.12);
-    --found-green-dark: #6BA22E;
-    --found-blue: #0AADEF;
-    --found-blue-dim: rgba(10,173,239,0.10);
-    --found-orange: #FA9828;
-    --found-orange-dim: rgba(250,152,40,0.10);
-    --found-red: #F05660;
-    --found-dark: #1A1D2B;
-    --found-dark-2: #232738;
-    --found-dark-3: #2C3045;
-    --text-primary: #FFFFFF;
-    --text-secondary: #ffffff;
-    --text-muted: rgba(255, 255, 255, 0.9);
-    --border: rgba(255,255,255,0.08);
-    --border-light: rgba(255,255,255,0.14);
-    --surface: rgba(255,255,255,0.04);
-    --surface-2: rgba(255,255,255,0.07);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--found-dark);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── TOPOGRAPHY TEXTURE (SVG background pattern) ── */
-  .topo-bg {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 300c60-80 140-120 250-90s180 100 250 30' fill='none' stroke='%238DC63F' stroke-width='1'/%3E%3Cpath d='M30 350c70-70 160-100 270-70s190 90 260 20' fill='none' stroke='%230AADEF' stroke-width='1'/%3E%3Cpath d='M70 250c50-90 130-140 230-110s170 110 240 40' fill='none' stroke='%238DC63F' stroke-width='1'/%3E%3Cpath d='M20 400c80-60 170-80 280-50s200 80 270 10' fill='none' stroke='%230AADEF' stroke-width='1'/%3E%3Cpath d='M90 200c40-100 120-160 210-130s160 120 230 50' fill='none' stroke='%238DC63F' stroke-width='1'/%3E%3Cpath d='M10 450c90-50 180-60 290-30s210 70 280 0' fill='none' stroke='%230AADEF' stroke-width='1'/%3E%3Cpath d='M110 150c30-110 110-180 190-150s150 130 220 60' fill='none' stroke='%238DC63F' stroke-width='1'/%3E%3Cpath d='M60 500c100-40 190-40 300-10s220 60 290-10' fill='none' stroke='%230AADEF' stroke-width='1'/%3E%3C/svg%3E");
-    background-size: 600px 600px;
-  }
-
-  /* Homepage shell: content edge at 45px at 1440 and 16px at 375. */
-  .container {
-    width: min(84.375rem, calc(100% - 2 * clamp(1rem, 3vw, 2rem)));
-    margin: 0 auto;
-    padding: 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ── HEADER ── */
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    background: rgba(26,29,43,0.85);
-    border-bottom: 1px solid var(--border);
-    transition: all 0.3s ease;
-  }
-
-  .header-inner {
-    width: min(84.375rem, calc(100% - 2 * clamp(1rem, 3vw, 2rem)));
-    margin: 0 auto;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 68px;
-  }
-
-  .logo-group {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-  }
-
-  .logo-mark {
-    width: 140px;
-    height: auto;
-  }
-
-  .logo-divider {
-    width: 1px;
-    height: 28px;
-    background: var(--border-light);
-  }
-
-  .logo-event-tag {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--found-green);
-    line-height: 1.3;
-  }
-
-  nav { display: flex; align-items: center; gap: 32px; }
-  nav a {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--text-primary); }
-
-  .btn-capsule {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 28px;
-    border-radius: 100px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    border: none;
-    transition: all 0.25s ease;
-  }
-
-  .btn-green {
-    background: var(--found-green);
-    color: var(--found-dark);
-  }
-  .btn-green:hover {
-    background: var(--found-green-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 28px rgba(141,198,63,0.25);
-  }
-
-  /* Secondary hero action: the site's text link with the arrow mark
-     (.more-2026 in site-2026.css, which this standalone page doesn't load). */
-  .more-2026 {
-    color: var(--found-green);
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-  .more-2026::after {
-    content: ' \203A';
-  }
-  a.more-2026:hover,
-  a.more-2026:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    padding: 160px 0 100px;
-    position: relative;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .hero-grid > *,
-  .registration > *,
-  .footer-inner > * {
-    min-width: 0;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--found-green-dim);
-    border: 1px solid rgba(141,198,63,0.2);
-    border-radius: 100px;
-    padding: 6px 16px 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 24px;
-    animation: fadeInUp 0.6s ease both;
-  }
-
-  .hero-eyebrow-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--found-green);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-    animation: fadeInUp 0.6s ease 0.1s both;
-  }
-
-  .hero h1 .accent { color: var(--found-green); }
-
-  .hero-desc {
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 480px;
-    margin-bottom: 36px;
-    animation: fadeInUp 0.6s ease 0.2s both;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 28px;
-    margin-bottom: 36px;
-    animation: fadeInUp 0.6s ease 0.25s both;
-  }
-
-  .hero-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .hero-meta-icon {
-    width: 40px; height: 40px;
-    flex: none;
-    border-radius: 10px;
-    background: var(--found-green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  /* Same chip as the webinar pages: white stroke icon on brand green. */
-  .hero-meta-icon svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .hero-meta-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-  .hero-meta-value { font-size: 14px; font-weight: 500; color: var(--text-primary); }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    animation: fadeInUp 0.6s ease 0.3s both;
-  }
-
-  .hero-visual {
-    position: relative;
-    animation: fadeInUp 0.8s ease 0.2s both;
-  }
-
-  .hero-card {
-    background: linear-gradient(145deg, var(--found-dark-2), var(--found-dark-3));
-    border: 1px solid var(--border-light);
-    border-radius: 20px;
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-card::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -60px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(141,198,63,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-card-title {
-    font-family: 'Fraunces', serif;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: var(--text-primary);
-  }
-
-  .hero-card-stat {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-
-  .stat-block {
-    flex: 1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-  }
-
-  .stat-number {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--found-green);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 500;
-  }
-
-  .hero-card-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .topic-chip {
-    padding: 6px 14px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 500;
-    border: 1px solid var(--border);
-    color: rgba(255, 255, 255, 0.9);
-    background: var(--surface);
-    transition: all 0.2s;
-  }
-  .topic-chip:hover { border-color: var(--found-green); color: var(--found-green); }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── SECTION COMMON ── */
-  section { padding: 90px 0; position: relative; z-index: 1; }
-
-  .section-eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--eyebrow);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 16px;
-  }
-
-  .section-desc {
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 560px;
-    margin-bottom: 48px;
-  }
-
-  /* ── TOPICS SECTION ── */
-  .topics-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  .topic-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px 28px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .topic-card:hover {
-    border-color: var(--border-light);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
-  }
-
-  .topic-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    border-radius: 16px 16px 0 0;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .topic-card:hover::after { opacity: 1; }
-  .topic-card:nth-child(1)::after { background: var(--found-green); }
-  .topic-card:nth-child(2)::after { background: var(--found-blue); }
-  .topic-card:nth-child(3)::after { background: var(--found-orange); }
-  .topic-card:nth-child(4)::after { background: var(--found-blue); }
-  .topic-card:nth-child(5)::after { background: var(--found-green); }
-  .topic-card:nth-child(6)::after { background: var(--found-orange); }
-
-  .topic-icon {
-    width: 48px; height: 48px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    margin-bottom: 20px;
-  }
-
-  /* White line icon on a brand-green chip, same as the date chips. */
-  .topic-icon {
-    background: var(--found-green);
-  }
-
-  .topic-icon svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .topic-card-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text-primary);
-  }
-
-  .topic-card-desc {
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 1.65;
-    color: var(--text-secondary);
-  }
-
-  .topic-card-time {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 14px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-
-  /* ── BENEFITS ── */
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .benefit-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 32px;
-    display: flex;
-    gap: 20px;
-    transition: all 0.3s ease;
-  }
-
-  .benefit-card:hover {
-    border-color: var(--border-light);
-    transform: translateY(-2px);
-  }
-
-  .benefit-num {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--found-green);
-    opacity: 0.4;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .benefit-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text-primary);
-  }
-
-  .benefit-desc {
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 1.65;
-    color: var(--text-secondary);
-  }
-
-  /* ── REGISTRATION ── */
-  .registration {
-    background: linear-gradient(145deg, var(--found-dark-2), var(--found-dark-3));
-    border: 1px solid var(--border-light);
-    border-radius: 24px;
-    padding: 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-    margin: 0 0 60px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .registration::before {
-    content: '';
-    position: absolute;
-    bottom: -100px; left: -100px;
-    width: 350px; height: 350px;
-    background: radial-gradient(circle, rgba(10,173,239,0.08) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .registration::after {
-    content: '';
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(141,198,63,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .reg-title {
-    font-family: 'Fraunces', serif;
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.8px;
-    margin-bottom: 14px;
-  }
-
-  .reg-desc {
-    font-size: 15px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    margin-bottom: 28px;
-  }
-
-  .reg-perks {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .reg-perk {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text-secondary);
-  }
-
-  .reg-perk-check {
-    width: 22px; height: 22px;
-    border-radius: 6px;
-    background: var(--found-green-dim);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .reg-perk-check svg {
-    width: 13px; height: 13px;
-    stroke: var(--found-green);
-    fill: none;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .reg-form {
-    position: relative;
-    z-index: 2;
-  }
-
-  .form-group {
-    margin-bottom: 16px;
-  }
-
-  .form-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 7px;
-  }
-
-  .form-input {
-    width: 100%;
-    padding: 13px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-primary);
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .form-input:focus { border-color: var(--found-green); }
-  .form-input::placeholder { color: rgba(255, 255, 255, 0.48); }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .form-select {
-    width: 100%;
-    padding: 13px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    outline: none;
-    appearance: none;
-    cursor: pointer;
-    transition: border-color 0.2s;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23ffffff60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-  }
-
-  .form-select:focus { border-color: var(--found-green); }
-
-  .btn-submit {
-    width: 100%;
-    margin-top: 8px;
-    padding: 14px 28px;
-    font-size: 15px;
-    justify-content: center;
-  }
-
-  .btn-submit svg {
-    width: 16px; height: 16px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.2s;
-  }
-
-  .btn-submit:hover svg { transform: translateX(3px); }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 40px 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .footer-logo {
-    width: 110px;
-    height: auto;
-    opacity: 0.5;
-  }
-
-  .footer-copy {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-
-  .footer-links a {
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .footer-links a:hover { color: var(--found-green); }
-
-  /* ── DIVIDER ── */
-  .section-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--border-light) 30%, var(--border-light) 70%, transparent 100%);
-    margin: 0 auto;
-    max-width: 800px;
-  }
-
-  /* Breadcrumb 189 / H1 239 at 1440 and 118 / 167 at 375, matching the
-     site's inner pages (PR 650): one-line trail, a 27px crumb line and the
-     gap to the H1 set on the crumb. Long trails shorten the last crumb with
-     an ellipsis instead of wrapping. */
-  .hero {
-    padding-top: 189px;
-  }
-
-  .hero :global(.hero-crumbs) {
-    inline-size: 100%;
-    max-inline-size: 100%;
-    margin: 0 0 23px;
-    overflow: hidden;
-  }
-
-  .hero :global(.hero-crumbs ol) {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 27px;
-  }
-
-  .hero :global(.hero-crumbs li) {
-    display: flex;
-    flex: 0 1 auto;
-    align-items: center;
-    gap: 0.4rem;
-    min-inline-size: 0;
-  }
-
-  .hero :global(.hero-crumbs li:first-child) {
-    flex: none;
-  }
-
-  .hero :global(.hero-crumbs li:last-child) {
-    flex: 0 3 auto;
-    min-inline-size: 4.5rem;
-  }
-
-  .hero :global(.hero-crumbs li + li::before) {
-    content: "/";
-    color: rgba(255, 255, 255, 0.45);
-  }
-
-  .hero :global(.hero-crumbs :is(a, [aria-current='page'])) {
-    overflow: hidden;
-    min-inline-size: 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .hero :global(.hero-crumbs a) {
-    text-decoration: underline;
-    text-decoration-color: var(--found-green);
-    text-underline-offset: 0.25rem;
-  }
-
-  .hero h1 {
-    margin-top: 0;
-  }
-
-  .hero-grid > :first-child {
-    align-self: start;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero { padding-top: 118px; }
-    .hero :global(.hero-crumbs) { margin-bottom: 22px; }
-    .hero h1 { font-size: 38px; }
-    .topics-grid { grid-template-columns: 1fr 1fr; }
-    .benefits-grid { grid-template-columns: 1fr; }
-    .registration { grid-template-columns: 1fr; padding: 40px 32px; }
-    .hero-meta { flex-wrap: wrap; gap: 16px; }
-    nav { display: none; }
-  }
-
-  @media (max-width: 600px) {
-    .topics-grid { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 32px; }
-    .hero-actions { align-items: center; }
-    .hero-card { padding: 28px 20px; }
-    .section-title { font-size: 28px; }
-    .form-row { grid-template-columns: 1fr; }
-    .registration { padding: 32px 24px; }
-    .footer-inner { align-items: flex-start; flex-direction: column; gap: 20px; }
-    .grecaptcha-badge { display: none !important; }
-  }
-  </style>
-</head>
-<body>
-  <!-- Google Tag Manager (noscript) -->
-  {enableThirdPartyScripts && (
-    <noscript><iframe src="https://sst.foundsm.com/ns.html?id=GTM-PG7TGGG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  )}
-
-  <div class="topo-bg"></div>
-
-  <!-- ══ HEADER ══ -->
-  <header>
-    <div class="header-inner">
-      <a href="/" class="logo-group">
-        <svg class="logo-mark" viewBox="0 0 520 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Capsule search bar -->
-          <rect x="0" y="10" width="260" height="60" rx="30" fill="none" stroke="#8DC63F" stroke-width="2.5"/>
-          <circle cx="230" cy="40" r="14" fill="none" stroke="#8DC63F" stroke-width="2.5"/>
-          <line x1="240" y1="50" x2="252" y2="62" stroke="#8DC63F" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- FOUND text -->
-          <text x="30" y="51" fill="white" font-family="Poppins, sans-serif" font-weight="900" font-size="30" letter-spacing="3">FOUND</text>
-          <!-- Tagline -->
-          <text x="270" y="36" fill="#ffffff80" font-family="Poppins, sans-serif" font-weight="400" font-size="12" letter-spacing="0.5">SEARCH</text>
-          <text x="270" y="54" fill="#ffffff80" font-family="Poppins, sans-serif" font-weight="400" font-size="12" letter-spacing="0.5">MARKETING</text>
-        </svg>
-        <div class="logo-divider"></div>
-        <div class="logo-event-tag">Lunch &amp;<br>Learn</div>
-      </a>
-      <nav>
-        <a href="#topics">{page.nav.topicsLabel}</a>
-        <a href="#benefits">{page.nav.benefitsLabel}</a>
-        <a href="#register" class="btn-capsule btn-green" style="padding:9px 22px;font-size:13px;">{page.nav.ctaLabel}</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ══ HERO ══ -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <HeroBreadcrumbs onDark />
-          <h1>
-            {page.hero.titleLines?.[0]}<br>
-            {page.hero.accentLine && <Fragment><span class="accent">{page.hero.accentLine}</span><br /></Fragment>}
-            {page.hero.titleLines?.slice(1).map((line) => <Fragment>{line}<br /></Fragment>)}
-          </h1>
-          <p class="hero-desc">{page.hero.description}</p>
-          <div class="hero-meta">
-            {page.hero.meta.map((item) => (
-              <div class="hero-meta-item">
-                {(() => {
-                  const kind = metaIconKind(item.icon, item.label);
-                  return (
-                    <div class="hero-meta-icon" aria-hidden={kind ? 'true' : undefined}>
-                      {kind === 'date' && <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>}
-                      {kind === 'time' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>}
-                      {kind === 'location' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>}
-                      {!kind && item.icon}
-                    </div>
-                  );
-                })()}
-                <div>
-                  <div class="hero-meta-label">{item.label}</div>
-                  <div class="hero-meta-value">{item.value}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div class="hero-actions">
-            {page.hero.primaryCta?.label && page.hero.primaryCta?.href && <a href={page.hero.primaryCta.href} class="btn-capsule btn-green">{page.hero.primaryCta.label} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>}
-            {page.hero.secondaryCta?.label && page.hero.secondaryCta?.href && <a href={page.hero.secondaryCta.href} class="more-2026">{page.hero.secondaryCta.label}</a>}
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-card">
-            <div class="hero-card-title">{page.hero.cardTitle}</div>
-            <div class="hero-card-stat">
-              {page.hero.stats.map((stat) => (
-                <div class="stat-block">
-                  <div class="stat-number">{stat.value}</div>
-                  <div class="stat-label">{stat.label}</div>
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogType="website"
+  robots={page.robots}
+  schema={eventSchema}
+  bodyClass="site-2026"
+>
+  <div class="ll-page">
+    <!-- ══ HERO (white) ══ -->
+    <section class="ll-hero s26-band s26-band--white">
+      <div class="ll-shell">
+        <HeroBreadcrumbs />
+        <div class="ll-hero__grid">
+          <div class="ll-hero__copy">
+            <h1>
+              {page.hero.titleLines?.[0]}<br>
+              {page.hero.accentLine && <Fragment><span class="accent">{page.hero.accentLine}</span><br /></Fragment>}
+              {page.hero.titleLines?.slice(1).map((line) => <Fragment>{line}<br /></Fragment>)}
+            </h1>
+            <p class="ll-hero__desc">{page.hero.description}</p>
+            <div class="hero-meta">
+              {page.hero.meta.map((item) => (
+                <div class="hero-meta-item">
+                  {(() => {
+                    const kind = metaIconKind(item.icon, item.label);
+                    return (
+                      <div class="hero-meta-icon" aria-hidden={kind ? 'true' : undefined}>
+                        {kind === 'date' && <svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>}
+                        {kind === 'time' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>}
+                        {kind === 'location' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>}
+                        {!kind && item.icon}
+                      </div>
+                    );
+                  })()}
+                  <div>
+                    <div class="hero-meta-label">{item.label}</div>
+                    <div class="hero-meta-value">{item.value}</div>
+                  </div>
                 </div>
               ))}
             </div>
-            <div class="hero-card-topics">
-              {page.hero.chips.map((chip) => <span class="topic-chip">{chip}</span>)}
+            <div class="hero-actions">
+              {page.hero.primaryCta?.label && page.hero.primaryCta?.href && <a href={page.hero.primaryCta.href} class="btn btn--primary">{page.hero.primaryCta.label} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>}
+              {page.hero.secondaryCta?.label && page.hero.secondaryCta?.href && <a href={page.hero.secondaryCta.href} class="more-2026">{page.hero.secondaryCta.label}</a>}
+            </div>
+          </div>
+          <div class="ll-hero__media">
+            <div class="hero-card">
+              <div class="hero-card-title">{page.hero.cardTitle}</div>
+              <div class="hero-card-stat">
+                {page.hero.stats.map((stat) => (
+                  <div class="stat-block">
+                    <div class="stat-number">{stat.value}</div>
+                    <div class="stat-label">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+              <div class="hero-card-topics">
+                {page.hero.chips.map((chip) => <span class="topic-chip">{chip}</span>)}
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="section-divider"></div>
+    <!-- ══ TOPICS (green #EEF1EC) ══ -->
+    <section id="topics" class="ll-section s26-band s26-band--mint">
+      <div class="ll-shell">
+        <div class="ll-head home2-head">
+          <p class="ll-eyebrow">{page.topics.eyebrow}</p>
+          <h2 class="ll-h2">{keepTail(page.topics.heading).head}<span class="ll-keep">{keepTail(page.topics.heading).tail}</span></h2>
+          <p class="ll-desc">{page.topics.description}</p>
+        </div>
+        <div class="topics-grid">
+          {page.topics.items.map((item) => (
+            <div class="topic-card">
+              <div class="topic-card-head">
+                {(() => {
+                const kind = topicIconKind(item.icon);
+                return (
+                  <div class="topic-icon" aria-hidden={kind ? 'true' : undefined}>
+                    {kind === 'ai' && <svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2" /><path d="M10 10h4v4h-4zM9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg>}
+                    {kind === 'target' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.75" /></svg>}
+                    {kind === 'data' && <svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75" /><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75" /></svg>}
+                    {kind === 'test' && <svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6M10 3v6.5L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5l-5-9V3M7.4 15h9.2" /></svg>}
+                    {kind === 'privacy' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6Z" /><path d="m9 12 2.2 2.2L15.2 10" /></svg>}
+                    {kind === 'qa' && <svg viewBox="0 0 24 24" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z" /><path d="M8.5 8.5h7M8.5 12h4.5" /></svg>}
+                    {!kind && item.icon}
+                  </div>
+                );
+              })()}
+                <div class="topic-card-title">{item.title}</div>
+              </div>
+              <div class="topic-card-desc">{item.description}</div>
+              {item.time && <div class="topic-card-time">{item.time}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
-  <!-- ══ TOPICS ══ -->
-  <section id="topics">
-    <div class="container">
-      <div class="section-eyebrow">{page.topics.eyebrow}</div>
-      <h2 class="section-title">{page.topics.heading}</h2>
-      <p class="section-desc">{page.topics.description}</p>
-      <div class="topics-grid">
-        {page.topics.items.map((item) => (
-          <div class="topic-card">
-            {(() => {
-              const kind = topicIconKind(item.icon);
-              return (
-                <div class="topic-icon" aria-hidden={kind ? 'true' : undefined}>
-                  {kind === 'ai' && <svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2" /><path d="M10 10h4v4h-4zM9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg>}
-                  {kind === 'target' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.75" /></svg>}
-                  {kind === 'data' && <svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75" /><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75" /></svg>}
-                  {kind === 'test' && <svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6M10 3v6.5L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5l-5-9V3M7.4 15h9.2" /></svg>}
-                  {kind === 'privacy' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6Z" /><path d="m9 12 2.2 2.2L15.2 10" /></svg>}
-                  {kind === 'qa' && <svg viewBox="0 0 24 24" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z" /><path d="M8.5 8.5h7M8.5 12h4.5" /></svg>}
-                  {!kind && item.icon}
+    <!-- ══ BENEFITS (white) ══ -->
+    <section id="benefits" class="ll-section s26-band s26-band--white">
+      <div class="ll-shell">
+        <div class="ll-head home2-head">
+          <p class="ll-eyebrow">{page.benefits.eyebrow}</p>
+          <h2 class="ll-h2">{keepTail(page.benefits.heading).head}<span class="ll-keep">{keepTail(page.benefits.heading).tail}</span></h2>
+          <p class="ll-desc">{page.benefits.description}</p>
+        </div>
+        <div class="benefits-grid">
+          {page.benefits.items.map((item) => (
+            <div class="benefit-card">
+              <div class="benefit-num">{item.number}</div>
+              <div>
+                <div class="benefit-title">{item.title}</div>
+                <div class="benefit-desc">{item.description}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ REGISTRATION (green #EEF1EC talk band) ══ -->
+    <div class="s26-band s26-band--mint">
+      <section class="home2 home2-section home2-section--paper home2-talk ll-register" id="register" aria-labelledby="ll-reg-title">
+        <div class="home2-shell home2-talk__inner">
+          <div class="home2-head home2-talk__copy">
+            <p class="home2-eyebrow">{page.registration.eyebrow}</p>
+            <h2 id="ll-reg-title" class="ll-h2">
+              {(page.registration.headingLines || []).map((line, index) => (
+                <Fragment>{index > 0 && <br />}{line}</Fragment>
+              ))}
+            </h2>
+            <p class="reg-desc">{page.registration.description}</p>
+            <div class="reg-perks">
+              {page.registration.perks.map((perk) => (
+                <div class="reg-perk">
+                  <div class="reg-perk-check"><svg><path d="M4 8l4 4 8-8"/></svg></div>
+                  {perk}
                 </div>
-              );
-            })()}
-            <div class="topic-card-title">{item.title}</div>
-            <div class="topic-card-desc">{item.description}</div>
-            {item.time && <div class="topic-card-time">{item.time}</div>}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ══ BENEFITS ══ -->
-  <section id="benefits">
-    <div class="container">
-      <div class="section-eyebrow">{page.benefits.eyebrow}</div>
-      <h2 class="section-title">{page.benefits.heading}</h2>
-      <p class="section-desc">{page.benefits.description}</p>
-      <div class="benefits-grid">
-        {page.benefits.items.map((item) => (
-          <div class="benefit-card">
-            <div class="benefit-num">{item.number}</div>
-            <div>
-              <div class="benefit-title">{item.title}</div>
-              <div class="benefit-desc">{item.description}</div>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ══ REGISTRATION ══ -->
-  <section id="register">
-    <div class="container">
-      <div class="registration">
-        <div>
-          <div class="section-eyebrow">{page.registration.eyebrow}</div>
-          <div class="reg-title">
-            {(page.registration.headingLines || []).map((line, index) => (
-              <Fragment>{index > 0 && <br />}{line}</Fragment>
-            ))}
-          </div>
-          <p class="reg-desc">{page.registration.description}</p>
-          <div class="reg-perks">
-            {page.registration.perks.map((perk) => (
-              <div class="reg-perk">
-                <div class="reg-perk-check"><svg><path d="M4 8l4 4 8-8"/></svg></div>
-                {perk}
+          <div class="home2-form ll-form">
+            <div class="home2-form__fields">
+              {firstRowFields.map((field) => (
+                <div class="home2-form__field">
+                  <label class="form-label">{field.label}</label>
+                  <input type={field.type || 'text'} class="form-input" placeholder={field.placeholder}>
+                </div>
+              ))}
+              {remainingFields.map((field) => (
+                <div class="home2-form__field home2-form__field--wide">
+                  <label class="form-label">{field.label}</label>
+                  {field.type === 'select' ? (
+                    <select class="form-select">
+                      <option disabled selected>{field.placeholder}</option>
+                      {(field.options || []).map((option) => <option>{option}</option>)}
+                    </select>
+                  ) : (
+                    <input type={field.type || 'text'} class="form-input" placeholder={field.placeholder}>
+                  )}
+                </div>
+              ))}
+              <div class="home2-form__actions">
+                <a href="#" class="btn btn--primary btn-submit">{page.registration.buttonLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
               </div>
-            ))}
-          </div>
-        </div>
-        <div class="reg-form">
-          <div class="form-row">
-            {firstRowFields.map((field) => (
-              <div class="form-group">
-                <label class="form-label">{field.label}</label>
-                <input type={field.type || 'text'} class="form-input" placeholder={field.placeholder}>
-              </div>
-            ))}
-          </div>
-          {remainingFields.map((field) => (
-            <div class="form-group">
-              <label class="form-label">{field.label}</label>
-              {field.type === 'select' ? (
-                <select class="form-select">
-                  <option disabled selected>{field.placeholder}</option>
-                  {(field.options || []).map((option) => <option>{option}</option>)}
-                </select>
-              ) : (
-                <input type={field.type || 'text'} class="form-input" placeholder={field.placeholder}>
-              )}
             </div>
-          ))}
-          <a href="#" class="btn-capsule btn-green btn-submit">{page.registration.buttonLabel} <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
+</BaseLayout>
 
-  <!-- ══ FOOTER ══ -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <svg class="footer-logo" viewBox="0 0 320 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="5" width="160" height="40" rx="20" fill="none" stroke="#ffffff40" stroke-width="1.5"/>
-            <circle cx="142" cy="25" r="9" fill="none" stroke="#ffffff40" stroke-width="1.5"/>
-            <line x1="149" y1="32" x2="157" y2="40" stroke="#ffffff40" stroke-width="1.5" stroke-linecap="round"/>
-            <text x="18" y="32" fill="#ffffff60" font-family="Poppins, sans-serif" font-weight="900" font-size="19" letter-spacing="2">FOUND</text>
-            <text x="170" y="24" fill="#ffffff40" font-family="Poppins, sans-serif" font-weight="400" font-size="9" letter-spacing="0.3">SEARCH</text>
-            <text x="170" y="36" fill="#ffffff40" font-family="Poppins, sans-serif" font-weight="400" font-size="9" letter-spacing="0.3">MARKETING</text>
-          </svg>
-          <span class="footer-copy">{page.footer.copyright}</span>
-        </div>
-        <div class="footer-links">
-          {page.footer.links.map((link) => (
-            link.label && link.href && <a href={link.href}>{link.label}</a>
-          ))}
-        </div>
-      </div>
-    </div>
-  </footer>
+<style>
+  .ll-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .ll-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .ll-shell { width: var(--s26-shell); margin-inline: auto; }
 
-</body>
-</html>
+  /* Hero: breadcrumb, then a 696/606 split with a 48px gap (same as the other event pages). */
+  .ll-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .ll-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .ll-hero__grid { display: grid; align-items: start; gap: 1.5rem; margin-top: 1.375rem; min-width: 0; }
+  .ll-hero__copy { display: grid; justify-items: stretch; gap: 1.375rem; min-width: 0; }
+  .ll-hero__copy > * { max-width: 100%; }
+  .ll-hero__desc { margin: 0; max-width: 46rem; color: #4a4547; font-size: var(--s26-text-body); line-height: var(--s26-lh-body); text-wrap: pretty; }
+  .ll-hero__media { min-width: 0; width: 100%; }
+  .ll-hero h1 .accent { color: inherit; }
+
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; }
+  .hero-meta-item { display: flex; align-items: center; gap: 10px; }
+  .hero-meta-icon {
+    width: 40px; height: 40px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; background: #8dc63f; font-size: 18px; color: #fff;
+  }
+  /* White line icon on a brand-green chip. */
+  .hero-meta-icon svg, .topic-icon svg { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-meta-icon svg { width: 22px; height: 22px; }
+  .hero-meta-label { color: #4a4547; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-meta-value { color: #231f20; font-size: 0.9375rem; font-weight: 500; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 1.5rem; }
+  .hero-actions .btn svg { width: 16px; height: 16px; }
+
+  /* Hero panel: #EEF1EC card with white stat blocks. */
+  .hero-card { display: flex; flex-direction: column; justify-content: center; padding: 2rem; border-radius: 1rem; background: #eef1ec; }
+  .hero-card-title { margin-bottom: 1.25rem; text-wrap: balance; color: #231f20; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 900; font-stretch: 82%; font-variation-settings: 'wdth' 82; letter-spacing: 0.005em; line-height: 1.1; text-transform: uppercase; }
+  .hero-card-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .stat-block { padding: 1rem; border-radius: 0.75rem; background: #fff; }
+  .stat-number { margin-bottom: 4px; color: #231f20; font-family: var(--font-heading); font-size: 2rem; font-weight: 900; font-stretch: 82%; font-variation-settings: 'wdth' 82; line-height: 1; }
+  .stat-label { color: #4a4547; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero-card-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topic-chip { padding: 6px 14px; border-radius: 100px; background: #fff; color: #231f20; font-size: 0.8125rem; font-weight: 500; }
+
+  /* Sections */
+  .ll-section { padding-block: var(--s26-section); }
+  .ll-page .ll-head { display: grid; gap: 0.875rem; max-width: none; margin-bottom: 2.5rem; }
+  .ll-page .ll-head :is(p, h2) { margin: 0; }
+  .ll-keep { white-space: nowrap; }
+  .ll-eyebrow { color: #8dc63f; font-family: var(--font-body); font-size: var(--s26-text-eyebrow); font-weight: 600; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
+  .ll-page .ll-h2 { font-size: var(--s26-size-h2); line-height: 0.98; }
+  .ll-desc { max-width: 46rem; color: #4a4547; font-size: var(--s26-text-body); line-height: var(--s26-lh-body); text-wrap: pretty; }
+
+  /* Topic cards: white on the green band, icon chip inline with the heading. */
+  .topics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .topic-card { padding: 1.75rem; border: 1px solid #e3e6e1; border-radius: 1rem; background: #fff; }
+  .topic-card-head { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 0.875rem; }
+  .topic-icon { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #8dc63f; color: #fff; font-size: 0.75rem; font-weight: 700; }
+  .topic-icon svg { width: 24px; height: 24px; }
+  .topic-card-title { color: #231f20; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .topic-card-desc { color: #4a4547; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+  .topic-card-time { margin-top: 0.875rem; color: #231f20; font-size: 0.8125rem; font-weight: 600; }
+
+  /* Benefit cards: bordered white cards on the white band. */
+  .benefits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .benefit-card { display: flex; gap: 1.25rem; padding: 1.75rem; border: 1px solid #e3e6e1; border-radius: 1rem; background: #fff; }
+  .benefit-num { flex: none; color: #8dc63f; font-family: var(--font-heading); font-size: 2rem; font-weight: 900; font-stretch: 82%; font-variation-settings: 'wdth' 82; line-height: 1; }
+  .benefit-title { margin-bottom: 0.5rem; color: #231f20; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .benefit-desc { color: #4a4547; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+
+  /* Registration: the site's talk band (copy left, white form card right). */
+  .ll-register .home2-head { gap: 0.875rem; max-width: none; }
+  .ll-register .home2-head > * { margin: 0; }
+  .reg-desc { max-width: 46ch; }
+  .reg-perks { display: grid; gap: 0.75rem; margin-top: 0.625rem; }
+  .reg-perk { display: flex; align-items: center; gap: 0.75rem; color: #231f20; font-size: 0.9375rem; font-weight: 500; }
+  .reg-perk-check { flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #8dc63f; }
+  .reg-perk-check svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .form-select {
+    width: 100%; min-height: 3rem; padding: 0 2.5rem 0 0.875rem; border: 1px solid #c9cec4; border-radius: 0.625rem;
+    background-color: #fff; color: #4a4547; font: inherit; font-size: 0.9375rem; appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23231f20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  .btn-submit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 899px) {
+    .topics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .benefits-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 599px) {
+    .topics-grid { grid-template-columns: minmax(0, 1fr); }
+    .ll-hero h1 br { display: none; }
+    .hero-card { padding: 1.5rem 1.25rem; }
+    .hero-card-stat { gap: 0.625rem; }
+    .stat-block { padding: 0.75rem 0.5rem; }
+    .ll-form .home2-form__actions .btn { width: 100%; justify-content: center; }
+  }
+  @media (min-width: 900px) {
+    .ll-hero__grid { grid-template-columns: minmax(0, 696fr) minmax(0, 606fr); gap: 48px; }
+    .hero-card { min-height: 341px; }
+  }
+</style>

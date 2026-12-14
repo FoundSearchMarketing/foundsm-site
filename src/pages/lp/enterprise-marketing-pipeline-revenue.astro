@@ -436,4 +436,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     .emr-tabs__nav > [role='tablist'] { grid-column: 1; align-self: start; }
     .emr-tabs__panels { grid-column: 2; grid-row: 3; }
   }
+
+  /* Tablet (600-1023): the three-card rows ran three across with ~179px of text (Where / pipeline starts). 1440 and 375 are unchanged. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .emr-cards--three { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

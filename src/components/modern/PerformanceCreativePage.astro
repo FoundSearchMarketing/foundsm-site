@@ -786,6 +786,13 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     }
   }
 
+  @media (max-width: 767px) {
+    /* The photo sits above the 03/04 counter. 1.25rem left 20px; the stack gap is 24px. */
+    .pc-tabs__panel .progress-card__copy {
+      padding-top: 1.5rem;
+    }
+  }
+
   @media (max-width: 640px) {
     .pc-work {
       padding-block-start: 2rem;

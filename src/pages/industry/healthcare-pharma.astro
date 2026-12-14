@@ -121,7 +121,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/healthcare
             <li class="hc-constraint">
               <div class="hc-constraint__head">
                 {typeof card.icon === 'string' && card.icon && (
-                  <img src={card.icon} alt="" width="48" height="48" />
+                  <span class="hc-constraint__chip"><img src={card.icon} alt="" width="48" height="48" /></span>
                 )}
                 {card.title && (
                   <h3>
@@ -413,4 +413,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/healthcare
   .hero-art,
   [class$="hero__media"] { background: #fff; }
   [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+  .hc-constraint__head .hc-constraint__chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.7rem;
+    background: #8dc63f;
+  }
+  .hc-constraint__head .hc-constraint__chip img {
+    inline-size: 2rem;
+    block-size: 2rem;
+    max-inline-size: none;
+    margin: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
 </style>

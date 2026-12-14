@@ -1,18 +1,60 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import LandingSections from '../../components/LandingSections.astro';
-import { sanityClient, landingPageBySlugQuery } from '../../lib/sanity';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import CtaPanel from '../../components/modern/CtaPanel.astro';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { richHtml, richText } from '../../lib/fixedPageRender';
+import { homeV2Content } from '../../lib/homeV2Content';
+import '../../styles/homepage-v2.css';
 
-const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'events' });
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'events' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const grids = sections.filter((section: { _type?: string }) => section._type === 'cardGridBlock');
 
-const seoTitle = page?.seoTitle || page?.title || 'Events';
-const seoDescription = page?.seoDescription || '';
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const statement = sections.find((section: { _type?: string }) => section._type === 'statementBandBlock');
+const upcoming = grids[0];
+const past = grids[1];
+const learning = grids[2];
+const closing = sections.find((section: { _type?: string }) => section._type === 'modernCtaBlock');
+
+const heroTitle = hero?.title || '';
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const statementLead = statement?.lead || '';
+const statementBody = richHtml(statement?.body);
+
+const upcomingTitle = upcoming?.title || '';
+const upcomingSubtitle = upcoming?.subtitle || '';
+const upcomingCards = Array.isArray(upcoming?.cards) ? upcoming.cards : [];
+
+const pastTitle = past?.title || '';
+const pastSubtitle = past?.subtitle || '';
+const pastCards = Array.isArray(past?.cards) ? past.cards : [];
+
+const learningTitle = learning?.title || '';
+const learningSubtitle = learning?.subtitle || '';
+const learningCards = Array.isArray(learning?.cards) ? learning.cards : [];
+
+const closingTitle = closing?.title || '';
+const closingText = richText(closing?.body).trim();
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = homeV2Content.talk;
+
+const title = page?.seoTitle || 'Events | Found Search Marketing';
+const description = page?.seoDescription || '';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
 ---
 
 <BaseLayout
-  title={seoTitle}
-  description={seoDescription}
-  canonical={page?.canonicalUrl || 'https://foundsm.com/events/'}
+  title={title}
+  description={description}
+  canonical={canonical}
   ogTitle={page?.ogTitle}
   ogDescription={page?.ogDescription}
   ogImage={page?.ogImage}
@@ -24,6 +66,187 @@ const seoDescription = page?.seoDescription || '';
   schemaJson={page?.schemaJson}
   hideNavigation={page?.hideNavigation}
   hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
 >
-  <LandingSections sections={page?.sections} path="/events/" />
+  <div class="ev-page">
+    <section class="ev-hero s26-band s26-band--white" aria-labelledby="ev-hero-title">
+      <div class="ev-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['ev-hero__grid', { 'ev-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="ev-hero__copy">
+            <h1 id="ev-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="ev-hero__text" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="ev-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {statementLead && (
+      <section class="ev-statement s26-band s26-band--mint" aria-labelledby="ev-statement-title">
+        <div class="ev-shell ev-statement__grid">
+          <h2 id="ev-statement-title">{statementLead}</h2>
+          {statementBody && <div class="ev-copy" set:html={statementBody} />}
+        </div>
+      </section>
+    )}
+
+    {upcomingTitle && (
+      <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-upcoming-title">
+        <div class="ev-shell">
+          <h2 id="ev-upcoming-title">{upcomingTitle}</h2>
+          {upcomingSubtitle && <p class="ev-sub">{upcomingSubtitle}</p>}
+          <ul class="ev-cards ev-cards--upcoming">
+            {upcomingCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
+              <li>
+                {card.meta && <p class="ev-meta">{card.meta}</p>}
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="ev-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="ev-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {pastTitle && (
+      <section class="ev-list s26-band s26-band--ink" aria-labelledby="ev-past-title">
+        <div class="ev-shell">
+          <h2 id="ev-past-title">{pastTitle}</h2>
+          {pastSubtitle && <p class="ev-sub">{pastSubtitle}</p>}
+          <ul class="ev-cards ev-cards--past">
+            {pastCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
+              <li>
+                {card.meta && <p class="ev-meta">{card.meta}</p>}
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="ev-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="ev-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {learningTitle && (
+      <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-learning-title">
+        <div class="ev-shell">
+          <h2 id="ev-learning-title">{learningTitle}</h2>
+          {learningSubtitle && <p class="ev-sub">{learningSubtitle}</p>}
+          <ul class="ev-cards ev-cards--learning">
+            {learningCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
+              <li>
+                {card.meta && <p class="ev-meta">{card.meta}</p>}
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="ev-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="ev-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {closingTitle && (
+      <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .ev-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .ev-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .ev-shell { width: var(--s26-shell); margin-inline: auto; }
+  .ev-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .ev-hero__grid { margin-top: 1.375rem; }
+  .ev-hero__grid,
+  .ev-hero__copy,
+  .ev-statement__grid {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .ev-hero__copy { gap: 1.375rem; }
+  .ev-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .ev-copy :global(p),
+  .ev-lead,
+  .ev-sub,
+  .ev-meta { margin: 0; }
+  .ev-copy :global(p + p) { margin-top: 0.875rem; }
+  .ev-hero__text,
+  .ev-statement .ev-copy,
+  .ev-sub { max-width: 46rem; color: #4a4547; }
+  .ev-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
+  .ev-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ev-statement,
+  .ev-list { padding-block: var(--s26-section); }
+  .ev-list h2 { margin-bottom: 0.75rem; }
+  .ev-sub { margin-bottom: 1.75rem; }
+  .ev-cards {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ev-cards li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+    color: #231f20;
+  }
+  .ev-meta {
+    color: #231f20;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .ev-lead { font-weight: 700; }
+  .ev-page :global(.s26-band--ink) .ev-sub { color: rgba(255, 255, 255, 0.78); }
+
+  @media (max-width: 899px) {
+    .ev-hero__grid--split { gap: 1.5rem; }
+  }
+
+  @media (min-width: 700px) {
+    .ev-cards--upcoming { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ev-cards--past,
+    .ev-cards--learning { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .ev-hero__grid--split,
+    .ev-statement__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .ev-hero__media { aspect-ratio: 606 / 341; }
+  }
+</style>

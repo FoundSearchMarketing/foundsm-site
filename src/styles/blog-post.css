@@ -816,3 +816,18 @@ body.blog-post-page.site-2026 .blog-post__stale-notice {
     min-inline-size: 0 !important;
   }
 }
+
+/* Tablet (600-1279): a few post headings open with a line break from the CMS,
+   which stops text-wrap: balance from evening the lines, so words like
+   "Strategy" and "Future." sat alone. Hide that leading break and keep its
+   empty line as top padding, so spacing is unchanged. 1440 and 375 untouched. */
+@media (min-width: 600px) and (max-width: 1279px) {
+  .article-content :is(h2, h3, h4) > br:first-child,
+  .article-content :is(h2, h3, h4) > :is(strong, b, em, span):first-child > br:first-child {
+    display: none;
+  }
+
+  .article-content :is(h2, h3, h4):has(> br:first-child, > :is(strong, b, em, span):first-child > br:first-child) {
+    padding-top: 1lh;
+  }
+}

@@ -233,4 +233,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/cus
     }
     .bld-hero__media { aspect-ratio: 606 / 341; }
   }
+
+  /* Tablet (700-1099): three build cards across were too narrow for the long
+     uppercase titles ("Content intelligence", "Forecast engineering"), so the
+     card content ran past the card edge and was cut off. Two across, and the
+     card's inner column may shrink to the card. 1440 and 375 are unchanged. */
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .bld-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bld-cards li { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

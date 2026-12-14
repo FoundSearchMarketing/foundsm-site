@@ -329,7 +329,7 @@ const firstPartyBullets = [
           <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
           <div class="wp-first-party-hero__intro">
             <p>AI has permanently rewritten the rules of digital advertising. With Google, Meta, and other major ad platforms shifting to black-box, machine-learning systems, marketers can no longer rely on manual optimization, pixel-based tracking, or surface-level conversion events. The brands that win in this new landscape will be the ones that control and activate their own first-party data.</p>
-            <p>This white paper is your blueprint for doing exactly that.</p>
+            <p><strong><em>This white paper is your blueprint for doing exactly that.</em></strong></p>
             <p>In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
           </div>
         </div>
@@ -1206,7 +1206,28 @@ const firstPartyBullets = [
     max-inline-size: none;
     color: #231f20;
     text-align: start;
-    text-wrap: wrap;
+    text-wrap: balance;
+  }
+
+  /* Keep the trail on one line; a long current-page label gives way with an ellipsis. */
+  .wp-first-party-hero :global(.hero-crumbs ol) {
+    flex-wrap: nowrap;
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs li) {
+    flex: 0 0 auto;
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs li:last-child) {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs li:last-child [aria-current='page']) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .wp-first-party-hero__intro {
@@ -1321,8 +1342,8 @@ const firstPartyBullets = [
     padding: 0.9rem 1.75rem !important;
     border: 0 !important;
     border-radius: var(--radius-pill) !important;
-    background: var(--color-dark) !important;
-    color: #ffffff !important;
+    background: #8dc63f !important;
+    color: #231f20 !important;
     font-family: var(--font-body) !important;
     font-size: var(--text-btn) !important;
     font-weight: 500 !important;
@@ -1331,7 +1352,7 @@ const firstPartyBullets = [
   }
 
   #wp-download-card :global(._form_6 ._submit:hover) {
-    background: #333333 !important;
+    background: #7db334 !important;
   }
 
   #wp-download-card :global(._form_6 ._form-thank-you) {

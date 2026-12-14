@@ -35,8 +35,6 @@ export interface BlogPost {
   excerpt: string;
   /** Article-specific CTA button label shown on insights cards (without the arrow). */
   ctaLabel: string;
-  /** Button text stored on the Sanity post. Empty when the editor left Card Button Label blank. */
-  sourceCtaLabel: string;
   publishedAt: string;
   modifiedAt?: string;
   lastReviewed?: string;
@@ -332,7 +330,6 @@ function mapSanityPost(post: SanityBlogPost, slugs: Set<string>, quoteAuthors: Q
     excerpt: post.excerpt || post.seoDescription || '',
     // Raw editorial value; the final per-article label is resolved in attachCtaLabels.
     ctaLabel: post.ctaLabel || '',
-    sourceCtaLabel: typeof post.ctaLabel === 'string' ? post.ctaLabel.trim() : '',
     publishedAt,
     modifiedAt: lastReviewed || publishedAt,
     lastReviewed,

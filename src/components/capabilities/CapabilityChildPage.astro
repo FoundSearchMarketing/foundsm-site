@@ -1,4 +1,5 @@
 ---
+import { cardIconSrc } from '../../lib/cardIconWeight';
 import { tieLastWords, tieLastWordsHtml } from '../../lib/noOrphans';
 /*
   Shared capabilities child template. Paid Search is the only page that
@@ -239,7 +240,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
                 <li class="capability-child__leak">
                   <div class="capability-child__leak-top">
                     {card.icon && (
-                      <span class="capability-child__leak-chip"><img class="capability-child__leak-icon" src={card.icon} alt="" decoding="async" /></span>
+                      <span class="capability-child__leak-chip"><img class="capability-child__leak-icon" src={cardIconSrc(card.icon)} alt="" decoding="async" /></span>
                     )}
                     <h3>{card.title}</h3>
                   </div>

@@ -40,6 +40,16 @@ const seoDescription = page?.seoDescription || '';
 </BaseLayout>
 
 <style>
+  :global(main .s26-band:has(#what-that-looks-like-on-an-account-heading)) {
+    background-color: #eef1ec !important;
+    background-image: none !important;
+    color: #231f20;
+  }
+
+  :global(main .s26-band:has(#what-that-looks-like-on-an-account-heading) .card-grid-section__header :is(h2, p)) {
+    color: #231f20 !important;
+  }
+
   :global(main .modern-hero__media) {
     background: #fff;
   }

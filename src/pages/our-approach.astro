@@ -748,6 +748,13 @@ const schema = {
       object-fit: cover;
     }
 
+    /* Compact callout: the statement heading uses the whole copy column up to
+       the button, so it sets in three lines and the strip stays about 162px
+       tall. This callout has no body text, so the 64rem cap is not needed. */
+    .approach-page :global(.modern-cta--compact .modern-cta__copy) {
+      max-inline-size: none;
+    }
+
     /* Field + street-map artwork come from .dark-band in global.css. */
     .approach-callout {
       isolation: isolate;

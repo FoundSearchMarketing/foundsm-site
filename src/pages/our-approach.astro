@@ -1172,6 +1172,16 @@ const schema = {
       }
     }
 
+    /* Tablet: the long callout heading ran to seven lines at 768, past where
+       balance works, and left "about." alone. A slightly smaller size there
+       keeps it to five even lines. 1440 and 375 are unchanged. */
+    @media (min-width: 600px) and (max-width: 1023px) {
+      :global(body.site-2026 main .approach-page .modern-cta--compact .modern-cta__copy h2),
+      :global(body.site-2026 main.approach-page .modern-cta--compact .modern-cta__copy h2) {
+        font-size: 1.75rem !important;
+      }
+    }
+
     @media (max-width: 640px) {
       .approach-hero__media,
       .approach-intro__media,

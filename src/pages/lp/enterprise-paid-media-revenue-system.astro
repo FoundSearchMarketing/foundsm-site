@@ -5,10 +5,16 @@ import MediaAsset from '../../components/MediaAsset.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
-import { richHtml, richText } from '../../lib/fixedPageRender';
+import { richHtml as renderRich, richText } from '../../lib/fixedPageRender';
+import { tieLastWords, tieLastWordsHtml } from '../../lib/noOrphans';
 import { homeV2Content } from '../../lib/homeV2Content';
 import '../../styles/homepage-v2.css';
 import '../../styles/progress-card.css';
+
+/* No lone last words: body copy holds its last two words together; card titles a shorter pair. */
+const richHtml = (value: unknown) => tieLastWordsHtml(renderRich(value as any), 28);
+const tie = (value?: string) => tieLastWords(value || '', 28);
+const tieTitle = (value?: string) => tieLastWords(value || '', 22);
 
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'enterprise-paid-media-revenue-system' }).catch(() => null);
 const sections = Array.isArray(page?.sections) ? page.sections : [];
@@ -42,15 +48,15 @@ const tabsSubtitle = tabsBlock?.subtitle || '';
 const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
 
 /* Existing wide illustrations from /public/images/heroes/wide. Decorative, so alt stays empty. */
-const heroArt = '/images/heroes/wide/ai-automation.webp';
-const splitArt = '/images/heroes/wide/audience-modeling.webp';
+const heroArt = '/images/heroes/wide-v2/ai-automation.webp';
+const splitArt = '/images/heroes/wide-v2/audience-modeling.webp';
 /* Tab art follows the tab topic so reordered or renamed tabs keep a fitting image. */
 const tabArt = (title = '') => {
   const t = title.toLowerCase();
-  if (t.includes('creative')) return '/images/heroes/wide/ad-creative.webp';
-  if (t.includes('attribution') || t.includes('analytics')) return '/images/heroes/wide/attribution.webp';
-  if (t.includes('first-party') || t.includes('data')) return '/images/heroes/wide/first-party-data.webp';
-  return '/images/heroes/wide/results.webp';
+  if (t.includes('creative')) return '/images/heroes/wide-v2/ad-creative.webp';
+  if (t.includes('attribution') || t.includes('analytics')) return '/images/heroes/wide-v2/attribution.webp';
+  if (t.includes('first-party') || t.includes('data')) return '/images/heroes/wide-v2/first-party-data.webp';
+  return '/images/heroes/wide-v2/results.webp';
 };
 
 const answersTitle = answers?.title || '';
@@ -136,7 +142,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
           <div class="ers-tabs__layout" data-ers-tabs>
             <div class="ers-tabs__nav">
               <h2 id="ers-tabs-title">{tabsTitle}</h2>
-              {tabsSubtitle && <p class="ers-sub">{tabsSubtitle}</p>}
+              {tabsSubtitle && <p class="ers-sub">{tie(tabsSubtitle)}</p>}
               <div role="tablist" aria-label={tabsTitle}>
                 {tabs.map((tab: { title: string }, index: number) => {
                   const selected = index === 0;
@@ -171,7 +177,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
                     <div class="progress-card">
                       <div class="progress-card__copy">
                         <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
-                        <h3>{tab.title}</h3>
+                        <h3>{tieTitle(tab.title)}</h3>
                         {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
                       </div>
                       <div class="progress-card__media ers-tabs__media">
@@ -191,12 +197,12 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
       <section class="ers-list s26-band s26-band--white" aria-labelledby="ers-answers-title">
         <div class="ers-shell">
           <h2 id="ers-answers-title">{answersTitle}</h2>
-          {answersSubtitle && <p class="ers-sub">{answersSubtitle}</p>}
+          {answersSubtitle && <p class="ers-sub">{tie(answersSubtitle)}</p>}
           <ul class="ers-cards ers-cards--three">
             {answerCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
               <li>
-                {card.title && <h3>{card.title}</h3>}
-                {card.lead && <p class="ers-lead">{card.lead}</p>}
+                {card.title && <h3>{tieTitle(card.title)}</h3>}
+                {card.lead && <p class="ers-lead">{tie(card.lead)}</p>}
                 {richHtml(card.body) && <div class="ers-copy" set:html={richHtml(card.body)} />}
               </li>
             ))}
@@ -209,12 +215,12 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
       <section class="ers-list s26-band s26-band--mint" aria-labelledby="ers-practice-title">
         <div class="ers-shell">
           <h2 id="ers-practice-title">{practiceTitle}</h2>
-          {practiceSubtitle && <p class="ers-sub">{practiceSubtitle}</p>}
+          {practiceSubtitle && <p class="ers-sub">{tie(practiceSubtitle)}</p>}
           <ul class="ers-cards ers-cards--four">
             {practiceCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
               <li>
-                {card.title && <h3>{card.title}</h3>}
-                {card.lead && <p class="ers-lead">{card.lead}</p>}
+                {card.title && <h3>{tieTitle(card.title)}</h3>}
+                {card.lead && <p class="ers-lead">{tie(card.lead)}</p>}
                 {richHtml(card.body) && <div class="ers-copy" set:html={richHtml(card.body)} />}
               </li>
             ))}
@@ -292,6 +298,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
 <style>
   .ers-page { overflow-x: clip; background: #fff; color: #231f20; }
   .ers-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  /* No lone last words: body copy everywhere on the page, the shared callout and form included. */
+  .ers-page :global(:is(p, li, .progress-card__body, .modern-cta__body)) { text-wrap: pretty; }
+  .ers-page :global(:is(h1, h2, h3)) { text-wrap: balance; }
   .ers-shell { width: var(--s26-shell); margin-inline: auto; }
   .ers-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .ers-hero__copy,
@@ -415,8 +424,16 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     }
     .ers-tabs__layout {
       grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
-      gap: 4rem;
+      column-gap: 4rem;
+      row-gap: 0;
       align-items: start;
     }
+    /* The heading and intro run across the top so the title never stacks a lone word. */
+    .ers-tabs__nav { display: contents; }
+    .ers-tabs__nav > :is(h2, .ers-sub) { grid-column: 1 / -1; max-width: 56rem; }
+    .ers-tabs__nav > h2 { margin-bottom: 0.875rem; }
+    .ers-tabs__nav > .ers-sub { margin-bottom: 2.5rem; }
+    .ers-tabs__nav > [role='tablist'] { grid-column: 1; align-self: start; }
+    .ers-tabs__panels { grid-column: 2; grid-row: 3; }
   }
 </style>

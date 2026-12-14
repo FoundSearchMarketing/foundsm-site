@@ -1732,3 +1732,31 @@ a:hover > .home2-more {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------ tablet (600-1279) */
+
+/* Between phone and desktop the four practice cards and the three Deployment
+   tiles got too narrow: two-word titles split one word per line and tile copy
+   ran three words a line. The dark panel's button also wrapped over the orbit.
+   1440 and 375 keep their layouts; these rules only apply in between. */
+@media (min-width: 600px) and (max-width: 1279px) {
+  .home2-engage h2,
+  .home2-team h2 {
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home2-practices__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home2-engage__tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .home2-engage__inner,
+  .home2-team__inner {
+    grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
+  }
+}

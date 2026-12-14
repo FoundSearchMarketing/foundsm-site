@@ -45,6 +45,11 @@ const seoDescription = page?.seoDescription || '';
 </BaseLayout>
 
 <style>
+  /* The compact callout carries its own 24px padding and 162px height; the band around it adds none. */
+  :global(body main .s26-band:has(> .modern-cta.s26-callout)) {
+    padding-block: 0 !important;
+  }
+
   :global(main .s26-band:has(#what-that-looks-like-on-an-account-heading)) {
     background-color: #eef1ec !important;
     background-image: none !important;

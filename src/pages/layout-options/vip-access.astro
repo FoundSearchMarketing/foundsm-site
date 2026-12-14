@@ -26,6 +26,8 @@ const headingLines = vip.headingLines || [];
 const bodyHtml = richHtml(vip.body);
 const ctaLines = vip.ctaHeadingLines || [];
 const cta = vip.cta?.label && vip.cta?.href ? vip.cta : undefined;
+// Keep the last two words of a short label together so no word sits alone on the last line (text unchanged).
+const tailSplit = (text = '') => { const w = String(text).split(' '); return w.length > 2 ? [w.slice(0, -2).join(' ') + ' ', w.slice(-2).join(' ')] : ['', String(text)]; };
 const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
 ---
 
@@ -57,7 +59,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
               <details class="vipA__card" open data-vip-a>
                 <summary>
                   {item.media && <span class="vip-logo"><img src={item.media.src} alt={item.media.alt || item.label} width="56" height="56" loading="lazy" decoding="async" /></span>}
-                  <h3>{item.title}</h3>
+                  <h3>{tailSplit(item.title)[0]}<span class="keep-tail">{tailSplit(item.title)[1]}</span></h3>
                   <span class="vip-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="vip-item-body" set:html={item.bodyHtml} />
@@ -97,7 +99,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
               <details class="vipB__item" name="vip-b" open={index === 0}>
                 <summary>
                   {item.media && <span class="vip-logo"><img src={item.media.src} alt={item.media.alt || item.label} width="48" height="48" loading="lazy" decoding="async" /></span>}
-                  <h3>{item.title}</h3>
+                  <h3>{tailSplit(item.title)[0]}<span class="keep-tail">{tailSplit(item.title)[1]}</span></h3>
                   <span class="vip-toggle" aria-hidden="true"></span>
                 </summary>
                 <div class="vip-item-body" set:html={item.bodyHtml} />
@@ -132,7 +134,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
                 tabindex={index === 0 ? '0' : '-1'}
               >
                 {item.media && <span class="vip-logo"><img src={item.media.src} alt="" width="56" height="56" loading="lazy" decoding="async" /></span>}
-                <span class="vipC__tab-label">{item.label}</span>
+                <span class="vipC__tab-label">{tailSplit(item.label)[0]}<span class="keep-tail">{tailSplit(item.label)[1]}</span></span>
               </button>
             ))}
           </div>
@@ -141,7 +143,7 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
               {items.map((item, index) => (
                 <section class="vipC__panel" id={'vip-c-panel-' + (index + 1)} role="tabpanel" aria-labelledby={'vip-c-tab-' + (index + 1)} hidden={index !== 0}>
                   <span class="vipC__count">{count(index)}</span>
-                  <h3>{item.title}</h3>
+                  <h3>{tailSplit(item.title)[0]}<span class="keep-tail">{tailSplit(item.title)[1]}</span></h3>
                   <div class="vip-item-body" set:html={item.bodyHtml} />
                 </section>
               ))}
@@ -202,6 +204,10 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
 </script>
 
 <style>
+  .keep-tail {
+    white-space: nowrap;
+  }
+
   .vip-shell {
     width: var(--s26-shell);
     margin-inline: auto;
@@ -267,6 +273,11 @@ const count = (index: number) => String(index + 1).padStart(2, '0') + ' / ' + St
   .vip-item-body {
     font-size: var(--s26-text-small);
     line-height: var(--s26-lh-small);
+  }
+
+  .vip-options .vip-root h3,
+  .vipC__tab-label {
+    text-wrap: pretty;
   }
 
   .vip-options .vip-root h3 {

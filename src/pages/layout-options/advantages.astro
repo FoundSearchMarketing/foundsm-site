@@ -26,6 +26,9 @@ const eyebrow = page.advantages.eyebrow;
 const heading = page.advantages.heading;
 const introHtml = richHtml(page.advantages.body);
 const options = ['a', 'b', 'c'];
+// Keep the last two words of a short label together so no word sits alone on the last line (text unchanged).
+const tailSplit = (text = '') => { const w = String(text).split(' '); return w.length > 2 ? [w.slice(0, -2).join(' ') + ' ', w.slice(-2).join(' ')] : ['', String(text)]; };
+
 ---
 
 <BaseLayout
@@ -53,7 +56,7 @@ const options = ['a', 'b', 'c'];
             <div class="lo-head">
               <div class="lo-head__title">
                 {eyebrow && <p class="lo-eyebrow">{eyebrow}</p>}
-                <h2 id={`lo-heading-${option}`}>{heading}</h2>
+                <h2 id={`lo-heading-${option}`}>{tailSplit(heading)[0]}<span class="keep-tail">{tailSplit(heading)[1]}</span></h2>
               </div>
               {introHtml && <div class="lo-intro" set:html={introHtml} />}
             </div>
@@ -207,6 +210,7 @@ const options = ['a', 'b', 'c'];
 </script>
 
 <style>
+  .keep-tail { white-space: nowrap; }
   .lo-page { background: #fff; color: #231f20; overflow-x: clip; }
   .lo-shell { width: var(--s26-shell); margin-inline: auto; }
 
@@ -235,8 +239,10 @@ const options = ['a', 'b', 'c'];
     gap: 1rem;
     margin-bottom: 2rem;
   }
-  .lo-head__title { display: grid; gap: 14px; justify-items: start; }
-  .lo-head h2 { margin: 0; text-align: start; }
+  .lo-head__title { display: grid; gap: 0; justify-items: start; }
+  /* Global eyebrow styles add their own margin; pin the gap to exactly 14px. */
+  .lo-head__title > .lo-eyebrow { margin: 0 0 14px !important; }
+  .lo-head h2 { margin: 0; text-align: start; text-wrap: pretty; }
   .lo-eyebrow {
     margin: 0;
     color: #8dc63f;
@@ -294,7 +300,8 @@ const options = ['a', 'b', 'c'];
     border: 1px solid #e3e6e1;
     border-radius: 0.875rem;
     background: #fff;
-    color: rgba(141, 198, 63, 0.45);
+    /* Inactive tiles: #231F20 at 70% on white is about 5.6:1 (60% is only about 4.2:1). */
+    color: rgba(35, 31, 32, 0.7);
     font: inherit;
     font-weight: 700;
     line-height: 1.3;

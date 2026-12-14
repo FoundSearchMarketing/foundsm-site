@@ -215,3 +215,135 @@ html:has(body.site-2026) {
     margin-block-end: calc(-1 * (1.7rem + 1.375rem));
   }
 }
+
+
+/* Inner hero rhythm (shared). Breadcrumb top sits one band padding below the
+   header (189 at 1440, 118 at 375) and the H1 top 50px below the breadcrumb
+   top (239 / 167): the 1.7rem crumb line plus one 1.375rem gap. Grid copy
+   columns that already gap their children get the gap back out of the crumb
+   margin so the two never stack. */
+body.site-2026 main .ai-hero:has(.hero-crumbs) {
+  padding-block-start: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+body.site-2026 main :is(.approach-hero__copy, .modern-hero--split .modern-hero__copy):has(> .hero-crumbs:first-child) {
+  padding-block-start: 0 !important;
+}
+
+body.site-2026 main :is(.approach-hero__copy, .ai-hero__copy, .di-hero__copy, .da-hero__copy, .pc-hero__copy) > .hero-crumbs:first-child {
+  margin-block-end: calc(1.375rem - 1.5rem) !important;
+}
+
+
+@media (max-width: 899px) {
+  body.site-2026 main .resource-hero__inner:has(> .resource-hero__copy > .hero-crumbs:first-child) {
+    padding-block-start: 0;
+  }
+
+  /* A long page title kept the trail to two lines and pushed the H1 down.
+     The trail stays on one line; the current page (the H1 right below)
+     trims with an ellipsis. */
+  body.site-2026 main .webinar-hero .hero-crumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs li {
+    flex: none;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs li:last-child {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs [aria-current='page'] {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Inner hero media frames are white. */
+body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
+  background: #fff;
+}
+
+@media (min-width: 900px) {
+  body.site-2026 main .approach-hero__grid:has(> .approach-hero__media) {
+    grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+    column-gap: 48px;
+  }
+
+  /* With the H1 50px below the breadcrumb, every hero's media drops the
+     same crumb line plus gap. */
+  body.site-2026 main :is(.approach-hero__grid, .ai-hero__inner, .di-hero__inner, .da-hero__inner, .pc-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'],
+  body.site-2026 main .modern-hero--split .modern-hero__inner:has(> .modern-hero__copy > .hero-crumbs:first-child) > .modern-hero__media:not(.modern-hero__media--fixed):not(.modern-hero__media--circle) {
+    margin-block-start: calc(1.7rem + 1.375rem) !important;
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem)) !important;
+  }
+
+  /* The copy column sets the hero height. The frame starts level with the
+     H1 and stops at the copy's last line, up to its full 16:9 size, so it
+     no longer hangs below the copy. */
+  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child):has(> [class$='__media']) {
+    container-type: inline-size;
+    align-items: stretch;
+  }
+
+  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__copy'] {
+    align-self: start;
+  }
+
+  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] {
+    --hero-media-full: calc((100cqi - 48px) * 606 / 1302 * 9 / 16);
+    contain: size;
+    align-self: stretch;
+    aspect-ratio: auto !important;
+    block-size: auto !important;
+    min-block-size: calc(var(--hero-media-full) * 0.85) !important;
+    max-block-size: var(--hero-media-full) !important;
+    margin-block: calc(1.7rem + 1.375rem) 0 !important;
+  }
+
+  body.site-2026 main :is(.about-hero__grid, .approach-hero__grid, .ai-hero__inner):has(> [class$='__copy'] > .hero-crumbs:first-child) > [class$='__media'] .media-asset {
+    inline-size: 100%;
+    block-size: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 900px) {
+  body.site-2026 main .modern-hero--split .modern-hero__copy > .hero-crumbs:first-child {
+    margin-block-end: calc(1.375rem - 1.35rem) !important;
+  }
+}
+
+@media (max-width: 899px) {
+  /* The data hub copy gaps 1.25rem on mobile. */
+  body.site-2026 main .di-hero__copy > .hero-crumbs:first-child {
+    margin-block-end: calc(1.375rem - 1.25rem) !important;
+  }
+
+  /* The data activation hub copy gaps 1rem on mobile. */
+  body.site-2026 main .da-hero__copy > .hero-crumbs:first-child {
+    margin-block-end: calc(1.375rem - 1rem) !important;
+  }
+
+  body.site-2026 main .webinar-hero__copy {
+    min-inline-size: 0;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs {
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Mobile split heroes; the meetup hero keeps its own crumb spacing. */
+  body.site-2026 main .modern-hero--split .modern-hero__copy:not(.meetup-hero .modern-hero__copy) > .hero-crumbs:first-child {
+    margin-block-end: calc(1.375rem - 1.35rem) !important;
+  }
+}

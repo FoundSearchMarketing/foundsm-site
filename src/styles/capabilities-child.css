@@ -681,3 +681,22 @@ body.site-2026 main .capability-child__band-lead {
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
+
+/* Tablet (601-899): the "What we run" grid kept three or four columns, so card
+   titles ran one or two words a line ("Testing that / survives / contact with /
+   the account" at 768). Two columns in that range, with the divider moved to
+   match. 1440 and 375 are unchanged. */
+@media (min-width: 601px) and (max-width: 899px) {
+  .wA {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wA li,
+  .wA li.wA__row-start {
+    border-left: 1px solid #d3d8cf;
+  }
+
+  .wA li:nth-child(2n + 1) {
+    border-left: 0;
+  }
+}

@@ -436,4 +436,20 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     .ers-tabs__nav > [role='tablist'] { grid-column: 1; align-self: start; }
     .ers-tabs__panels { grid-column: 2; grid-row: 3; }
   }
+
+  /* Tablet (900-1199): with the tab list beside the panel, the tab card split
+     into a ~200px copy column and a 14-20rem image, so the heading and body
+     ran under the image and were cut off. The card stacks (copy, then image)
+     in that range. 1440 and 375 are unchanged. */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .ers-tabs .progress-card { grid-template-columns: minmax(0, 1fr); }
+    .ers-tabs .progress-card__media { aspect-ratio: 16 / 9; min-height: 0; }
+  }
+
+  /* Tablet (600-1023): the three-card rows ran three across and the card text
+     was wider than the cards, so the third card ran past the screen edge at
+     768. The three cards stack full width in that range. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .ers-cards--three { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

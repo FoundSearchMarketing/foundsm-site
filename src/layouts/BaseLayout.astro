@@ -48,7 +48,7 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
 const skip2026Type = path === '/'
   || path === '/ai/'
   || path === '/capabilities/'
-  || path.startsWith('/insights/authors/')
+  || /^\/insights\/authors\/.+/.test(path)
   || path.startsWith('/sanity-page-builder-demo/')
   || path.startsWith('/events/lunch-and-learn/');
 const resolvedBodyClass = [bodyClass, skip2026Type ? '' : 'site-2026'].filter(Boolean).join(' ');

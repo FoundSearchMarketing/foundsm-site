@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { capabilityDetailPageQuery, sanityClient } from '../../lib/sanity';
+import { defaultCapabilityDetailPages, mergeCapabilityDetailPageData } from '../../lib/fixedPageData';
+import { cardsFor, richHtml } from '../../lib/fixedPageRender';
+import '../../styles/progress-card.css';
+
+const sanityPage = await sanityClient.fetch(capabilityDetailPageQuery, { id: 'capabilityDataIntelligencePage' }).catch(() => null);
+const page = mergeCapabilityDetailPageData(defaultCapabilityDetailPages.dataIntelligence, sanityPage);
+const cards = cardsFor(page.primaryCards?.cards);
+const heading = page.primaryCards?.title || '';
+const subtitle = page.primaryCards?.subtitle || '';
+---
+
+<BaseLayout
+  title="Your Data layout options"
+  description="Internal layout options for the Your Data section."
+  canonical="https://staging.foundsm.com/mockups/your-data-layouts/"
+  robots="noindex, nofollow"
+>
+  <main class="mock-page">
+    <p class="mock-note">Internal mockups. Not linked from the site.</p>
+
+    <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-a">
+      <div class="mock-shell">
+        <p class="mock-label" id="mock-a">A</p>
+        <h2>{heading}</h2>
+        {subtitle && <p class="mock-sub">{subtitle}</p>}
+        <div class="mock-cards">
+          {cards.map((card) => (
+            <article class="mock-card">
+              <div class="mock-card__head">
+                {card.icon && <img src={card.icon} alt={`${card.title} icon`} width="48" height="48" />}
+                <h3>{card.title}</h3>
+              </div>
+              <div set:html={card.bodyHtml || richHtml([])} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-b">
+      <div class="mock-shell">
+        <p class="mock-label" id="mock-b">B</p>
+        <h2>{heading}</h2>
+        {subtitle && <p class="mock-sub">{subtitle}</p>}
+        <div class="mock-list">
+          {cards.map((card) => (
+            <article class="mock-row">
+              {card.icon && <img src={card.icon} alt={`${card.title} icon`} width="48" height="48" />}
+              <div>
+                <h3>{card.title}</h3>
+                <div set:html={card.bodyHtml || richHtml([])} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-c" data-mock-tabs>
+      <div class="mock-shell">
+        <p class="mock-label" id="mock-c">C</p>
+        <h2>{heading}</h2>
+        {subtitle && <p class="mock-sub">{subtitle}</p>}
+        <div class="mock-tabs">
+          <div class="mock-tabs__nav" role="tablist">
+            {cards.map((card, index) => (
+              <button type="button" class:list={['mock-tabs__tab', { 'is-active': index === 0 }]} role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`mock-panel-${index}`}>
+                <span class="mock-tabs__bar" aria-hidden="true"></span>
+                <span>{card.title}</span>
+              </button>
+            ))}
+          </div>
+          <div>
+            {cards.map((card, index) => (
+              <article class="mock-tabs__panel" id={`mock-panel-${index}`} role="tabpanel" hidden={index !== 0}>
+                <div class="progress-card">
+                  <div class="progress-card__copy">
+                    <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}</span>
+                    <h3>{card.title}</h3>
+                    <div class="progress-card__body" set:html={card.bodyHtml || richHtml([])} />
+                  </div>
+                  {card.icon && (
+                    <div class="progress-card__media progress-card--icon">
+                      <img src={card.icon} alt={`${card.title} icon`} width="48" height="48" />
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('[data-mock-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item, itemIndex) => {
+          const active = itemIndex === index;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+          panels[itemIndex].hidden = !active;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .mock-page { background: #fff; }
+  .mock-shell { width: var(--s26-shell); margin-inline: auto; padding-block: 3rem; }
+  .mock-note, .mock-label { color: #8dc63f; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .mock-sub { margin-top: 0.5rem; }
+  .mock-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .mock-card, .mock-row { min-width: 0; }
+  .mock-card { padding: 1.25rem; border: 1px solid rgba(141, 198, 63, 0.7); border-radius: 1rem; background: #fff; }
+  .mock-card__head, .mock-row { display: flex; align-items: center; gap: 0.75rem; }
+  .mock-card img, .mock-row img, .progress-card--icon img { width: 2.75rem; height: 2.75rem; padding: 0.45rem; box-sizing: border-box; object-fit: contain; background: #8dc63f; border-radius: 0.7rem; }
+  .mock-card h3, .mock-row h3 { margin: 0; }
+  .mock-card p, .mock-row p { margin: 0.75rem 0 0; }
+  .mock-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.5rem; }
+  .mock-row { align-items: flex-start; }
+  .mock-tabs { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; align-items: start; }
+  .mock-tabs__nav { display: grid; gap: 0.5rem; }
+  .mock-tabs__tab { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border: 0; background: transparent; text-align: left; font-weight: 700; color: #231f20; }
+  .mock-tabs__bar { width: 0.375rem; align-self: stretch; border-radius: 999px; background: rgba(141, 198, 63, 0.45); }
+  .mock-tabs__tab.is-active .mock-tabs__bar { background: #8dc63f; }
+  @media (max-width: 1024px) {
+    .mock-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mock-tabs { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .mock-cards, .mock-list { grid-template-columns: 1fr; }
+  }
+</style>

@@ -98,7 +98,10 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     )}
 
     <div class="pc-work__copy">
-      <h2 id={`${idPrefix}-work-heading`}>{split.title}</h2>
+      <div>
+        <p class="pc-eyebrow">Performance Creative</p>
+        <h2 id={`${idPrefix}-work-heading`}>{split.title}</h2>
+      </div>
       {split.bodyHtml ? (
         <div class="pc-copy" set:html={split.bodyHtml} />
       ) : (
@@ -129,7 +132,11 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
               tabindex={selected ? '0' : '-1'}
             >
               <span class="pc-tabs__rail" aria-hidden="true"></span>
-              {tab.icon && <img class="pc-tabs__icon" src={tab.icon} alt={`${tab.title} icon`} loading="lazy" decoding="async" />}
+              {tab.icon && (
+                <span class="pc-tabs__icon-chip">
+                  <img class="pc-tabs__icon" src={tab.icon} alt={`${tab.title} icon`} loading="lazy" decoding="async" />
+                </span>
+              )}
               <span>{tab.title}</span>
             </button>
           );
@@ -172,6 +179,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
 <section class="pc-experience s26-band s26-band--ink" data-s26-pattern="paid" aria-labelledby={`${idPrefix}-experience-heading`}>
   <div class="pc-experience__inner">
+    <p class="pc-eyebrow">Landing Pages</p>
     <h2 id={`${idPrefix}-experience-heading`}>{secondary.title}</h2>
 
     <div class="pc-experience__grid">
@@ -302,9 +310,9 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
   .pc-hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 2.5rem 3rem;
+    gap: 1.5rem;
     inline-size: var(--s26-shell);
     margin-inline: auto;
   }
@@ -344,9 +352,10 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     overflow: hidden;
     margin-block-start: 0;
     border-radius: 1rem;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 343 / 193;
     background: var(--section-green);
     --media-asset-fit: cover;
+    --media-asset-position: top center;
     --media-asset-radius: 1rem;
   }
 
@@ -493,12 +502,22 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     transform: scaleY(1);
   }
 
+  .pc-tabs__icon-chip {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.65rem;
+    background: #8dc63f;
+  }
+
   .pc-tabs__icon {
-    inline-size: 3.125rem;
-    block-size: 3.125rem;
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
     object-fit: contain;
+    filter: brightness(0) invert(1);
     opacity: 1;
-    transition: opacity 180ms ease;
   }
 
   .pc-tabs__tab.is-active .pc-tabs__icon,
@@ -547,8 +566,9 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
     --media-asset-fit: cover;
+    --media-asset-position: top center;
     --media-asset-max-inline-size: 100%;
-    --media-asset-max-block-size: none;
+    --media-asset-max-block-size: 21.3125rem;
   }
 
   .pc-experience {
@@ -560,12 +580,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   }
 
   .pc-experience::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("/images/pages/performance-creative/map.png") center / cover no-repeat;
-    opacity: 0.08;
-    pointer-events: none;
+    content: none;
   }
 
   .pc-experience__inner {
@@ -603,6 +618,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     --media-asset-inline-size: 100%;
     --media-asset-block-size: 100%;
     --media-asset-fit: cover;
+    --media-asset-position: top center;
   }
 
   .pc-experience__copy {
@@ -814,13 +830,24 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     }
 
     .pc-experience h2 {
-      max-inline-size: 20rem;
+      max-inline-size: none;
     }
 
     .pc-experience__proof {
       margin-inline-start: 0;
       font-size: 1.125rem;
       line-height: 1.75;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .pc-hero__inner {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+
+    .pc-hero__media {
+      aspect-ratio: 606 / 341;
     }
   }
 </style>

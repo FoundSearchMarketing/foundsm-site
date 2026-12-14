@@ -46,7 +46,7 @@ const seoDescription = page?.seoDescription || '';
     color: #231f20;
   }
 
-  :global(main .s26-band:has(#what-that-looks-like-on-an-account-heading) .card-grid-section__header :is(h2, p)) {
+  :global(main .s26-band:has(#what-that-looks-like-on-an-account-heading) .card-grid-section__header :is(h2, p:not([class*='eyebrow']))) {
     color: #231f20 !important;
   }
 

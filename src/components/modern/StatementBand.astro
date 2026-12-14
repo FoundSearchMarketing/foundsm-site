@@ -6,19 +6,20 @@ interface Props {
   theme?: 'dark' | 'muted' | 'light';
   pattern?: boolean;
   width?: 'default' | 'narrow';
-  /** Optional outlined pill under the body. Rendered only when a page passes it. */
+  /** Optional green primary button under the body. Rendered only when a page passes it. */
   cta?: { label: string; href: string };
 }
 
 const { lead, body, bodyHtml, theme = 'dark', pattern = false, width = 'default', cta } = Astro.props;
 const paragraphs = Array.isArray(body) ? body : [body];
-const bodyClasses = ['statement-band__body', pattern && theme === 'dark' ? 'dark-band__body' : ''].filter(Boolean).join(' ');
-// A dark patterned band is the canonical .dark-band treatment in global.css.
+const bodyClasses = 'statement-band__body';
+// Theme and pattern stay on the props so existing pages keep passing them.
+// The callout is always brand black (#231F20) with white type. The street-map
+// artwork is not used, and the action is the green primary button.
+void theme;
+void pattern;
 const classes = [
   'statement-band',
-  `statement-band--${theme}`,
-  pattern ? 'statement-band--pattern' : '',
-  pattern && theme === 'dark' ? 'dark-band' : '',
   width === 'narrow' ? 'statement-band--narrow' : '',
 ].filter(Boolean).join(' ');
 ---
@@ -35,7 +36,7 @@ const classes = [
             {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           </div>
         )}
-        <a class="btn btn--secondary-white statement-band__button" href={cta.href}>{cta.label}</a>
+        <a class="btn btn--primary statement-band__button" href={cta.href}>{cta.label}</a>
       </div>
     ) : bodyHtml ? (
       <div class={bodyClasses} set:html={bodyHtml} />
@@ -52,28 +53,9 @@ const classes = [
     position: relative;
     overflow: hidden;
     padding: 1.5rem var(--gutter);
-  }
-
-  /* A patterned dark band takes its field and artwork from .dark-band in
-     global.css, so only the unpatterned variant paints its own flat field. */
-  .statement-band--dark:not(.dark-band) {
-    background: #1a1a1a;
-  }
-
-  .statement-band--dark {
-    color: #ffffff;
-  }
-
-  /* A dark patterned band takes its field and artwork from .dark-band. */
-  .statement-band--pattern:not(.dark-band) {
-    background-color: #231f20;
-    background-image: url('/images/pages/our-approach/contact-bg-fc.svg');
-    background-position: center;
-    background-size: cover;
-  }
-
-  .statement-band--muted {
-    background: #f2f3f2;
+    background-color: #231f20 !important;
+    background-image: none !important;
+    color: #fff !important;
   }
 
   .statement-band__inner {
@@ -93,22 +75,19 @@ const classes = [
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.286;
+    color: #fff !important;
   }
 
   .statement-band__body {
     display: grid;
     gap: 0.8rem;
-    color: currentColor;
+    color: #fff !important;
     font-size: 1rem;
     line-height: 1.875;
   }
 
-  /* The shared dark-band body rule fades copy to 82%. These three bands
-     (Capabilities, AI, Team) need the paragraph at full white. */
-  .statement-band--dark .statement-band__body,
-  .statement-band--dark .statement-band__body p {
-    color: #ffffff;
-    opacity: 1;
+  .statement-band :is(h1, h2, h3, h4, p, li) {
+    color: #fff !important;
   }
 
   .statement-band__aside {
@@ -118,29 +97,19 @@ const classes = [
     gap: 0.75rem;
   }
 
-  /* Compact white outline. The site's dark-band outline button is the base;
-     size is tightened here so the band stays near its text-only height.
-     Only rendered when a page passes a cta. */
+  /* The site's green primary button. No black or outline treatment on this black field. */
   .statement-band a.statement-band__button {
     justify-self: start;
-    min-block-size: 0;
-    padding: 8px 18px;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    box-shadow: inset 0 0 0 1px #fff;
+    background: #8dc63f !important;
+    color: #231f20 !important;
+    box-shadow: none !important;
   }
 
   .statement-band a.statement-band__button:hover,
   .statement-band a.statement-band__button:focus-visible {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    box-shadow: inset 0 0 0 1px #fff;
+    background: #b9dc89 !important;
+    color: #231f20 !important;
+    box-shadow: none !important;
   }
 
   @media (max-width: 800px) {

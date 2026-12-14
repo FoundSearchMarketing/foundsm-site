@@ -183,8 +183,10 @@ const schema = {
         <div class="mission-grid">
           {missionCards.map((card) => (
             <article class="mission-card fade-in-up">
-              {card.iconSrc && <img src={card.iconSrc} alt={`${card.title} icon`} width="50" height="50" loading="lazy" />}
-              <h3>{card.title}</h3>
+              <div class="mission-card__title">
+                {card.iconSrc && <img src={card.iconSrc} alt={`${card.title} icon`} width="50" height="50" loading="lazy" />}
+                <h3>{card.title}</h3>
+              </div>
               <div set:html={aboutRichHtml(card.body)} />
             </article>
           ))}
@@ -195,7 +197,10 @@ const schema = {
     <section class="about-values s26-band s26-band--ink" aria-labelledby="about-values-heading" data-about-values-tabs>
       <div class="about-shell values-layout">
         <div class="values-tabs__nav fade-in-up">
-          <h2 id="about-values-heading">{page.values.heading}</h2>
+          <div>
+            {page.values.eyebrow && <p class="about-eyebrow">{page.values.eyebrow}</p>}
+            <h2 id="about-values-heading">{page.values.heading}</h2>
+          </div>
           <div class="values-tabs__tablist" role="tablist" aria-label="FoundSM values">
             {values.map((value, index) => (
               <button
@@ -265,7 +270,10 @@ const schema = {
           </div>
         )}
         <div class="about-split__copy fade-in-up">
-          <h2 id="about-approach-heading">{page.approach.heading}</h2>
+          <div>
+            {page.approach.eyebrow && <p class="about-eyebrow">{page.approach.eyebrow}</p>}
+            <h2 id="about-approach-heading">{page.approach.heading}</h2>
+          </div>
           <div set:html={aboutRichHtml(page.approach.body)} />
           {page.approach.cta?.label && page.approach.cta?.href && (
             <a class="btn btn--primary btn--lg about-button" href={page.approach.cta.href}>{page.approach.cta.label}</a>
@@ -277,7 +285,10 @@ const schema = {
     <section class="about-team s26-band s26-band--mint" aria-labelledby="about-team-heading">
       <div class:list={['about-shell about-team__grid', { 'about-team__grid--text-only': !teamMedia }]}>
         <div class="about-team__copy fade-in-up">
-          <h2 id="about-team-heading">{page.team.heading}</h2>
+          <div>
+            {page.team.eyebrow && <p class="about-eyebrow">{page.team.eyebrow}</p>}
+            <h2 id="about-team-heading">{page.team.heading}</h2>
+          </div>
           <div class="about-team__text" set:html={aboutRichHtml(page.teamCta.body)} />
           {page.teamCta.cta?.label && page.teamCta.cta?.href && (
             <a class="btn btn--primary btn--lg about-button about-team__button" href={page.teamCta.cta.href}>{page.teamCta.cta.label}</a>
@@ -641,11 +652,29 @@ const schema = {
       background: transparent;
     }
 
-    .mission-card img {
-      width: 3.125rem;
-      height: 3.125rem;
+    .mission-card__title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .mission-card__title img {
+      flex: 0 0 auto;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.3rem;
+      margin: 0;
+      box-sizing: border-box;
       object-fit: contain;
-      margin-bottom: 0.4rem;
+      background: var(--color-primary, #8dc63f);
+      border-radius: 0.55rem;
+    }
+
+    .mission-card__title h3 {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
     }
 
     .mission-card p {
@@ -1311,7 +1340,7 @@ const schema = {
 
     .values-layout {
       display: grid;
-      grid-template-columns: minmax(22rem, 40rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr);
       gap: 3rem;
       align-items: start;
     }
@@ -1386,7 +1415,7 @@ const schema = {
 
     .values-card {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(12rem, 21.25rem);
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
       align-items: start;
       min-height: 0;
       overflow: hidden;
@@ -1399,6 +1428,7 @@ const schema = {
       align-self: start;
       align-content: start;
       justify-items: start;
+      min-width: 0;
       padding: 2.5rem 2rem 2.5rem 2.5rem;
     }
 
@@ -1425,6 +1455,7 @@ const schema = {
     .values-card .values-tabs__panel-media,
     .values-card .values-tabs__panel-media :global(img),
     .values-card .values-tabs__panel-media :global(.media-asset) {
+      min-width: 0;
       width: 100%;
       height: auto;
       min-height: 0;

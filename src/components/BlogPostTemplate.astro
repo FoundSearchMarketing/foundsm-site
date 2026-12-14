@@ -1,5 +1,6 @@
 ---
 import type { BlogPost, BlogPostNavigation } from '../lib/blogPosts';
+import { isPanoramicImageSource } from '../lib/sanityImageDimensions';
 import StaleNotice from './StaleNotice.astro';
 import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import '../styles/blog-post.css';
@@ -12,6 +13,7 @@ interface Props {
 const { post, navigation } = Astro.props;
 const authorLabel = [post.authorName, post.authorTitle].filter(Boolean).join(', ');
 const hasHeroMedia = Boolean(post.featuredVideo || post.heroImage);
+const panoramicHero = !post.featuredVideo && isPanoramicImageSource(post.heroImage);
 ---
 
 <div class="blog-post" data-post-slug={post.slug}>
@@ -39,7 +41,7 @@ const hasHeroMedia = Boolean(post.featuredVideo || post.heroImage);
           </div>
         </div>
         {hasHeroMedia && (
-          <figure class="blog-post__hero-media" aria-hidden="true">
+          <figure class:list={['blog-post__hero-media', { 'blog-post__hero-media--panoramic': panoramicHero }]} aria-hidden="true">
             {post.featuredVideo ? (
               <video class="blog-post__hero-video" autoplay muted loop playsinline preload="metadata" poster={post.heroImage || undefined}>
                 <source src={post.featuredVideo} type="video/mp4" />
@@ -53,25 +55,27 @@ const hasHeroMedia = Boolean(post.featuredVideo || post.heroImage);
     </header>
 
     <div class="blog-post__body s26-band s26-band--mint">
-      <StaleNotice post={post} />
-      <Fragment set:html={post.contentHtml} />
+      <div class="blog-post__body-inner">
+        <StaleNotice post={post} />
+        <Fragment set:html={post.contentHtml} />
 
-      {(navigation.previous || navigation.next) && (
-        <nav class="blog-post__pagination" aria-label="Post navigation">
-          {navigation.previous && (
-            <a class="blog-post__pagination-link blog-post__pagination-link--prev" href={`/insights/${navigation.previous.slug}/`}>
-              <span class="blog-post__pagination-label">Previous</span>
-              <span class="blog-post__pagination-title">{navigation.previous.title}</span>
-            </a>
-          )}
-          {navigation.next && (
-            <a class="blog-post__pagination-link blog-post__pagination-link--next" href={`/insights/${navigation.next.slug}/`}>
-              <span class="blog-post__pagination-label">Next</span>
-              <span class="blog-post__pagination-title">{navigation.next.title}</span>
-            </a>
-          )}
-        </nav>
-      )}
+        {(navigation.previous || navigation.next) && (
+          <nav class="blog-post__pagination" aria-label="Post navigation">
+            {navigation.previous && (
+              <a class="blog-post__pagination-link blog-post__pagination-link--prev" href={`/insights/${navigation.previous.slug}/`}>
+                <span class="blog-post__pagination-label">Previous</span>
+                <span class="blog-post__pagination-title">{navigation.previous.title}</span>
+              </a>
+            )}
+            {navigation.next && (
+              <a class="blog-post__pagination-link blog-post__pagination-link--next" href={`/insights/${navigation.next.slug}/`}>
+                <span class="blog-post__pagination-label">Next</span>
+                <span class="blog-post__pagination-title">{navigation.next.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
+      </div>
     </div>
   </article>
 </div>

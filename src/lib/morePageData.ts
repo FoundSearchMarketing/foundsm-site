@@ -44,7 +44,7 @@ export type TeamLeader = {
 export type TeamPageData = SeoFields & {
   hero: RichSection & ImageField & { cta?: Cta };
   statement: { lead?: string; body?: SimplePortableTextBlock[] };
-  leadership: { heading?: string; body?: SimplePortableTextBlock[] };
+  leadership: { eyebrow?: string; heading?: string; body?: SimplePortableTextBlock[] };
   cta: { heading?: string; body?: SimplePortableTextBlock[]; cta?: Cta };
   leaders: TeamLeader[];
 };
@@ -60,7 +60,7 @@ export type NotFoundPageData = SeoFields & {
 export type ApproachPageData = SeoFields & {
   hero: RichSection & ImageField;
   intro: RichSection & ImageField & { eyebrow?: string; headingLines?: string[] };
-  callout: { heading?: string; cta?: Cta };
+  callout: { eyebrow?: string; heading?: string; cta?: Cta };
   advantages: { eyebrow?: string; heading?: string; body?: SimplePortableTextBlock[]; items: Array<RichSection & { icon?: EditableImage }> };
   partnerships: {
     eyebrow?: string;
@@ -309,6 +309,7 @@ export const defaultTeamPageData: TeamPageData = {
     body: [block('Our clients have access to the people behind their brand. Unlike traditional agencies, Found is built to foster cross-functional expertise. Our integrated team structure breaks down silos and acts as a catalyst for client-focused strategy, deep analysis, and results-driven execution.')],
   },
   leadership: {
+    eyebrow: 'Setting Direction',
     heading: 'Leadership',
     body: [
       block("At Found, leadership isn't just about setting direction: it's about driving innovation, empowering each other to ask hard questions, and navigating complexity with care and intent to transform challenges into breakthroughs. Our executive team brings decades of hands-on experience in paid media, data engineering and analytics, and customer acquisition strategy, including foundational roles at Google."),
@@ -370,6 +371,7 @@ export const defaultApproachPageData: ApproachPageData = {
     imageAlt: '',
   },
   callout: {
+    eyebrow: 'Lead Generation',
     heading: 'Every piece of your lead generation ecosystem complementing another - perpetually adapting and improving with each iteration - is what our formula is all about.',
     cta: { label: "Let's Talk", href: '/contact-us/' },
   },

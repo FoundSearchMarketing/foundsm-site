@@ -151,7 +151,10 @@ const schema = {
 
     <section class="approach-callout dark-band s26-band s26-band--ink" aria-label="Approach callout">
       <div class="approach-shell approach-callout__grid">
-        <h2>{(page.callout.heading || '').replace(/ (?=-)/g, '\u00A0')}</h2>
+        <div>
+          {page.callout.eyebrow && <p class="approach-eyebrow">{page.callout.eyebrow}</p>}
+          <h2>{(page.callout.heading || '').replace(/ (?=-)/g, '\u00A0')}</h2>
+        </div>
         <div class="approach-callout__action">
           {page.callout.cta?.label && page.callout.cta?.href && <a class="btn btn--primary btn--lg" href={page.callout.cta.href}>{page.callout.cta.label}</a>}
         </div>

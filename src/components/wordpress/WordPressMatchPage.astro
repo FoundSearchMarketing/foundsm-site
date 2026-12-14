@@ -324,15 +324,14 @@ const firstPartyBullets = [
   <>
     <section class="wp-first-party-hero s26-band s26-band--white" aria-labelledby="first-party-title">
       <div class="wp-first-party-hero__inner">
-        <div class="wp-first-party-hero__grid">
-          <div class="wp-first-party-hero__copy">
-            <HeroBreadcrumbs />
-            <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
+        <HeroBreadcrumbs />
+        <div class="wp-first-party-hero__copy">
+          <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
+          <div class="wp-first-party-hero__intro">
+            <p>AI has permanently rewritten the rules of digital advertising. With Google, Meta, and other major ad platforms shifting to black-box, machine-learning systems, marketers can no longer rely on manual optimization, pixel-based tracking, or surface-level conversion events. The brands that win in this new landscape will be the ones that control and activate their own first-party data.</p>
+            <p>This white paper is your blueprint for doing exactly that.</p>
+            <p>In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
           </div>
-          <aside class="wp-download-card" id="wp-download-card" aria-labelledby="download-title">
-            <h2 id="download-title">Download Now</h2>
-            <div class="_form_6"></div>
-          </aside>
         </div>
       </div>
     </section>
@@ -340,8 +339,9 @@ const firstPartyBullets = [
       <div class="wp-first-party-body__grid">
         <div class="wp-first-party-copy">
           <h2 id="first-party-unlock">Unlock the Profit Potential of Your First-Party Data</h2>
-          <p>AI has permanently rewritten the rules of digital advertising. With Google, Meta, and other major ad platforms shifting to black-box, machine-learning systems, marketers can no longer rely on manual optimization, pixel-based tracking, or surface-level conversion events. The brands that win in this new landscape will be the ones that control and activate their own first-party data.</p>
-          <p><strong><em>This white paper is your blueprint for doing exactly that.</em></strong><br />In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
+          <aside class="wp-download-card" id="wp-download-card" aria-label="White paper download">
+            <div class="_form_6"></div>
+          </aside>
         </div>
         <aside class="wp-first-party-aside" aria-label="White paper preview">
           <div class="wp-paper-preview">
@@ -1153,7 +1153,7 @@ const firstPartyBullets = [
     position: relative;
     width: var(--s26-shell);
     margin-inline: auto;
-    padding-block: clamp(3rem, 6vw, 4.5rem);
+    padding-block: 0;
   }
 
   .wp-first-party-hero__grid {
@@ -1167,6 +1167,7 @@ const firstPartyBullets = [
     justify-items: start;
     gap: 1.375rem;
     min-width: 0;
+    margin-top: 1.375rem;
   }
 
   .wp-first-party-hero :global(.hero-crumbs) {
@@ -1176,9 +1177,22 @@ const firstPartyBullets = [
   .wp-first-party-hero h1 {
     align-self: start;
     margin: 0;
+    max-inline-size: none;
     color: #231f20;
     text-align: start;
-    text-wrap: balance;
+    text-wrap: wrap;
+  }
+
+  .wp-first-party-hero__intro {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 46rem;
+  }
+
+  .wp-first-party-hero__intro p {
+    margin: 0;
+    color: #231f20;
+    text-align: start;
   }
 
   .wp-download-card {
@@ -1323,23 +1337,28 @@ const firstPartyBullets = [
   }
 
   .wp-first-party-aside {
-    position: sticky;
-    inset-block-start: calc(var(--header-height, 5.3125rem) + 1rem);
     margin-block-start: 0;
     min-width: 0;
   }
 
   .wp-paper-preview {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.9rem;
+    height: 100%;
+    min-height: 0;
   }
 
   /* Page 1 of the PDF, rendered as the cover preview */
   .wp-paper-preview__cover {
     display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 1100 / 1423;
+    width: auto;
+    max-inline-size: 100%;
+    height: auto;
+    max-block-size: calc(100% - 2.2rem);
+    object-fit: contain;
+    object-position: top center;
     border-radius: 0.25rem;
     box-shadow: 0 18px 42px rgba(26, 26, 26, 0.22);
   }
@@ -1354,12 +1373,23 @@ const firstPartyBullets = [
   @media (max-width: 900px) {
     .wp-first-party-body__grid {
       grid-template-columns: 1fr;
-      gap: 3rem;
+      gap: 2rem;
     }
 
-    /* Cover preview is desktop-only — on mobile it just pushes the copy down */
     .wp-first-party-aside {
-      display: none;
+      height: auto;
+      min-height: 0;
+      order: 2;
+    }
+
+    .wp-paper-preview {
+      height: auto;
+    }
+
+    .wp-paper-preview__cover {
+      inline-size: min(100%, 18rem);
+      max-block-size: none;
+      height: auto;
     }
   }
 
@@ -1433,13 +1463,9 @@ const firstPartyBullets = [
       padding-inline-start: var(--split-hero-copy-padding-inline-start);
     }
 
-    .wp-first-party-hero__grid,
     .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
-    }
-
-    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) {
       align-items: stretch;
     }
 
@@ -1527,7 +1553,7 @@ const firstPartyBullets = [
 
     .wp-first-party-hero__inner {
       block-size: auto;
-      padding-block: clamp(3rem, 6vw, 4.5rem);
+      padding-block: 0;
     }
 
     .wp-first-party-hero h1 {

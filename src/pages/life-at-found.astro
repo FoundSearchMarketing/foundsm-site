@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
+import HomeTalk from '../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../lib/sanity';
+import { richHtml, richText } from '../lib/fixedPageRender';
+import { homeV2Content } from '../lib/homeV2Content';
+import '../styles/homepage-v2.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'life-at-found' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const ofType = (type: string) => sections.filter((section: { _type?: string }) => section._type === type);
+
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const statement = sections.find((section: { _type?: string }) => section._type === 'statementBandBlock');
+const grids = ofType('cardGridBlock');
+const values = grids[0];
+const traditions = grids[1];
+const instagram = grids[2];
+const day = sections.find((section: { _type?: string }) => section._type === 'accordionBlock');
+const closing = sections.find((section: { _type?: string }) => section._type === 'modernCtaBlock');
+
+const linesOf = (value: string) => value.split(/(?<=\.)\s+/).map((line) => line.trim()).filter(Boolean);
+const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value);
+
+const heroTitle = hero?.title || 'Do the best work of your career, with people who stay.';
+const heroLines = linesOf(heroTitle);
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const statementLead = statement?.lead || 'Client-first thinkers. Fast, but always with intention.';
+const statementLines = linesOf(statementLead);
+const statementBody = richHtml(statement?.body);
+
+const valuesTitle = values?.title || 'What we expect from each other';
+const valueCards = Array.isArray(values?.cards) ? values.cards : [];
+
+const dayEyebrow = day?.eyebrow || '';
+const dayTitle = day?.title || 'What it is actually like to work here';
+const dayBody = richHtml(day?.body);
+const dayItems = Array.isArray(day?.items) ? day.items : [];
+
+const traditionsTitle = traditions?.title || 'Traditions we actually keep';
+const traditionCards = Array.isArray(traditions?.cards) ? traditions.cards : [];
+
+const instagramTitle = instagram?.title || 'From our Instagram';
+const photos = Array.isArray(instagram?.cards) ? instagram.cards : [];
+
+const closingTitle = closing?.title || 'No openings right now. Introduce yourself anyway.';
+const closingLines = linesOf(closingTitle);
+const closingText = richText(closing?.body).trim();
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = {
+  ...homeV2Content.talk,
+  eyebrow: '',
+  heading: closingTitle,
+  intro: closingText,
+  button: heroCta?.label || 'Introduce yourself',
+};
+
+const title = page?.seoTitle || 'Life at Found | Found Search Marketing';
+const description = page?.seoDescription || 'What it is like to work at Found Search Marketing: the values we hold each other to, how the teams work day to day, and how to introduce yourself when there is no open role.';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="life-page">
+    <section class="life-hero s26-band s26-band--white" aria-labelledby="life-hero-title">
+      <div class="life-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['life-hero__grid', { 'life-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="life-hero__copy">
+            <h1 id="life-hero-title">
+              {heroLines.map((line: string, index: number) => <span class="life-line">{shown(line, index)}</span>)}
+            </h1>
+            {heroIntro && <div class="life-hero__text" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="life-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="life-statement s26-band s26-band--mint" aria-labelledby="life-statement-title">
+      <div class="life-shell life-statement__grid">
+        <h2 id="life-statement-title">
+          {statementLines.map((line: string, index: number) => <span class="life-line">{shown(line, index)}</span>)}
+        </h2>
+        {statementBody && <div class="life-copy" set:html={statementBody} />}
+      </div>
+    </section>
+
+    <section class="life-values s26-band s26-band--white" aria-labelledby="life-values-title">
+      <div class="life-shell">
+        <h2 id="life-values-title">{valuesTitle}</h2>
+        <ul class="life-values__grid">
+          {valueCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+            <li>
+              {card.title && <h3>{card.title}</h3>}
+              {card.lead && <p class="life-lead">{card.lead}</p>}
+              {richHtml(card.body) && <div class="life-copy" set:html={richHtml(card.body)} />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="life-day s26-band s26-band--ink" aria-labelledby="life-day-title">
+      <div class="life-shell">
+        <div class="life-day__head">
+          {dayEyebrow && <p class="home2-eyebrow">{dayEyebrow}</p>}
+          <h2 id="life-day-title">{dayTitle}</h2>
+        </div>
+        {dayBody && <div class="life-copy life-day__intro" set:html={dayBody} />}
+        <ul class="life-day__list">
+          {dayItems.map((item: { title?: string; body?: unknown }) => (
+            <li>
+              {item.title && <h3>{item.title}</h3>}
+              {richHtml(item.body) && <div class="life-copy" set:html={richHtml(item.body)} />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="life-traditions s26-band s26-band--white" aria-labelledby="life-traditions-title">
+      <div class="life-shell">
+        <h2 id="life-traditions-title">{traditionsTitle}</h2>
+        <ul class="life-values__grid">
+          {traditionCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+            <li>
+              {card.title && <h3>{card.title}</h3>}
+              {card.lead && <p class="life-lead">{card.lead}</p>}
+              {richHtml(card.body) && <div class="life-copy" set:html={richHtml(card.body)} />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="life-photos s26-band s26-band--mint" aria-labelledby="life-photos-title">
+      <div class="life-shell">
+        <h2 id="life-photos-title">{instagramTitle}</h2>
+        <ul class="life-photos__grid">
+          {photos.map((card: { title?: string; body?: unknown; image?: string; imageAlt?: string }) => (
+            <li>
+              {typeof card.image === 'string' && card.image && (
+                <img src={card.image} alt={card.imageAlt || ''} />
+              )}
+              {card.title && <h3>{card.title}</h3>}
+              {richHtml(card.body) && <div class="life-copy" set:html={richHtml(card.body)} />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="approach-callout life-close s26-band s26-callout" aria-labelledby="life-close-title">
+      <div class="life-shell approach-callout__grid">
+        <div class="life-close__copy">
+          <h2 id="life-close-title">
+            {closingLines.map((line: string, index: number) => <span class="life-line">{shown(line, index)}</span>)}
+          </h2>
+          {closingText && <p>{closingText}</p>}
+        </div>
+        {closingCta && (
+          <div class="approach-callout__action">
+            <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .life-page {
+    overflow-x: clip;
+    background: #fff;
+    color: #231f20;
+  }
+
+  .life-page :is(h1, h2, h3) {
+    margin: 0;
+    text-align: start;
+    text-wrap: wrap !important;
+  }
+
+  .life-shell {
+    width: var(--s26-shell);
+    margin-inline: auto;
+  }
+
+  .life-hero {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .life-hero__grid {
+    margin-top: 1.375rem;
+  }
+
+  .life-hero__grid,
+  .life-hero__copy,
+  .life-statement__grid,
+  .life-day__head,
+  .life-close__copy {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  .life-hero__copy {
+    gap: 1.375rem;
+  }
+
+  .life-hero :global(.hero-crumbs) {
+    margin-bottom: 0;
+  }
+
+  .life-copy :global(p),
+  .life-lead,
+  .life-close p {
+    margin: 0;
+  }
+
+  .life-hero__text,
+  .life-statement .life-copy {
+    max-width: 40rem;
+    color: #4a4547;
+    font-size: var(--s26-text-lead);
+    line-height: 1.6;
+  }
+
+  .life-hero__media {
+    width: 100%;
+    aspect-ratio: 343 / 193;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .life-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .life-statement,
+  .life-values,
+  .life-day,
+  .life-traditions,
+  .life-photos {
+    padding-block: var(--s26-section);
+  }
+
+  .life-values h2,
+  .life-traditions h2,
+  .life-photos h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  .life-values__grid,
+  .life-photos__grid,
+  .life-day__list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .life-values__grid li,
+  .life-photos__grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+
+  .life-lead {
+    font-weight: 700;
+  }
+
+  .life-day__head {
+    margin-bottom: 1.25rem;
+  }
+
+  .life-day__head :global(.home2-eyebrow) {
+    margin-bottom: 0 !important;
+  }
+
+  .life-day__intro {
+    max-width: 46rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .life-day__list li {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 0.375rem solid #8dc63f;
+  }
+
+  .life-photos__grid img {
+    display: block;
+    width: 100%;
+    height: 8.5rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .life-close__copy {
+    max-width: 46rem;
+  }
+
+  :global(.life-page .home2-talk .home2-eyebrow:empty) {
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    .life-values__grid,
+    .life-photos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .life-line {
+      display: block;
+    }
+
+    .life-hero__grid--split,
+    .life-statement__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+
+    .life-hero__media {
+      aspect-ratio: 606 / 341;
+    }
+
+    .life-photos__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

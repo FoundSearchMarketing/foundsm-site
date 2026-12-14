@@ -220,6 +220,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     background: #fff;
     color: #231f20;
   }
+  /* Past cards sit on the black band, which paints every li/p/h3 white.
+     Keep the same white standard card and ink type used on the light bands. */
+  .ev-page :global(.s26-band--ink) .ev-cards li,
+  .ev-page :global(.s26-band--ink) .ev-cards li :is(h3, p, a, span) {
+    background: #fff;
+    color: #231f20 !important;
+  }
   .ev-meta {
     color: #231f20;
     font-size: 0.8125rem;

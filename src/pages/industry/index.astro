@@ -46,6 +46,18 @@ const gridTitle = grid?.title || 'Where we go deep';
 /* Megan approved this eyebrow (Dec 14). Sanity's eyebrow wins when it is set. */
 const gridEyebrow = grid?.eyebrow || 'BUILT FOR YOUR INDUSTRY';
 const cards = Array.isArray(grid?.cards) ? grid.cards : [];
+/* Megan's card link text (Dec 14). Used when Sanity still has the old label
+   (the card title) or none; a different label set in Sanity wins. The ' ›' comes from .more-2026. */
+const cardLinkLabels: Record<string, string> = {
+  '/industry/home-services/': 'Turn calls into booked jobs',
+  '/industry/healthcare-pharma/': "Measure what you're allowed to",
+  '/industry/higher-education/': 'Track inquiries to enrollment',
+};
+const cardLinkLabel = (card: { title?: string; cta?: { label?: string; href?: string } }) => {
+  const label = card.cta?.label || '';
+  const fallback = cardLinkLabels[card.cta?.href || ''];
+  return fallback && (!label || label === card.title) ? fallback : label;
+};
 
 const closingTitle = closing?.title || 'Not on this list?';
 const closingText = richText(closing?.body).trim() || 'These are the markets where we have gone deepest, not the only ones we work in. Tell us what you are trying to move.';
@@ -108,7 +120,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
               {card.lead && <p class="industry-card__lead">{card.lead}</p>}
               {richHtml(card.body) && <div class="industry-card__body" set:html={richHtml(card.body)} />}
               {card.cta?.label && card.cta?.href && (
-                <a class="more-2026" href={card.cta.href}>{card.cta.label}</a>
+                <a class="more-2026" href={card.cta.href}>{cardLinkLabel(card)}</a>
               )}
             </li>
           ))}
@@ -225,6 +237,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
     line-height: 1.05;
     text-align: start;
   }
+
+  /* Phones: the longer link labels take two even lines, never a lone word. */
+  .industry-card :global(.more-2026) { text-wrap: balance; }
 
   .industry-cards {
     display: grid;

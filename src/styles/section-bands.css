@@ -254,6 +254,28 @@ body.site-2026 main .s26-band:has(> .home2-talk) {
   padding-block: 1.5rem !important;
 }
 
+/* Split statement callout. The wrapper is the visible field (it clears the
+   inner section background), so every page that renders StatementBand is
+   brand black with white type, whatever band class the page assigned. */
+.s26-band:has(> .statement-band),
+section.s26-band:has(> .statement-band) {
+  background-color: #231f20 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+.s26-band:has(> .statement-band) :is(h1, h2, h3, h4, p, li),
+section.s26-band:has(> .statement-band) :is(h1, h2, h3, h4, p, li) {
+  color: #fff !important;
+}
+
+.s26-band:has(> .statement-band) :is(a.btn--primary, .btn--primary),
+section.s26-band:has(> .statement-band) :is(a.btn--primary, .btn--primary) {
+  background: #8dc63f !important;
+  color: #231f20 !important;
+  box-shadow: none !important;
+}
+
 .s26-callout :is(h1, h2, h3, h4, p, li) {
   color: #fff !important;
 }

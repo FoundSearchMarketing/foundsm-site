@@ -42,6 +42,16 @@ const {
   spacingTop = 'default',
   pattern = true,
 } = Astro.props;
+const accountIcons: Record<string, string> = {
+  '46% ROAS increase in 60 days': '/images/pages/about-us/icon-about-tab4.svg',
+  'Recognition that tracks the work': '/images/pages/about-us/icon-about-tab3.svg',
+};
+const accountBand = title === 'What that looks like on an account';
+const cardIcon = (card: CardItem) => card.icon || (accountBand ? accountIcons[card.title] : undefined);
+const statTitle = (value: string) => {
+  const match = value.match(/^(\d+%)\s+([\s\S]+)$/);
+  return match ? { stat: match[1], rest: match[2] } : null;
+};
 const sectionClasses = [
   'card-grid-section',
   `card-grid-section--${theme}`,
@@ -50,6 +60,7 @@ const sectionClasses = [
   titleWidth === 'wide' ? 'card-grid-section--title-wide' : '',
   spacingTop === 'flush' ? 'card-grid-section--flush-top' : '',
   pattern === false ? 'card-grid-section--no-pattern' : '',
+  accountBand ? 'card-grid-section--account' : '',
 ]
   .filter(Boolean)
   .join(' ');
@@ -80,12 +91,16 @@ const sectionClasses = [
           )}
           {variant === 'numbered' && <p class="modern-card__number">{card.number || String(index + 1).padStart(2, '0')}</p>}
           <div class="modern-card__header">
-            {card.icon && (
-              <img class="modern-card__icon" src={card.icon} alt="" loading="lazy" decoding="async" />
+            {cardIcon(card) && (
+              <img class="modern-card__icon" src={cardIcon(card)} alt="" loading="lazy" decoding="async" />
             )}
             <div class="modern-card__heading-group">
               {card.meta && <p class="modern-card__meta">{card.meta}</p>}
-              <h3>{card.title}</h3>
+              {accountBand && statTitle(card.title) ? (
+                <h3><span class="modern-card__stat">{statTitle(card.title)?.stat}</span> {statTitle(card.title)?.rest}</h3>
+              ) : (
+                <h3>{card.title}</h3>
+              )}
             </div>
           </div>
           {card.lead && <p class="modern-card__lead">{card.lead}</p>}
@@ -316,6 +331,32 @@ const sectionClasses = [
 
   .card-grid-section--icon .modern-card__icon {
     flex-shrink: 0;
+  }
+
+  .card-grid-section--account .modern-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .card-grid-section--account .modern-card__icon {
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0.45rem;
+    box-sizing: border-box;
+    object-fit: contain;
+    background: #8dc63f;
+    border-radius: 0.7rem;
+  }
+
+  .card-grid-section--account .modern-card__stat {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #231f20;
+    font-size: 2.75rem;
+    line-height: 0.95;
+    letter-spacing: 0;
   }
 
   .modern-card__number {

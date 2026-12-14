@@ -105,29 +105,17 @@ const {
     }
   }
 
+  /* Inner-hero standard: 606x341 at 1440, top level with the H1, the photo
+     covering the frame. */
   @media (min-width: 900px) {
     .insights-hero__grid--split {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
-      align-items: stretch;
+      align-items: start;
       gap: 48px;
     }
 
-    /* The copy sets the row. The photo fills that frame and keeps the subject in view. */
     .insights-hero__figure {
-      position: relative;
-      align-self: stretch;
-      aspect-ratio: auto;
-      min-height: 0;
-      height: 100%;
-    }
-
-    .insights-hero__figure :global(.insights-hero__media) {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
+      aspect-ratio: 606 / 341;
     }
   }
 </style>

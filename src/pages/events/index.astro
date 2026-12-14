@@ -39,6 +39,11 @@ const groupedEvents = groupEventsByDate(
 );
 const upcomingCards = groupedEvents.upcoming;
 const pastCards = groupedEvents.past;
+/* Band order: white hero, black statement, white upcoming (only while events are
+   still ahead), then past and learning alternate white/green so no two touch. */
+const hasUpcoming = Boolean(upcomingTitle && upcomingCards.length > 0);
+const pastBand = hasUpcoming ? 's26-band--mint' : 's26-band--white';
+const learningBand = hasUpcoming ? 's26-band--white' : 's26-band--mint';
 
 const learningTitle = learning?.title || '';
 const learningSubtitle = learning?.subtitle || '';
@@ -92,7 +97,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     </section>
 
     {statementLead && (
-      <section class="ev-statement s26-band s26-band--mint" aria-labelledby="ev-statement-title">
+      <section class="ev-statement s26-band s26-band--ink" aria-labelledby="ev-statement-title">
         <div class="ev-shell ev-statement__grid">
           <h2 id="ev-statement-title">{statementLead}</h2>
           {statementBody && <div class="ev-copy" set:html={statementBody} />}
@@ -100,7 +105,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
       </section>
     )}
 
-    {upcomingTitle && upcomingCards.length > 0 && (
+    {hasUpcoming && (
       <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-upcoming-title">
         <div class="ev-shell">
           <h2 id="ev-upcoming-title">{upcomingTitle}</h2>
@@ -120,7 +125,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     )}
 
     {pastTitle && (
-      <section class="ev-list s26-band s26-band--ink" aria-labelledby="ev-past-title">
+      <section class:list={['ev-list', 's26-band', pastBand]} aria-labelledby="ev-past-title">
         <div class="ev-shell">
           <h2 id="ev-past-title">{pastTitle}</h2>
           {pastSubtitle && <p class="ev-sub">{pastSubtitle}</p>}
@@ -139,7 +144,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     )}
 
     {learningTitle && (
-      <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-learning-title">
+      <section class:list={['ev-list', 's26-band', learningBand]} aria-labelledby="ev-learning-title">
         <div class="ev-shell">
           <h2 id="ev-learning-title">{learningTitle}</h2>
           {learningSubtitle && <p class="ev-sub">{learningSubtitle}</p>}
@@ -224,13 +229,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     background: #fff;
     color: #231f20;
   }
-  /* Past cards sit on the black band, which paints every li/p/h3 white.
-     Keep the same white standard card and ink type used on the light bands. */
-  .ev-page :global(.s26-band--ink) .ev-cards li,
-  .ev-page :global(.s26-band--ink) .ev-cards li :is(h3, p, a, span) {
-    background: #fff;
-    color: #231f20 !important;
-  }
   .ev-meta {
     color: #231f20;
     font-size: 0.8125rem;
@@ -240,7 +238,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     text-transform: uppercase;
   }
   .ev-lead { font-weight: 700; }
-  .ev-page :global(.s26-band--ink) .ev-sub { color: rgba(255, 255, 255, 0.78); }
+  .ev-page :global(.s26-band--ink) .ev-copy,
+  .ev-page :global(.s26-band--ink) .ev-copy :is(p, a, span) { color: #fff; }
 
   @media (max-width: 899px) {
     .ev-hero__grid--split { gap: 1.5rem; }

@@ -24,12 +24,19 @@ export function tieLastWordsHtml(html: string, max = 20): string {
 }
 
 /** Same rule for H2 to H4 headings in rendered rich text, even when the
- * heading text sits inside inline tags such as <strong>. */
-export function tieLastWordsHeadingsHtml(html: string, max = 24): string {
+ * heading text sits inside inline tags such as <strong>. The pair limit is per
+ * level and was measured on every blog post at 375px (H2 32px, H3 and H4 24px
+ * in a 343px column) so a tied pair never overflows. A hyphenated last word is
+ * kept whole instead (wrapped in .no-break) so it cannot split at the hyphen,
+ * and it is not tied to the word before. */
+export function tieLastWordsHeadingsHtml(html: string, maxByLevel: Record<string, number> = { '2': 17, '3': 22, '4': 22 }): string {
   if (typeof html !== 'string' || !html) return html;
-  return html.replace(/(<h([2-4])\b[^>]*>)([\s\S]*?)(<\/h\2>)/gi, (all, open: string, _level: string, inner: string, close: string) => {
+  return html.replace(/(<h([2-4])\b[^>]*>)([\s\S]*?)(<\/h\2>)/gi, (all, open: string, level: string, inner: string, close: string) => {
+    const max = maxByLevel[level] ?? 17;
     const tied = inner.replace(/([^\s<>]+) +([^\s<>]+)((?:\s*<\/[a-z]+>)*\s*)$/i, (pair, prev: string, last: string, end: string) =>
-      prev.length + 1 + last.length > max ? pair : prev + '&nbsp;' + last + end,
+      /\w-\w/.test(last)
+        ? prev + ' <span class="no-break">' + last + '</span>' + end
+        : prev.length + 1 + last.length > max ? pair : prev + '&nbsp;' + last + end,
     );
     return open + tied + close;
   });

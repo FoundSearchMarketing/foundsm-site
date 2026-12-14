@@ -1,5 +1,5 @@
 ---
-import { tieLastWordsHeadingsHtml } from '../lib/noOrphans';
+import { tieLastWords, tieLastWordsHeadingsHtml } from '../lib/noOrphans';
 import type { BlogPost, BlogPostNavigation } from '../lib/blogPosts';
 import { isPanoramicImageSource } from '../lib/sanityImageDimensions';
 import StaleNotice from './StaleNotice.astro';
@@ -23,7 +23,7 @@ const panoramicHero = !post.featuredVideo && isPanoramicImageSource(post.heroIma
       <div class="blog-post__hero-inner">
         <div class="blog-post__hero-copy">
           <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.title }]} />
-          <h1 class="blog-post__title" id="post-title" itemprop="headline">{post.title}</h1>
+          <h1 class="blog-post__title" id="post-title" itemprop="headline">{tieLastWords(post.title, 19)}</h1>
           <div class="blog-post__meta" aria-label="Post metadata">
             {authorLabel && (
               <span class="blog-post__meta-item" itemprop="author" itemscope itemtype="https://schema.org/Person">

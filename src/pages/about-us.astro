@@ -1311,9 +1311,14 @@ const schema = {
 
     .values-layout {
       display: grid;
-      grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
-      gap: 4rem;
+      grid-template-columns: minmax(22rem, 40rem) minmax(0, 1fr);
+      gap: 3rem;
       align-items: start;
+    }
+
+    .values-layout .values-tabs__nav h2 {
+      max-inline-size: none;
+      text-wrap: wrap;
     }
 
     .values-layout .values-tabs__nav {

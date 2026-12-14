@@ -906,6 +906,16 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     }
   }
 
+  /* Tablet stack (641 to 1024): cap the How We Work wheel at 320px,
+     left-aligned at the page edge, so it doesn't make the band tall.
+     Phones keep 240px. */
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .paid-media-work__media :global(img) {
+      max-block-size: 20rem;
+      max-inline-size: 20rem;
+    }
+  }
+
   @media (max-width: 640px) {
     .paid-media-hero {
       padding-block: var(--split-hero-padding-block);

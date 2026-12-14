@@ -309,8 +309,6 @@ const normalizedTabs = tabs.map((tab, index) => ({
 
   @media (max-width: 767px) {
     .insights-articles-tabs {
-      --articles-tabs-item-gap: 5px;
-
       margin-block: 0;
       padding-block: 0;
     }
@@ -319,9 +317,27 @@ const normalizedTabs = tabs.map((tab, index) => ({
       margin-block-start: 12px;
     }
 
+    .insights-articles-tabs__tab-list {
+      column-gap: 16px;
+      row-gap: 12px;
+    }
+
     .insights-articles-tabs__tab {
       font-size: 13px;
       line-height: 24px;
+      color: rgba(141, 198, 63, 0.45);
+    }
+
+    .insights-articles-tabs__tab::after {
+      background: rgba(141, 198, 63, 0.45);
+    }
+
+    .insights-articles-tabs__tab[aria-pressed='true'] {
+      color: #8dc63f;
+    }
+
+    .insights-articles-tabs__tab[aria-pressed='true']::after {
+      background: #8dc63f;
     }
   }
 </style>

@@ -110,7 +110,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (
               <li>
                 <div class="ct-watch__head">
-                  {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
+                  {typeof card.icon === 'string' && card.icon && <span class="ct-watch__chip"><img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" /></span>}
                   {card.title && <h3>{card.title}</h3>}
                 </div>
                 {card.lead && <p class="ct-lead">{card.lead}</p>}
@@ -232,4 +232,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   .hero-art,
   [class$="hero__media"] { background: #fff; }
   [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+  .ct-watch__head .ct-watch__chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.7rem;
+    background: #8dc63f;
+  }
+  .ct-watch__head .ct-watch__chip img {
+    inline-size: 2rem;
+    block-size: 2rem;
+    max-inline-size: none;
+    margin: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
 </style>

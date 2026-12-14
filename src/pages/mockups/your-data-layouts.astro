@@ -19,11 +19,13 @@ const subtitle = page.primaryCards?.subtitle || '';
   robots="noindex, nofollow"
 >
   <main class="mock-page">
-    <p class="mock-note">Internal mockups. Not linked from the site.</p>
+    <div class="mock-shell mock-shell--note">
+      <p class="mock-note">Internal mockups. Not linked from the site.</p>
+    </div>
 
     <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-a">
       <div class="mock-shell">
-        <p class="mock-label" id="mock-a">A</p>
+        <h2 class="mock-label" id="mock-a">Option A</h2>
         <h2>{heading}</h2>
         {subtitle && <p class="mock-sub">{subtitle}</p>}
         <div class="mock-cards">
@@ -42,7 +44,7 @@ const subtitle = page.primaryCards?.subtitle || '';
 
     <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-b">
       <div class="mock-shell">
-        <p class="mock-label" id="mock-b">B</p>
+        <h2 class="mock-label" id="mock-b">Option B</h2>
         <h2>{heading}</h2>
         {subtitle && <p class="mock-sub">{subtitle}</p>}
         <div class="mock-list">
@@ -61,7 +63,7 @@ const subtitle = page.primaryCards?.subtitle || '';
 
     <section class="s26-band s26-band--white mock-option" aria-labelledby="mock-c" data-mock-tabs>
       <div class="mock-shell">
-        <p class="mock-label" id="mock-c">C</p>
+        <h2 class="mock-label" id="mock-c">Option C</h2>
         <h2>{heading}</h2>
         {subtitle && <p class="mock-sub">{subtitle}</p>}
         <div class="mock-tabs">
@@ -76,14 +78,14 @@ const subtitle = page.primaryCards?.subtitle || '';
           <div>
             {cards.map((card, index) => (
               <article class="mock-tabs__panel" id={`mock-panel-${index}`} role="tabpanel" hidden={index !== 0}>
-                <div class="progress-card">
+                <div class="progress-card progress-card--icon">
                   <div class="progress-card__copy">
                     <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}</span>
                     <h3>{card.title}</h3>
                     <div class="progress-card__body" set:html={card.bodyHtml || richHtml([])} />
                   </div>
                   {card.icon && (
-                    <div class="progress-card__media progress-card--icon">
+                    <div class="progress-card__media">
                       <img src={card.icon} alt={`${card.title} icon`} width="48" height="48" />
                     </div>
                   )}
@@ -117,7 +119,18 @@ const subtitle = page.primaryCards?.subtitle || '';
 <style>
   .mock-page { background: #fff; }
   .mock-shell { width: var(--s26-shell); margin-inline: auto; padding-block: 3rem; }
-  .mock-note, .mock-label { color: #8dc63f; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .mock-shell--note { padding-block: 1.5rem 0; }
+  .mock-note { margin: 0; color: #231f20; font-weight: 600; }
+  .mock-label {
+    margin: 0 0 0.75rem;
+    color: #231f20;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
   .mock-sub { margin-top: 0.5rem; }
   .mock-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
   .mock-card, .mock-row { min-width: 0; }
@@ -133,6 +146,19 @@ const subtitle = page.primaryCards?.subtitle || '';
   .mock-tabs__tab { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border: 0; background: transparent; text-align: left; font-weight: 700; color: #231f20; }
   .mock-tabs__bar { width: 0.375rem; align-self: stretch; border-radius: 999px; background: rgba(141, 198, 63, 0.45); }
   .mock-tabs__tab.is-active .mock-tabs__bar { background: #8dc63f; }
+  .mock-tabs .progress-card__media {
+    align-self: start;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding: 1.5rem 1.5rem 0;
+  }
+  .mock-tabs .progress-card__media img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
   @media (max-width: 1024px) {
     .mock-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mock-tabs { grid-template-columns: 1fr; }

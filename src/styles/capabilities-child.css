@@ -214,7 +214,8 @@ body.site-2026 main .capability-child__band-lead {
 
 .wA {
   display: grid;
-  grid-template-columns: repeat(var(--wA-cols, 5), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--wA-cols, 4), minmax(0, 1fr));
+  row-gap: 2rem;
   margin-top: 2.125rem;
   padding: 2rem 0;
   background: var(--h2-paper);
@@ -227,7 +228,8 @@ body.site-2026 main .capability-child__band-lead {
   border-left: 1px solid #d3d8cf;
 }
 
-.wA li:first-child {
+.wA li:first-child,
+.wA li.wA__row-start {
   border-left: 0;
 }
 
@@ -253,6 +255,11 @@ body.site-2026 main .capability-child__band-lead {
   letter-spacing: 0.005em;
   line-height: 1.1;
   text-transform: uppercase;
+}
+
+/* A hyphenated word in a run title stays on one line ("match-type"). */
+.wtitle__word {
+  white-space: nowrap;
 }
 
 .wbody {
@@ -595,6 +602,7 @@ body.site-2026 main .capability-child__band-lead {
 @media (max-width: 600px) {
   .wA {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
     margin-top: 1.5rem;
     padding: 0.375rem 1.375rem;
   }

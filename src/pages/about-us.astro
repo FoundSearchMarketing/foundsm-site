@@ -183,8 +183,10 @@ const schema = {
         <div class="mission-grid">
           {missionCards.map((card) => (
             <article class="mission-card fade-in-up">
-              {card.iconSrc && <img src={card.iconSrc} alt={`${card.title} icon`} width="50" height="50" loading="lazy" />}
-              <h3>{card.title}</h3>
+              <div class="mission-card__title">
+                {card.iconSrc && <img src={card.iconSrc} alt={`${card.title} icon`} width="50" height="50" loading="lazy" />}
+                <h3>{card.title}</h3>
+              </div>
               <div set:html={aboutRichHtml(card.body)} />
             </article>
           ))}
@@ -641,11 +643,29 @@ const schema = {
       background: transparent;
     }
 
-    .mission-card img {
-      width: 3.125rem;
-      height: 3.125rem;
+    .mission-card__title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .mission-card__title img {
+      flex: 0 0 auto;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.3rem;
+      margin: 0;
+      box-sizing: border-box;
       object-fit: contain;
-      margin-bottom: 0.4rem;
+      background: var(--color-primary, #8dc63f);
+      border-radius: 0.55rem;
+    }
+
+    .mission-card__title h3 {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
     }
 
     .mission-card p {

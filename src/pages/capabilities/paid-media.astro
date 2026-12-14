@@ -246,12 +246,14 @@ const journeyTones = ['green', 'green', 'green', 'green'];
         <div class="paid-media-analytics__grid">
           {analyticsCards.map((card) => (
             <article class="paid-media-analytics-card">
-              {card.iconSrc ? (
-                <img class="paid-media-analytics-card__icon" src={card.iconSrc} alt={`${card.title} icon`} loading="lazy" decoding="async" />
-              ) : (
-                <span class="paid-media-placeholder paid-media-placeholder--icon">Missing analytics icon</span>
-              )}
-              <h3>{card.title}</h3>
+              <div class="paid-media-analytics-card__head">
+                {card.iconSrc ? (
+                  <img class="paid-media-analytics-card__icon" src={card.iconSrc} alt={`${card.title} icon`} loading="lazy" decoding="async" />
+                ) : (
+                  <span class="paid-media-placeholder paid-media-placeholder--icon">Missing analytics icon</span>
+                )}
+                <h3>{card.title}</h3>
+              </div>
               <div class="paid-media-rich-text" set:html={card.bodyHtml} />
             </article>
           ))}
@@ -726,14 +728,21 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     gap: 1rem;
   }
 
+  .paid-media-analytics-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
   .paid-media-analytics-card__icon {
-    inline-size: 3rem;
-    block-size: 3rem;
+    flex: 0 0 auto;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
     object-fit: contain;
   }
 
   .paid-media-analytics-card h3 {
-    max-inline-size: 18rem;
+    max-inline-size: none;
     margin: 0;
     color: var(--paid-media-dark);
     font-size: 1.72rem;

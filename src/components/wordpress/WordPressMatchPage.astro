@@ -538,6 +538,23 @@ const firstPartyBullets = [
     text-align: start;
   }
 
+  /* The widget centers a 720px card. Stretch it to the shell and pull the
+     welcome title out of the card padding so it sits on the page edge. */
+  .wp-signal-embed :global(.sq-root) {
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+
+  .wp-signal-embed :global(.sq-welcome) {
+    text-align: start;
+  }
+
+  .wp-signal-embed :global(.sq-welcome .sq-h1) {
+    margin-inline: calc(-1 * clamp(1.5rem, 4vw, 2.75rem)) 0;
+    text-align: start;
+  }
+
   .wp-dark-hero h1 {
     margin: 0;
     color: #fff;

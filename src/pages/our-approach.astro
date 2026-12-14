@@ -124,23 +124,24 @@ const schema = {
 
     <section class="approach-intro s26-band s26-band--white" aria-labelledby="approach-intro-title">
       <div class="approach-shell">
-        {page.intro.eyebrow && <p class="approach-eyebrow">{page.intro.eyebrow}</p>}
-        <h2 id="approach-intro-title">
-          {introHeadingLines.map((line, index) => (
-            <Fragment>{index > 0 && <br />}{line}</Fragment>
-          ))}
-        </h2>
-
         <div class:list={['approach-intro__grid', !introImage && 'approach-intro__grid--without-media']}>
-          <div class="approach-intro__copy" set:html={richHtml(page.intro.body)} />
+          <div class="approach-intro__text">
+            {page.intro.eyebrow && <p class="approach-eyebrow">{page.intro.eyebrow}</p>}
+            <h2 id="approach-intro-title">
+              {introHeadingLines.map((line, index) => (
+                <Fragment>{index > 0 && <br />}{line}</Fragment>
+              ))}
+            </h2>
+            <div class="approach-intro__copy" set:html={richHtml(page.intro.body)} />
+          </div>
 
           {introMedia && (
             <figure class="approach-intro__media" aria-hidden={page.intro.imageAlt ? undefined : 'true'}>
               <MediaAsset
                 src={introMedia.src}
                 alt={introMedia.alt || page.intro.heading || 'Our approach introduction image'}
-                width="424"
-                height="401"
+                width="606"
+                height="341"
                 loading="lazy"
               />
             </figure>
@@ -695,13 +696,19 @@ const schema = {
       letter-spacing: 0;
     }
 
+    /* Text beside an image, as on the homepage: eyebrow, heading and copy share
+       the left column, so the image top lines up with the eyebrow. */
     .approach-intro__grid {
       display: grid;
-      grid-template-columns: var(--split-hero-grid-columns);
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       align-items: start;
-      gap: 3.125rem;
-      margin-block-start: 1.5rem;
+      column-gap: 48px;
+      row-gap: 1.5rem;
       padding-inline: 0;
+    }
+
+    .approach-intro__copy {
+      margin-block-start: 1.5rem;
     }
 
     .approach-intro__grid--without-media {
@@ -720,15 +727,25 @@ const schema = {
 
     .approach-intro__media {
       overflow: hidden;
-      aspect-ratio: 16 / 9;
-      max-block-size: 16rem;
-      border-radius: var(--split-hero-media-radius);
+      inline-size: 100%;
+      max-inline-size: 606px;
+      aspect-ratio: 606 / 341;
+      margin: 0;
+      border-radius: 16px;
       background: var(--color-white);
       --media-asset-inline-size: 100%;
+      --media-asset-block-size: 100%;
       --media-asset-fit: cover;
       --media-asset-position: center;
-      --media-asset-aspect-ratio: var(--split-hero-media-aspect-ratio);
-      --media-asset-radius: var(--split-hero-media-radius);
+      --media-asset-aspect-ratio: 606 / 341;
+      --media-asset-radius: 16px;
+    }
+
+    .approach-intro__media :global(img) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
     }
 
     /* Field + street-map artwork come from .dark-band in global.css. */
@@ -1106,7 +1123,7 @@ const schema = {
       }
 
       .approach-intro__media {
-        display: none;
+        max-inline-size: none;
       }
 
       .approach-callout__grid {

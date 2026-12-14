@@ -50,12 +50,45 @@ const seoDescription = page?.seoDescription || '';
     color: #231f20 !important;
   }
 
-  :global(main .modern-hero__media) {
-    background: #fff;
+  /* The shared hero frame is #e8ebe6. Its scoped rule beats a plain
+     `main .modern-hero__media` selector, so the gray panel stayed behind
+     this square illustration. White wins, and the artwork fills the
+     frame's height instead of being cropped on the right. */
+  :global(body.site-2026 main .modern-hero .modern-hero__media) {
+    background-color: #fff;
+    min-width: 0;
+    max-width: 100%;
   }
 
-  :global(main .modern-hero__media .media-asset) {
-    object-fit: contain !important;
+  :global(body.site-2026 main .modern-hero .modern-hero__media .media-asset) {
+    inline-size: auto;
+    block-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
     object-position: center center;
+  }
+
+  /* Balance was breaking the headline before "One". At the desktop copy
+     width the natural wrap ends line 2 with "One". Narrower than 900px,
+     balance stays so a short line is not a single word. */
+  @media (min-width: 900px) {
+    :global(body.site-2026 main .modern-hero h1) {
+      text-wrap: wrap;
+    }
+
+    :global(body.site-2026 main .modern-hero.modern-hero--split .modern-hero__inner) {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    :global(body.site-2026 main .modern-hero.modern-hero--split .modern-hero__media) {
+      inline-size: 100%;
+      min-block-size: 0;
+      block-size: auto;
+      aspect-ratio: 606 / 341;
+    }
   }
 </style>

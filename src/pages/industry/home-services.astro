@@ -107,7 +107,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
             <li class="hs-problem">
               <div class="hs-problem__head">
                 {typeof card.icon === 'string' && card.icon && (
-                  <img src={card.icon} alt="" width="48" height="48" />
+                  <span class="hs-problem__chip"><img src={card.icon} alt="" width="48" height="48" /></span>
                 )}
                 {card.title && <h3>{card.title}</h3>}
               </div>
@@ -459,5 +459,23 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     .hs-proof__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+  .hs-problem__head .hs-problem__chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.7rem;
+    background: #8dc63f;
+  }
+  .hs-problem__head .hs-problem__chip img {
+    inline-size: 2rem;
+    block-size: 2rem;
+    max-inline-size: none;
+    margin: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
   }
 </style>

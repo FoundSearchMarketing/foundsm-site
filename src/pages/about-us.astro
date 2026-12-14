@@ -101,24 +101,27 @@ const schema = {
   </Fragment>
   <article class="about-modern">
     <section class="about-hero s26-band s26-band--white" aria-labelledby="about-hero-heading">
-      <div class:list={['about-shell about-hero__grid', { 'about-hero__grid--text-only': !heroImage }]}>
-        <div class="about-hero__copy">
-          <HeroBreadcrumbs />
-          <h1 id="about-hero-heading">{page.hero.heading}</h1>
-          <div class="about-hero__text" set:html={aboutRichHtml(page.hero.body)} />
-        </div>
-
-        {heroMedia && (
-          <div class="about-hero__media" aria-hidden={page.hero.imageAlt ? undefined : 'true'}>
-            <MediaAsset
-              src={heroMedia.src}
-              alt={heroMedia.alt || page.hero.heading || 'About Found hero image'}
-              width="682"
-              height="660"
-              loading="eager"
-            />
+      <div class="about-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['about-hero__grid', { 'about-hero__grid--text-only': !heroImage }]}>
+          <div class="about-hero__copy">
+            <h1 id="about-hero-heading">{page.hero.heading}</h1>
+            <div class="about-hero__text" set:html={aboutRichHtml(page.hero.body)} />
           </div>
-        )}
+
+          {heroMedia && (
+            <div class="about-hero__media" aria-hidden={page.hero.imageAlt ? undefined : 'true'}>
+              <MediaAsset
+                src={heroMedia.src}
+                alt={heroMedia.alt || page.hero.heading || 'About Found hero image'}
+                width="606"
+                height="341"
+                loading="eager"
+                fit="cover"
+              />
+            </div>
+          )}
+        </div>
       </div>
     </section>
 
@@ -409,6 +412,13 @@ const schema = {
     }
 
     .about-modern h1,
+    .about-modern h2,
+    .about-modern h3 {
+      text-align: start;
+      text-wrap: balance;
+    }
+
+    .about-modern h1,
     .about-modern h2 {
       font-family: var(--font-heading);
       line-height: 1.08;
@@ -499,10 +509,10 @@ const schema = {
 
     .about-hero__grid {
       display: grid;
-      gap: 2.5rem 3rem;
+      gap: 1.5rem;
       align-items: start;
-      inline-size: var(--s26-shell);
-      margin-inline: auto;
+      margin-top: 1.375rem;
+      inline-size: 100%;
     }
 
     .about-hero__copy {
@@ -523,11 +533,13 @@ const schema = {
 
     .about-hero__media {
       display: block;
+      width: 100%;
       overflow: hidden;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 343 / 193;
       border-radius: 1rem;
+      background: #fff;
       --media-asset-inline-size: 100%;
-      --media-asset-aspect-ratio: 16 / 9;
+      --media-asset-aspect-ratio: 343 / 193;
       --media-asset-fit: cover;
       --media-asset-radius: 1rem;
     }
@@ -699,16 +711,6 @@ const schema = {
       background: var(--about-ink);
       color: #ffffff;
       overflow: hidden;
-    }
-
-    .values-tabs::before {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background-image: url("/images/pages/our-approach/topography-light.svg");
-      background-size: 34rem;
-      opacity: 0.08;
-      pointer-events: none;
     }
 
     .values-tabs > * {
@@ -992,6 +994,19 @@ const schema = {
       }
     }
 
+    @media (min-width: 900px) {
+      .about-hero__grid:not(.about-hero__grid--text-only) {
+        grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+        align-items: start;
+        gap: 48px;
+      }
+
+      .about-hero__media {
+        aspect-ratio: 606 / 341;
+        --media-asset-aspect-ratio: 606 / 341;
+      }
+    }
+
     @media (min-width: 1025px) {
       .about-shell:not(.about-hero__grid) {
         inline-size: var(--s26-shell);
@@ -1002,10 +1017,10 @@ const schema = {
         padding: 6.25rem 0;
       }
 
-      .about-hero__grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      .about-hero__grid:not(.about-hero__grid--text-only) {
+        grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
         align-items: start;
-        gap: 2.5rem 3rem;
+        gap: 48px;
       }
 
       .about-hero__copy {
@@ -1021,7 +1036,8 @@ const schema = {
         display: block;
         position: relative;
         margin-block-start: 0;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 606 / 341;
+        --media-asset-aspect-ratio: 606 / 341;
       }
 
       .about-who__grid {
@@ -1347,7 +1363,7 @@ const schema = {
 
     .values-layout .values-tabs__nav h2 {
       max-inline-size: none;
-      text-wrap: wrap;
+      text-wrap: balance;
     }
 
     .values-layout .values-tabs__nav {

@@ -267,4 +267,10 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     }
     .ev-hero__media { aspect-ratio: 606 / 341; }
   }
+
+  /* Tablet (700-1023): the past-event and learning cards ran three across with ~177px of text, so titles broke one or two words a line (Getting AI / Initiatives / Over the / Finish Line). 1440 and 375 are unchanged. */
+  @media (min-width: 700px) and (max-width: 1023px) {
+    .ev-cards--past,
+    .ev-cards--learning { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

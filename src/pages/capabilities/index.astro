@@ -257,6 +257,15 @@ const schema = {
     --media-asset-fit: cover;
   }
 
+  /* Inner-hero standard at 375: the film fills its 343x193 frame. The
+     homepage film's phone treatment (contain at 92%) stays on the homepage. */
+  @media (max-width: 640px) {
+    .capabilities-hero__media :global(video) {
+      object-fit: cover;
+      transform: none;
+    }
+  }
+
   .capabilities-hero__text :global(p) {
     margin: 0;
   }

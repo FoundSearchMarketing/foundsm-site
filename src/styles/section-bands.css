@@ -280,6 +280,32 @@ section.s26-band:has(> .statement-band) :is(a.btn--primary, .btn--primary) {
   color: #fff !important;
 }
 
+/* Shared compact callout. Same shell as the hub strips: text at the 45px edge
+   at 1440 (16px at 375), 24px of padding, and at least 162px tall. The split
+   statement band is a different component and is not part of this. */
+body.site-2026 main .modern-cta.s26-callout {
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 10.125rem;
+  padding-block: 1.5rem !important;
+  padding-inline: 0 !important;
+}
+
+body.site-2026 main .modern-cta.s26-callout .modern-cta__inner {
+  width: var(--s26-shell) !important;
+  inline-size: var(--s26-shell) !important;
+  max-inline-size: none !important;
+  margin-inline: auto !important;
+}
+
+/* One display line beside the button. 2.75rem wraps the longer titles and
+   pushes the strip past 162px; 2rem is the h2 floor and keeps the strip there. */
+body.site-2026 main .modern-cta.s26-callout h2 {
+  font-size: 2rem !important;
+  line-height: 1.05 !important;
+}
+
 /* A green form cannot follow a green section. That section becomes black. */
 :is(
   .s26-band--mint:has(+ .s26-band > .home2-talk),

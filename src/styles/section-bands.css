@@ -581,6 +581,16 @@ body.site-2026 main .modern-cta--green :is(a.btn, .btn) {
   color: #231f20 !important;
 }
 
+/* White progress cards on an ink band keep the standard tab-card type:
+   ink headings and body, green counter. Dark cards stay white. */
+.s26-band--ink .progress-card:not(.progress-card--on-dark) :is(h1, h2, h3, h4, p, li) {
+  color: #231f20 !important;
+}
+
+.s26-band--ink .progress-card:not(.progress-card--on-dark) .progress-card__count {
+  color: #8dc63f !important;
+}
+
 .s26-band--ink .card-grid-section--dark .modern-card :is(h1, h2, h3, h4, p, li, a, span) {
   color: #fff !important;
 }

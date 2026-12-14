@@ -42,6 +42,8 @@ if (path !== '/') {
   parts.forEach((part, index) => {
     acc += `/${part}`;
     const last = index === parts.length - 1;
+    // /lp/ has no index page. Drop that middle crumb so trails read Home / page.
+    if (!last && part === 'lp') return;
     derived.push(last ? { label: labelFor(part) } : { label: labelFor(part), href: `${acc}/` });
   });
 }

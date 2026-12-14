@@ -25,7 +25,6 @@ const asText = (value: unknown) =>
   Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
 
 const heroTitle = hero?.title || '';
-const heroEyebrow = hero?.eyebrow || '';
 const heroIntro = richHtml(hero?.intro);
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
@@ -90,7 +89,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
       <div class="pmc-shell">
         <HeroBreadcrumbs />
         <div class="pmc-hero__copy">
-          {heroEyebrow && <p class="home2-eyebrow">{heroEyebrow}</p>}
           <h1 id="pmc-hero-title">{heroTitle}</h1>
           {heroIntro && <div class="pmc-copy" set:html={heroIntro} />}
           {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
@@ -290,9 +288,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     min-width: 0;
   }
   .pmc-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
-  .pmc-hero :global(.hero-crumbs),
-  .pmc-hero :global(.home2-eyebrow),
-  .pmc-split :global(.home2-eyebrow) { margin-bottom: 0; }
+  .pmc-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .pmc-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .pmc-copy :global(p),
   .pmc-lead,
   .pmc-sub { margin: 0; }

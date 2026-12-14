@@ -279,4 +279,20 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
+  /* Compact strip on desktop, like the shared compact callout: 24px band
+     padding, at least 162px tall, the green button inline at the right edge
+     beside the copy instead of stacked under it. */
+  @media (min-width: 1100px) {
+    .capabilities-callout :global(.statement-band__inner) {
+      align-items: center;
+      min-block-size: calc(10.125rem - 3rem);
+    }
+
+    .capabilities-callout :global(.statement-band__aside) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 2rem;
+    }
+  }
+
 </style>

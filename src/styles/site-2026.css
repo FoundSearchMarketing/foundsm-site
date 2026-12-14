@@ -340,3 +340,51 @@ body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
     text-wrap: nowrap !important;
   }
 }
+
+/* Desktop: a long page title wrapped the webinar trail to two lines and
+   pushed the H1 down (registration page at 1440). The trail stays on one
+   line; the current page (the H1 right below) trims with an ellipsis.
+   Mobile uses the shared one-line trail above. */
+@media (min-width: 900px) {
+  body.site-2026 main .webinar-hero__copy {
+    min-inline-size: 0;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs {
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs li {
+    flex: none;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs li:last-child {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  body.site-2026 main .webinar-hero .hero-crumbs [aria-current='page'] {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Small phones: the H1 token is a touch wider than the column for these
+   headings, which left one word alone on the last line. Scale with the
+   viewport just enough for the last two words to share a line. */
+@media (max-width: 480px) {
+  body.site-2026 main .webinar-hero h1 {
+    font-size: min(2.15rem, 9vw) !important;
+  }
+
+  body.site-2026 main .wp-signal-hero h1 {
+    font-size: min(2.15rem, 7.6vw) !important;
+  }
+}

@@ -75,7 +75,13 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
         </div>
         <aside class="webinar-form-card" aria-label={page.formHeading}>
           <img src={resourceImage(page.heroImage)} alt={page.heroImageAlt} width="1024" height="576" loading="eager" fetchpriority="high" />
-          <h2>{page.formHeading}</h2>
+          <h2>{(() => {
+            // Keep the last two words together so one word never sits alone.
+            const words = (page.formHeading || '').split(' ');
+            return words.length > 2
+              ? <>{words.slice(0, -2).join(' ')}{' '}<span class="webinar-form-card__pair">{words.slice(-2).join(' ')}</span></>
+              : page.formHeading;
+          })()}</h2>
         </aside>
       </div>
     </section>
@@ -469,6 +475,10 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     aspect-ratio: 606 / 341;
     object-fit: cover;
     border-radius: 1rem 1rem 0 0;
+  }
+
+  .webinar-form-card__pair {
+    white-space: nowrap;
   }
 
   .webinar-form-card h2 {

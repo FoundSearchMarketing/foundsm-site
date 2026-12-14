@@ -211,6 +211,13 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     background: #fff;
   }
 
+  /* Stacked hero on phones: the same 24px text-to-media gap as the other inner heroes. */
+  @media (max-width: 899px) {
+    .resource-hero__image {
+      margin-block-start: 24px;
+    }
+  }
+
   .resource-breadcrumb {
     background: #f2f3f2;
     color: #868585;

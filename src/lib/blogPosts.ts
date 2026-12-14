@@ -514,7 +514,11 @@ function renderBlock(block: SanityBlock, slugs: Set<string>, state: RenderState,
   if (style === 'blockquote') return `<blockquote><p>${inner}</p></blockquote>`;
   if (/^h[1-6]$/.test(style)) {
     const id = style === 'h2' ? ` id="section${++state.sectionCount}"` : '';
-    return `<${style}${id}>${inner}</${style}>`;
+    // The post title is the only H1 on the page, so a body h1 block renders
+    // as an h2 with the standard body H2 styling. It takes no section id, so
+    // the existing section anchors keep their numbers.
+    const tag = style === 'h1' ? 'h2' : style;
+    return `<${tag}${id}>${inner}</${tag}>`;
   }
 
   return `<p>${inner}</p>`;

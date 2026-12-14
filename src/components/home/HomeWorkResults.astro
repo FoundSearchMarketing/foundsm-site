@@ -16,13 +16,14 @@ interface Props {
 
 const { work, logos, quote, quoteName, quoteRole, dots } = Astro.props;
 const logoLoop = [...logos, ...logos];
+import { tieLastWords } from '../../lib/noOrphans';
 ---
 
 <section class="home2-section home2-work" id="work" aria-labelledby="home2-work-title">
   <div class="home2-shell home2-work__inner">
     {logos.length > 0 && (
       <div class="home2-logos">
-        <h2 id="home2-logos-title">{work.logosHeading}</h2>
+        <h2 id="home2-logos-title">{tieLastWords(work.logosHeading)}</h2>
         <div class="home2-marquee" aria-label="Client logos">
           <div class="home2-marquee__track">
             {logoLoop.map((logo, index) => (

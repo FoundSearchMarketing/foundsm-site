@@ -11,6 +11,7 @@ import '../../styles/homepage-v2.css';
 import HomeProofStats from './HomeProofStats.astro';
 import HomeWorkResults from './HomeWorkResults.astro';
 import HomeTalk from './HomeTalk.astro';
+import { tieLastWords } from '../../lib/noOrphans';
 import { mergeHomePageData, type HomePageData } from '../../lib/homePageData';
 import {
   buildRoasDots,
@@ -109,7 +110,7 @@ const proof = [
     <div class="home2-shell home2-practices__inner">
       <div class="home2-head">
         <p class="home2-eyebrow">{content.practices.eyebrow}</p>
-        <h2 id="home2-practices-title">{content.practices.heading}</h2>
+        <h2 id="home2-practices-title">{tieLastWords(content.practices.heading)}</h2>
         <p>{content.practices.intro}</p>
       </div>
       <div class="home2-practices__grid">

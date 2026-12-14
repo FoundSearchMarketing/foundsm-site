@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import CtaPanel from '../../components/modern/CtaPanel.astro';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { richHtml, richText } from '../../lib/fixedPageRender';
+import { homeV2Content } from '../../lib/homeV2Content';
+import '../../styles/homepage-v2.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'found-ai-meetup' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const splits = sections.filter((section: { _type?: string }) => section._type === 'splitFeatureBlock');
+
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const details = sections.find((section: { _type?: string }) => section._type === 'cardGridBlock');
+const backstory = splits[0];
+const closing = sections.find((section: { _type?: string }) => section._type === 'modernCtaBlock');
+const notify = splits[1];
+
+const asText = (value: unknown) =>
+  Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
+
+const heroTitle = hero?.title || '';
+const heroEyebrow = hero?.eyebrow || '';
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const detailsTitle = details?.title || '';
+const detailsSubtitle = details?.subtitle || '';
+const detailCards = Array.isArray(details?.cards) ? details.cards : [];
+
+const backTitle = backstory?.title || '';
+const backEyebrow = backstory?.eyebrow || '';
+const backBody = richHtml(backstory?.body);
+const backImage = typeof backstory?.image === 'string' ? backstory.image : '';
+const backAlt = backstory?.imageAlt || '';
+
+const closingTitle = asText(closing?.title);
+const closingText = asText(closing?.body);
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const notifyTitle = notify?.title || '';
+const notifyEyebrow = notify?.eyebrow || '';
+const notifyBody = richHtml(notify?.body);
+const notifyCta = notify?.cta?.label && notify?.cta?.href ? notify.cta : null;
+
+const talk = homeV2Content.talk;
+const title = page?.seoTitle || 'Found AI Meetup — Monthly AI Meetup for Marketers & SEOs';
+const description = page?.seoDescription || '';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/found-ai-meetup/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  robots={page?.robots}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="fam-page">
+    <section class="fam-hero s26-band s26-band--white" aria-labelledby="fam-hero-title">
+      <div class="fam-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['fam-hero__grid', { 'fam-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="fam-hero__copy">
+            {heroEyebrow && <p class="home2-eyebrow">{heroEyebrow}</p>}
+            <h1 id="fam-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="fam-copy" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="fam-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {detailsTitle && (
+      <section class="fam-list s26-band s26-band--mint" aria-labelledby="fam-details-title">
+        <div class="fam-shell">
+          <h2 id="fam-details-title">{detailsTitle}</h2>
+          {detailsSubtitle && <p class="fam-sub">{detailsSubtitle}</p>}
+          <ul class="fam-cards">
+            {detailCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+              <li>
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="fam-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="fam-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {backTitle && (
+      <section class="fam-split s26-band s26-band--white" aria-labelledby="fam-back-title">
+        <div class="fam-shell">
+          <div class:list={['fam-split__grid', { 'fam-split__grid--media': Boolean(backImage) }]}>
+            <div class="fam-split__copy">
+              {backEyebrow && <p class="home2-eyebrow">{backEyebrow}</p>}
+              <h2 id="fam-back-title">{backTitle}</h2>
+              {backBody && <div class="fam-copy" set:html={backBody} />}
+            </div>
+            {backImage && (
+              <div class="fam-split__media">
+                <img src={backImage} alt={backAlt} width="606" height="341" />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {(closingTitle || closingCta) && (
+      <CtaPanel
+        title={closingTitle || undefined}
+        body={closingText || undefined}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
+    )}
+
+    {notifyTitle && (
+      <section class="fam-split s26-band s26-band--white" aria-labelledby="fam-notify-title">
+        <div class="fam-shell fam-split__copy">
+          {notifyEyebrow && <p class="home2-eyebrow">{notifyEyebrow}</p>}
+          <h2 id="fam-notify-title">{notifyTitle}</h2>
+          {notifyBody && <div class="fam-copy" set:html={notifyBody} />}
+          {notifyCta && <a class="btn btn--primary" href={notifyCta.href}>{notifyCta.label}</a>}
+        </div>
+      </section>
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .fam-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .fam-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .fam-shell { width: var(--s26-shell); margin-inline: auto; }
+  .fam-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .fam-hero__grid { margin-top: 1.375rem; }
+  .fam-hero__grid,
+  .fam-hero__copy,
+  .fam-split__copy {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .fam-hero__copy { gap: 1.375rem; }
+  .fam-hero :global(.hero-crumbs),
+  .fam-page :global(.home2-eyebrow) { margin-bottom: 0; }
+  .fam-copy :global(p),
+  .fam-lead,
+  .fam-sub { margin: 0; }
+  .fam-copy :global(p + p) { margin-top: 0.875rem; }
+  .fam-copy,
+  .fam-sub { max-width: 46rem; color: #4a4547; }
+  .fam-hero__media,
+  .fam-split__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
+  .fam-hero__media img,
+  .fam-split__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fam-list,
+  .fam-split { padding-block: var(--s26-section); }
+  .fam-list h2 { margin-bottom: 0.75rem; }
+  .fam-sub { margin-bottom: 1.75rem; }
+  .fam-cards { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .fam-cards li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+  .fam-lead { font-weight: 700; }
+
+  @media (max-width: 899px) {
+    .fam-hero__grid--split,
+    .fam-split__grid--media { gap: 1.5rem; }
+  }
+
+  @media (min-width: 700px) {
+    .fam-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .fam-hero__grid--split,
+    .fam-split__grid--media {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .fam-hero__media,
+    .fam-split__media { aspect-ratio: 606 / 341; }
+  }
+</style>

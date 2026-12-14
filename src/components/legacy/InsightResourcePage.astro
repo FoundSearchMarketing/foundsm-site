@@ -500,23 +500,21 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
   }
 
   .video-page {
-    background: #fff;
-    padding: 100px 25px;
+    background: transparent;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
   }
 
   .video-page__inner {
-    inline-size: min(100%, 1400px);
+    width: var(--s26-shell);
+    inline-size: var(--s26-shell);
     margin-inline: auto;
   }
 
   .video-page h1 {
-    margin: 0 0 32px;
+    margin: 1.375rem 0 1.75rem;
     color: #231f20;
-    font-family: var(--font-heading);
-    font-size: 60px;
-    font-weight: 900;
-    line-height: 65px;
-    letter-spacing: 0;
+    text-align: start;
+    text-wrap: balance;
   }
 
   .video-page__frame {
@@ -889,7 +887,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     }
 
     .video-page {
-      padding: 50px 12px;
+      padding: 3rem 0;
     }
 
     .video-page h1 {

@@ -20,6 +20,8 @@ interface CtaLink {
 
 interface Props {
   eyebrow?: string;
+  /** Current-page breadcrumb label. Uses the page title's casing instead of title-casing the slug. */
+  breadcrumbLabel?: string;
   title: string;
   intro?: string | string[];
   introHtml?: string;
@@ -39,7 +41,7 @@ interface Props {
 }
 
 const {
-  eyebrow,
+  breadcrumbLabel,
   title,
   intro,
   introHtml,
@@ -59,6 +61,9 @@ const {
 } = Astro.props;
 
 const paragraphs = Array.isArray(intro) ? intro : intro ? [intro] : [];
+const breadcrumbCrumbs = breadcrumbLabel
+  ? [{ label: 'Home', href: '/' }, { label: breadcrumbLabel }]
+  : undefined;
 const heroClass = [
   'modern-hero',
   `modern-hero--${tone}`,
@@ -80,8 +85,7 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
 <section class={heroClass} style={heroStyle} aria-labelledby={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hero-heading`}>
   <div class="modern-hero__inner">
     <div class="modern-hero__copy">
-      <HeroBreadcrumbs />
-      {eyebrow && <p class="modern-hero__eyebrow">{eyebrow}</p>}
+      <HeroBreadcrumbs crumbs={breadcrumbCrumbs} />
       <h1 id={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hero-heading`}>{title}</h1>
       {introHtml ? (
         <div class="modern-hero__intro" set:html={introHtml} />
@@ -160,11 +164,6 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
   .modern-hero__copy {
     display: grid;
     gap: 1.35rem;
-  }
-
-  /* The crumb's own bottom margin would stack on the grid gap. */
-  .modern-hero__copy > :global(.hero-crumbs):has(+ .modern-hero__eyebrow) {
-    margin-bottom: 0;
   }
 
   .modern-hero__eyebrow {

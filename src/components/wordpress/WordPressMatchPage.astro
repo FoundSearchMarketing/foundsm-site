@@ -2,6 +2,9 @@
 import { legacyUploadAsset, normalizeLegacyAssetUrl } from '../../lib/legacyAssets';
 import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import CtaPanel from '../modern/CtaPanel.astro';
+import HomeTalk from '../home/HomeTalk.astro';
+import { homeV2Content } from '../../lib/homeV2Content';
+import '../../styles/homepage-v2.css';
 
 interface InsightPost {
   title: string;
@@ -180,16 +183,21 @@ const firstPartyBullets = [
 )}
 
 {variant === 'signal-quiz' && (
-  <section class="wp-dark-hero wp-signal-hero dark-band s26-band s26-band--white" aria-labelledby="signal-title">
-    <div class="wp-shell wp-centered">
-      <HeroBreadcrumbs />
-      <h1 id="signal-title">Curious where your organization<br class="desktop-break" /> stands?</h1>
-      <p>Take the quiz to find out.</p>
-      <div class="wp-signal-embed" id="signal-quiz">
-        <script is:inline src="https://quiz.foundsm.com/embed.js" defer></script>
+  <>
+    <section class="wp-signal-hero s26-band s26-band--white" aria-labelledby="signal-title">
+      <div class="wp-shell">
+        <HeroBreadcrumbs />
+        <h1 id="signal-title">Curious where your organization stands?</h1>
+        <p>Take the quiz to find out.</p>
+        <div class="wp-signal-embed" id="signal-quiz">
+          <script is:inline src="https://quiz.foundsm.com/embed.js" defer></script>
+        </div>
       </div>
+    </section>
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={homeV2Content.talk} />
     </div>
-  </section>
+  </>
 )}
 
 {variant === 'whitepapers-index' && (
@@ -489,7 +497,29 @@ const firstPartyBullets = [
   }
 
   .wp-signal-hero {
-    padding-block: 7.1rem 6.25rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    background: #fff;
+    color: #231f20;
+  }
+
+  .wp-signal-hero .wp-shell {
+    width: var(--s26-shell);
+    inline-size: var(--s26-shell);
+    text-align: start;
+  }
+
+  .wp-signal-hero h1 {
+    margin: 1.375rem 0 0;
+    color: #231f20;
+    text-align: start;
+    text-wrap: balance;
+  }
+
+  .wp-signal-hero p {
+    max-width: 40rem;
+    margin: 1.375rem 0 0;
+    color: #4a4547;
+    text-align: start;
   }
 
   .wp-dark-hero h1 {
@@ -509,9 +539,9 @@ const firstPartyBullets = [
   }
 
   .wp-signal-embed {
-    inline-size: min(100%, 63rem);
+    inline-size: 100%;
     min-block-size: 32rem;
-    margin: 2rem auto 0;
+    margin: 2rem 0 0;
     border-radius: 0.75rem;
     background: #fff;
     color: #231f20;

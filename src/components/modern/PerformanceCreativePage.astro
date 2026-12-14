@@ -789,6 +789,14 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     }
   }
 
+  /* Tablet: the photo took about 70% of the card and the copy ran three or
+     four words a line. Split the card evenly; 1440 and 375 are unchanged. */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .pc-tabs__panel .progress-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
   @media (max-width: 767px) {
     /* The photo sits above the 03/04 counter. 1.25rem left 20px; the stack gap is 24px. */
     .pc-tabs__panel .progress-card__copy {

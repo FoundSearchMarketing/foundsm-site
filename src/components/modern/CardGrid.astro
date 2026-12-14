@@ -93,7 +93,11 @@ const sectionClasses = [
           {variant === 'numbered' && <p class="modern-card__number">{card.number || String(index + 1).padStart(2, '0')}</p>}
           <div class="modern-card__header">
             {cardIcon(card) && (
-              <img class="modern-card__icon" src={cardIcon(card)} alt="" loading="lazy" decoding="async" />
+              accountBand ? (
+                <img class="modern-card__icon" src={cardIcon(card)} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="modern-card__chip"><img class="modern-card__icon" src={cardIcon(card)} alt="" loading="lazy" decoding="async" /></span>
+              )
             )}
             <div class="modern-card__heading-group">
               {card.meta && <p class="modern-card__meta">{card.meta}</p>}
@@ -496,5 +500,22 @@ const sectionClasses = [
     .card-grid-section--event .modern-card__date span:nth-child(2) {
       font-size: 2rem;
     }
+  }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading.
+     The account band already draws its own chip on the image itself. */
+  .modern-card__chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.7rem;
+    background: #8dc63f;
+  }
+  .modern-card__chip .modern-card__icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
   }
 </style>

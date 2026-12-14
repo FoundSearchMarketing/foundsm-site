@@ -33,7 +33,7 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
 
 <section class="author-detail-hero" aria-labelledby="author-detail-heading">
   <div class="author-detail-hero__inner">
-    <HeroBreadcrumbs onDark crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: 'Authors', href: '/insights/authors/' }, { label: author.name }]} />
+    <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: 'Authors', href: '/insights/authors/' }, { label: author.name }]} />
     <h2 id="author-detail-heading">About the Author</h2>
     {decorativeImage && <img class="author-detail-hero__mark" src={decorativeImage} alt="" width="70" height="72" loading="eager" decoding="async" />}
   </div>
@@ -155,6 +155,29 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
 </section>
 
 <style>
+  :global(body.author-detail-page) {
+    background: #ffffff;
+  }
+
+  :global(body.author-detail-page main) {
+    background: #ffffff;
+  }
+
+  :global(body.author-detail-page .site-header) {
+    position: sticky;
+    border-bottom-color: transparent;
+  }
+
+  :global(body.author-detail-page .site-header__inner) {
+    align-items: start;
+    min-block-size: 143px;
+    padding-block: 29px 0;
+  }
+
+  :global(body.author-detail-page .site-footer__brand) {
+    display: none;
+  }
+
   .author-detail-hero {
     background: #231f20;
     color: #ffffff;
@@ -162,27 +185,23 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
 
   .author-detail-hero__inner {
     position: relative;
-    display: grid;
-    justify-items: start;
-    align-items: start;
-    gap: 1rem;
-    inline-size: var(--s26-shell);
-    min-block-size: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    inline-size: min(calc(100% - 50px), 1040px);
+    min-block-size: 145px;
     margin-inline: auto;
-    padding-block: 2.5rem 2rem;
+    padding-block-start: 35px;
   }
 
   .author-detail-hero h2 {
-    margin: 0;
-    max-inline-size: none;
+    margin: 0 0 20px;
     color: #ffffff;
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-size: 60px;
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 65px;
     letter-spacing: 0;
-    text-align: start;
-    text-wrap: wrap;
   }
 
   .author-detail-hero__mark {
@@ -198,16 +217,13 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
   }
 
   .author-profile-detail__inner {
-    inline-size: var(--s26-shell);
+    inline-size: min(calc(100% - 50px), 1040px);
     margin-inline: auto;
-    padding-block: 4rem 4.5rem;
+    padding-block: 66px 65px;
   }
 
   .author-profile-detail__heading {
-    margin: 0 0 2rem;
-    max-inline-size: none;
-    text-align: start;
-    text-wrap: wrap;
+    margin: 0 0 32px 12px;
     color: #333333;
     font-family: var(--font-body);
     font-size: 40px;
@@ -299,20 +315,22 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
   }
 
   .author-latest-posts {
-    background-color: #eef1ec;
-    background-image: none;
+    border-block-end: 20px solid #414042;
+    background-color: #f2f3f2;
+    background-image: url('/images/pages/our-approach/topography-light.svg');
+    background-position: center top;
+    background-repeat: repeat;
     color: #231f20;
   }
 
   .author-latest-posts__inner {
-    inline-size: var(--s26-shell);
+    inline-size: min(calc(100% - 50px), 1040px);
     margin-inline: auto;
     padding-block: 55px 75px;
   }
 
   .author-latest-posts__heading {
-    margin: 0 0 1.25rem;
-    text-align: start;
+    margin: 0 0 20px 12px;
     color: #414042;
     font-size: 20px;
     font-weight: 300;
@@ -389,10 +407,42 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
   }
 
   @media (max-width: 1024px) {
+    /* overflow-x: clip keeps the menu toggle's translateX(12px) from widening the
+       page. On phones the header grid has no column gap, so the shift pushes the
+       toggle 12px past the viewport; the clipped part is transparent button area. */
+    :global(body.author-detail-page .site-header__inner) {
+      inline-size: 100%;
+      min-block-size: 65px;
+      margin-inline: 0;
+      padding: 6px 0 0 25px;
+      overflow-x: clip;
+    }
+
+    :global(body.author-detail-page .site-header__logo) {
+      inline-size: 125px;
+      block-size: 30px;
+      margin-block-start: 12px;
+    }
+
+    :global(body.author-detail-page .site-header__menu-toggle) {
+      inline-size: 53px;
+      block-size: 53px;
+      transform: translateX(12px);
+    }
+
+    :global(body.author-detail-page .site-header__menu-icon) {
+      inline-size: 35px;
+      block-size: 35px;
+    }
+
+    .author-detail-hero {
+      margin-block-start: 50px;
+    }
+
     .author-detail-hero__inner {
-      inline-size: var(--s26-shell);
-      min-block-size: 0;
-      padding: 1.5rem 0 1.25rem;
+      inline-size: 100%;
+      min-block-size: 132px;
+      padding: 25px 25px 0;
     }
 
     .author-detail-hero h2 {
@@ -406,19 +456,19 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
     }
 
     .author-profile-detail__inner {
-      inline-size: var(--s26-shell);
-      padding: 2rem 0 3rem;
+      inline-size: 100%;
+      padding: 10px 20px 58px;
     }
 
     .author-profile-detail__heading {
-      inline-size: 100%;
-      margin: 0 0 1.5rem;
-      font-size: 2rem;
-      line-height: 1.15;
+      inline-size: min(345px, calc(100vw - 45px));
+      margin: 0 0 35px 10px;
+      font-size: 34px;
+      line-height: 42px;
     }
 
     .author-profile-detail__heading--compact {
-      inline-size: 100%;
+      inline-size: min(360px, calc(100vw - 30px));
     }
 
     .author-profile-detail__heading span:first-child {
@@ -470,12 +520,12 @@ const normalizePost = (post: LegacyAuthorLatestPost) => ({
     }
 
     .author-latest-posts__inner {
-      inline-size: var(--s26-shell);
-      padding: 2.5rem 0 3rem;
+      inline-size: 100%;
+      padding: 57px 20px 65px;
     }
 
     .author-latest-posts__heading {
-      margin: 0 0 1.25rem;
+      margin: 0 0 20px 11px;
       font-size: 24px;
       letter-spacing: 10px;
       line-height: 30px;

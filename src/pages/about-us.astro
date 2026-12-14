@@ -102,9 +102,9 @@ const schema = {
   <article class="about-modern">
     <section class="about-hero s26-band s26-band--white" aria-labelledby="about-hero-heading">
       <div class="about-shell">
-        <HeroBreadcrumbs />
         <div class:list={['about-hero__grid', { 'about-hero__grid--text-only': !heroImage }]}>
           <div class="about-hero__copy">
+            <HeroBreadcrumbs />
             <h1 id="about-hero-heading">{page.hero.heading}</h1>
             <div class="about-hero__text" set:html={aboutRichHtml(page.hero.body)} />
           </div>
@@ -502,7 +502,7 @@ const schema = {
 
     .about-hero {
       display: grid;
-      align-items: center;
+      align-items: start;
       padding-block: var(--split-hero-padding-block);
       background: #ffffff;
     }
@@ -511,7 +511,6 @@ const schema = {
       display: grid;
       gap: 1.5rem;
       align-items: start;
-      margin-top: 1.375rem;
       inline-size: 100%;
     }
 

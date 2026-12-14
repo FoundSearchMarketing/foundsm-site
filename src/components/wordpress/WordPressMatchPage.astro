@@ -122,8 +122,6 @@ const insightPosts = (posts.length ? posts.slice(0, 6) : fallbackPosts).map((pos
   imageSrc: normalizeLegacyAssetUrl(post.imageSrc),
   videoSrc: normalizeLegacyAssetUrl(post.videoSrc),
 }));
-const firstPartyHeroImage = legacyUploadAsset('2026/03/first-party-whitepaper-feature.webp');
-
 const firstPartyBullets = [
   {
     lead: 'Why browser-side tracking is collapsing',
@@ -295,11 +293,12 @@ const firstPartyBullets = [
 {variant === 'first-party-data' && (
   <>
     <section class="wp-first-party-hero s26-band s26-band--white" aria-labelledby="first-party-title">
-      <div class="wp-first-party-hero__bg" style={`--first-party-hero-bg: url('${firstPartyHeroImage}')`} aria-hidden="true"></div>
       <div class="wp-first-party-hero__inner">
-        <HeroBreadcrumbs />
         <div class="wp-first-party-hero__grid">
-          <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
+          <div class="wp-first-party-hero__copy">
+            <HeroBreadcrumbs />
+            <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
+          </div>
           <aside class="wp-download-card" id="wp-download-card" aria-labelledby="download-title">
             <h2 id="download-title">Download Now</h2>
             <div class="_form_6"></div>
@@ -307,37 +306,48 @@ const firstPartyBullets = [
         </div>
       </div>
     </section>
-    <section class="wp-first-party-body s26-band s26-band--mint">
+    <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-unlock">
       <div class="wp-first-party-body__grid">
-      <div class="wp-first-party-copy">
-        <h2>Unlock the Profit Potential of Your First-Party Data</h2>
-        <p>AI has permanently rewritten the rules of digital advertising. With Google, Meta, and other major ad platforms shifting to black-box, machine-learning systems, marketers can no longer rely on manual optimization, pixel-based tracking, or surface-level conversion events. The brands that win in this new landscape will be the ones that control and activate their own first-party data.</p>
-        <p><strong><em>This white paper is your blueprint for doing exactly that.</em></strong><br />In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
-        <h2>What You'll Gain</h2>
-        <p>Marketers, revenue leaders, and technical operators will walk away with a deep understanding of:</p>
-        <ul class="wp-first-party-gains">
-          {firstPartyBullets.map((item) => <li><strong>{item.lead}</strong>{item.body}</li>)}
-        </ul>
-        <h2>Who This Is For</h2>
-        <p>This resource is designed for <strong>Revenue Operations, Marketing Operations, Data Engineering, and Paid Media leaders</strong> who need more than conceptual advice and recognize the need for a detailed architectural plan.</p>
-        <p>If you're responsible for scaling revenue, improving measurement, or modernizing your marketing infrastructure, this white paper will give you the strategic clarity and technical depth required to build an AI-ready organization.</p>
-        <p><strong>Download the white paper to learn how first-party data becomes your most powerful profit lever and how to engineer the closed-loop system that drives sustainable, measurable growth.</strong></p>
-      </div>
-
-      <aside class="wp-first-party-aside" aria-label="White paper preview">
-        <div class="wp-paper-preview">
-          <img
-            class="wp-paper-preview__cover"
-            src="/images/whitepapers/first-party-data-cover.webp"
-            alt="Cover of the white paper: Master the Data Feedback Loop — Why First-Party Data Is Your Most Valuable Profit Lever"
-            width="1100"
-            height="1423"
-            loading="lazy"
-            decoding="async"
-          />
-          <p class="wp-paper-preview__caption">9 pages · Free download</p>
+        <div class="wp-first-party-copy">
+          <h2 id="first-party-unlock">Unlock the Profit Potential of Your First-Party Data</h2>
+          <p>AI has permanently rewritten the rules of digital advertising. With Google, Meta, and other major ad platforms shifting to black-box, machine-learning systems, marketers can no longer rely on manual optimization, pixel-based tracking, or surface-level conversion events. The brands that win in this new landscape will be the ones that control and activate their own first-party data.</p>
+          <p><strong><em>This white paper is your blueprint for doing exactly that.</em></strong><br />In this comprehensive technical guide, you'll learn how to architect a closed-loop data system that feeds real revenue intelligence (not noisy browser signals) back into your ad platforms. You'll discover how to capture durable identifiers, store them in a resilient first-party framework, and push enriched, truth-based events directly into Google, Meta, LinkedIn, and beyond.</p>
         </div>
-      </aside>
+        <aside class="wp-first-party-aside" aria-label="White paper preview">
+          <div class="wp-paper-preview">
+            <img
+              class="wp-paper-preview__cover"
+              src="/images/whitepapers/first-party-data-cover.webp"
+              alt="Cover of the white paper: Master the Data Feedback Loop — Why First-Party Data Is Your Most Valuable Profit Lever"
+              width="1100"
+              height="1423"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="wp-paper-preview__caption">9 pages · Free download</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="wp-first-party-body s26-band s26-band--white" aria-labelledby="first-party-gain">
+      <div class="wp-first-party-body__grid wp-first-party-body__grid--copy">
+        <div class="wp-first-party-copy">
+          <h2 id="first-party-gain">What You'll Gain</h2>
+          <p>Marketers, revenue leaders, and technical operators will walk away with a deep understanding of:</p>
+          <ul class="wp-first-party-gains">
+            {firstPartyBullets.map((item) => <li><strong>{item.lead}</strong>{item.body}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-who">
+      <div class="wp-first-party-body__grid wp-first-party-body__grid--copy">
+        <div class="wp-first-party-copy">
+          <h2 id="first-party-who">Who This Is For</h2>
+          <p>This resource is designed for <strong>Revenue Operations, Marketing Operations, Data Engineering, and Paid Media leaders</strong> who need more than conceptual advice and recognize the need for a detailed architectural plan.</p>
+          <p>If you're responsible for scaling revenue, improving measurement, or modernizing your marketing infrastructure, this white paper will give you the strategic clarity and technical depth required to build an AI-ready organization.</p>
+          <p><strong>Download the white paper to learn how first-party data becomes your most powerful profit lever and how to engineer the closed-loop system that drives sustainable, measurable growth.</strong></p>
+        </div>
       </div>
     </section>
     <CtaPanel
@@ -883,17 +893,9 @@ const firstPartyBullets = [
   .wp-first-party-hero {
     position: relative;
     z-index: 1;
-    overflow: visible;
+    overflow: hidden;
     background: #fff;
-  }
-
-  .wp-first-party-hero__bg {
-    position: absolute;
-    inset: 0;
-    min-block-size: 26rem;
-    background:
-      linear-gradient(90deg, rgba(35, 31, 32, 0.72), rgba(35, 31, 32, 0.38)),
-      var(--first-party-hero-bg) center / cover no-repeat;
+    color: #231f20;
   }
 
   .wp-first-party-hero__inner {
@@ -907,34 +909,36 @@ const firstPartyBullets = [
     display: grid;
     align-items: start;
     gap: 1.5rem;
-    margin-top: 1.375rem;
+  }
+
+  .wp-first-party-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.375rem;
+    min-width: 0;
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs) {
+    margin-bottom: 0;
   }
 
   .wp-first-party-hero h1 {
     align-self: start;
     margin: 0;
-    color: #fff;
+    color: #231f20;
     text-align: start;
     text-wrap: balance;
-  }
-
-  .wp-first-party-hero :global(.hero-crumbs),
-  .wp-first-party-hero :global(.hero-crumbs [aria-current='page']) {
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .wp-first-party-hero :global(.hero-crumbs a) {
-    color: #fff;
   }
 
   .wp-download-card {
     position: relative;
     z-index: 1;
     min-block-size: 0;
+    min-width: 0;
     margin-block-start: 0;
-    padding: 2rem;
-    background: var(--color-primary);
-    color: var(--color-dark);
+    padding: 0;
+    background: transparent;
+    color: #231f20;
   }
 
   .wp-download-card h2 {
@@ -989,7 +993,7 @@ const firstPartyBullets = [
     inline-size: 100% !important;
     block-size: 2.75rem !important;
     padding: 0 0.9rem !important;
-    border: 0 !important;
+    border: 1px solid rgba(35, 31, 32, 0.18) !important;
     border-radius: 0.375rem !important;
     background: #fff !important;
     color: #142341 !important;
@@ -1069,10 +1073,9 @@ const firstPartyBullets = [
 
   .wp-first-party-aside {
     position: sticky;
-    /* Starts below the download card's overhang so the two dark blocks
-       don't read as one mass */
-    inset-block-start: calc(var(--header-height, 5.3125rem) + 2rem);
-    margin-block-start: 5.5rem;
+    inset-block-start: calc(var(--header-height, 5.3125rem) + 1rem);
+    margin-block-start: 0;
+    min-width: 0;
   }
 
   .wp-paper-preview {
@@ -1180,7 +1183,7 @@ const firstPartyBullets = [
     }
 
     .wp-first-party-hero__grid,
-    .wp-first-party-body__grid {
+    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }
@@ -1239,33 +1242,27 @@ const firstPartyBullets = [
 
     .wp-first-party-hero__inner {
       block-size: auto;
-      padding-block: 0;
-    }
-
-    .wp-first-party-hero__bg {
-      inset: 0 0 auto;
-      block-size: 15.65rem;
-      min-block-size: 0;
-      background-position: center top;
+      padding-block: clamp(3rem, 6vw, 4.5rem);
     }
 
     .wp-first-party-hero h1 {
-      max-inline-size: 22rem;
-      margin: 4.5rem auto 0;
+      max-inline-size: none;
+      margin: 0;
       font-size: clamp(1.75rem, 7.5vw, 2rem);
       line-height: 1.15;
-      text-align: center;
+      text-align: start;
     }
 
     .wp-download-card {
-      inline-size: calc(100% - 2.5rem);
-      min-block-size: 42.5rem;
-      margin: 2.8rem auto 0;
+      inline-size: 100%;
+      min-block-size: 0;
+      margin: 0;
     }
 
     .wp-download-card h2 {
       font-size: clamp(2rem, 9vw, 2.5rem);
-      white-space: nowrap;
+      text-align: start;
+      text-wrap: balance;
     }
 
     .wp-first-party-body {

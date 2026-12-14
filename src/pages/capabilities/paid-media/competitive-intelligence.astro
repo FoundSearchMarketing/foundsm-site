@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -110,7 +111,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
               <li>
                 <div class="ci-watch__head">
                   {typeof card.icon === 'string' && card.icon && <span class="ci-watch__chip"><img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" /></span>}
-                  {card.title && <h3>{card.title}</h3>}
+                  {card.title && <h3>{tieLastWords(card.title, 19)}</h3>}
                 </div>
                 {card.lead && <p class="ci-lead">{card.lead}</p>}
                 {richHtml(card.body) && <div class="ci-copy" set:html={richHtml(card.body)} />}

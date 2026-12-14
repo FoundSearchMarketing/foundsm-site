@@ -333,10 +333,21 @@ const sectionClasses = [
     flex-shrink: 0;
   }
 
+  /* Chip on the left, heading beside it. The 44px chip is centred on the
+     heading's first line: a 26.4px title line sits 8.8px down; the 46% stat
+     line (about 42px) sits 1px down, with the rest of the title under the stat. */
   .card-grid-section--account .modern-card__header {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 0.875rem;
+  }
+
+  .card-grid-section--account .modern-card__heading-group {
+    padding-block-start: calc((2.75rem - 26.4px) / 2);
+  }
+
+  .card-grid-section--account .modern-card__heading-group:has(.modern-card__stat) {
+    padding-block-start: 1px;
   }
 
   .card-grid-section--account .modern-card__icon {

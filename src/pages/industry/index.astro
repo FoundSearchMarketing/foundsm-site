@@ -24,6 +24,24 @@ const heroIntro = richHtml(hero?.intro);
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : { label: "Let's Talk", href: '/contact-us/' };
 const heroImage = typeof hero?.image === 'string' ? hero.image : '';
 const heroAlt = hero?.imageAlt || '';
+// The hub document is text-only and foundsm.com/industry/ has no page. The
+// hero slot uses the images already published on the three market pages.
+const marketOrder = ['industry/home-services', 'industry/healthcare-pharma', 'industry/higher-education'];
+const marketHeroes = await sanityClient
+  .fetch(
+    `*[_type == "landingPage" && slug.current in $slugs]{
+      "slug": slug.current,
+      "src": sections[_type == "modernHeroBlock"][0].image.asset->url,
+      "alt": sections[_type == "modernHeroBlock"][0].imageAlt
+    }`,
+    { slugs: marketOrder },
+  )
+  .catch(() => []);
+const marketMedia = marketOrder
+  .map((slug) => (Array.isArray(marketHeroes) ? marketHeroes : []).find((item: { slug?: string }) => item?.slug === slug))
+  .filter((item: { src?: string } | undefined): item is { src: string; alt?: string } => Boolean(item && typeof item.src === 'string' && item.src))
+  .map((item) => ({ src: item.src, alt: item.alt || '' }));
+const heroMedia = heroImage ? [{ src: heroImage, alt: heroAlt }] : marketMedia;
 
 const gridTitle = grid?.title || 'Where we go deep';
 const cards = Array.isArray(grid?.cards) ? grid.cards : [];
@@ -58,7 +76,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
 >
   <div class="industry-hub">
     <section class="industry-hero s26-band s26-band--white" aria-labelledby="industry-hero-title">
-      <div class:list={['industry-shell industry-hero__grid', { 'industry-hero__grid--split': Boolean(heroImage) }]}>
+      <div class:list={['industry-shell industry-hero__grid', { 'industry-hero__grid--split': heroMedia.length > 0 }]}>
         <div class="industry-hero__copy">
           <HeroBreadcrumbs />
           <h1 id="industry-hero-title">
@@ -67,9 +85,11 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
           {heroIntro && <div class="industry-hero__text" set:html={heroIntro} />}
           <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>
         </div>
-        {heroImage && (
-          <div class="industry-hero__media">
-            <img src={heroImage} alt={heroAlt} width="606" height="341" />
+        {heroMedia.length > 0 && (
+          <div class:list={['industry-hero__media', { 'industry-hero__media--single': heroMedia.length === 1 }]}>
+            {heroMedia.map((item) => (
+              <img src={item.src} alt={item.alt} width="606" height="341" />
+            ))}
           </div>
         )}
       </div>
@@ -177,17 +197,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
   }
 
   .industry-hero__media {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
     aspect-ratio: 343 / 193;
     overflow: hidden;
     border-radius: 1rem;
+    background: #fff;
+  }
+
+  .industry-hero__media--single {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .industry-hero__media img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    min-width: 0;
+    object-fit: cover;
+    object-position: center;
   }
 
   .industry-deep {
@@ -302,5 +331,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }
-  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
+  .industry-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #fff; }
 </style>

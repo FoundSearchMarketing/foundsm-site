@@ -38,3 +38,14 @@ const seoDescription = page?.seoDescription || '';
     <HomeTalk talk={talk} />
   </div>
 </BaseLayout>
+
+<style>
+  :global(main .modern-hero__media) {
+    background: #fff;
+  }
+
+  :global(main .modern-hero__media .media-asset) {
+    object-fit: contain !important;
+    object-position: center center;
+  }
+</style>

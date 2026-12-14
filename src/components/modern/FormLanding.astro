@@ -36,7 +36,7 @@ const introParagraphs = Array.isArray(intro) ? intro : [intro];
 const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 ---
 
-<section id={sectionId} class:list={['form-landing', 's26-band', 's26-band--ink', `form-landing--${variant}`, `form-landing--theme-${theme}`, { 'dark-band': variant === 'contact', 'form-landing--loads-form': loadFormScript }]} aria-labelledby={`${variant}-form-heading`}>
+<section id={sectionId} class:list={['form-landing', 's26-band', variant === 'dataconnect' ? 's26-band--white' : 's26-band--ink', `form-landing--${variant}`, `form-landing--theme-${theme}`, { 'dark-band': variant === 'contact', 'form-landing--loads-form': loadFormScript }]} aria-labelledby={`${variant}-form-heading`}>
   <div class="form-landing__inner">
     <div class="form-landing__copy">
       <HeroBreadcrumbs />
@@ -131,9 +131,9 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
   }
 
   .form-landing--dataconnect {
-    min-block-size: 30.1875rem;
-    padding: 0 1.5625rem;
-    background: #f2f3f2;
+    min-block-size: 0;
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+    background: #fff;
     color: #231f20;
   }
 
@@ -159,16 +159,17 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
   }
 
   .form-landing--dataconnect .form-landing__inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: flex-start;
-    gap: 1.25rem;
-    inline-size: min(100%, 87.5rem);
-    padding-block-start: 3.125rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    width: var(--s26-shell);
+    inline-size: var(--s26-shell);
+    padding-block-start: 0;
   }
 
   .form-landing--dataconnect .form-landing__copy {
     gap: 1.25rem;
-    padding: 0.625rem;
+    padding: 0;
   }
 
   .form-landing__eyebrow {
@@ -436,9 +437,9 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
   }
 
   .form-landing-summary--dataconnect {
-    margin-block-end: 6.25rem;
-    padding-block: 6.25rem 1.25rem;
-    background: #ffffff;
+    margin-block-end: 0;
+    padding-block: var(--s26-section);
+    background: #eef1ec;
     color: #231f20;
   }
 
@@ -454,14 +455,14 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
   }
 
   .form-landing-summary--dataconnect .form-landing-summary__inner {
-    inline-size: min(100%, 62.5rem);
+    width: var(--s26-shell);
+    inline-size: var(--s26-shell);
+    text-align: start;
   }
 
   .form-landing-summary--dataconnect :global(p) {
     margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.8;
-    text-align: center;
+    text-align: start;
   }
 
   :global(.form-landing__frame iframe) {
@@ -508,6 +509,13 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
     }
   }
 
+  @media (min-width: 900px) {
+    .form-landing--dataconnect .form-landing__inner {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+  }
+
   @media (max-width: 900px) {
     .form-landing__inner {
       grid-template-columns: 1fr;
@@ -518,20 +526,20 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
     }
 
     .form-landing--dataconnect {
-      min-block-size: 26.875rem;
-      padding-inline: 1.25rem;
+      min-block-size: 0;
+      padding-inline: 0;
     }
 
     .form-landing--dataconnect .form-landing__inner {
       grid-template-columns: 1fr;
-      gap: 1.25rem;
-      padding-block-start: 1.25rem;
+      gap: 1.5rem;
+      padding-block-start: 0;
     }
 
     .form-landing--dataconnect .form-landing__copy {
-      gap: 0;
-      margin-block-end: -1.25rem;
-      padding: 0.625rem;
+      gap: 1.25rem;
+      margin-block-end: 0;
+      padding: 0;
     }
 
     .form-landing__copy {
@@ -567,17 +575,12 @@ const sectionId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-
       padding-inline: 1.25rem;
     }
 
-    .form-landing--dataconnect {
-      block-size: 26.875rem;
-      min-block-size: 0;
-      padding-block: 0;
-    }
-
+    .form-landing--dataconnect,
     .form-landing--dataconnect.form-landing--loads-form {
       block-size: auto;
-      min-block-size: 26.875rem;
+      min-block-size: 0;
       overflow: visible;
-      padding-block-end: 2rem;
+      padding-block: clamp(3rem, 6vw, 4.5rem);
     }
 
     .form-landing h1 {

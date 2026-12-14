@@ -183,7 +183,7 @@ const firstPartyBullets = [
 
 {variant === 'signal-quiz' && (
   <>
-    <section class="wp-signal-hero s26-band s26-band--white" aria-labelledby="signal-title">
+    <section class="wp-signal-hero s26-band s26-band--ink" aria-labelledby="signal-title">
       <div class="wp-shell">
         <HeroBreadcrumbs />
         <h1 id="signal-title">Curious where your organization stands?</h1>
@@ -195,9 +195,9 @@ const firstPartyBullets = [
               var host = document.getElementById('signal-quiz');
               if (!host) return;
               var demote = function () {
-                host.querySelectorAll('h1.sq-h1').forEach(function (heading) {
+                host.querySelectorAll('h1').forEach(function (heading) {
                   var next = document.createElement('h2');
-                  next.className = heading.className;
+                  next.className = heading.className ? heading.className + ' sq-h1' : 'sq-h1';
                   next.textContent = heading.textContent;
                   heading.replaceWith(next);
                 });
@@ -597,8 +597,7 @@ const firstPartyBullets = [
 
   .wp-signal-hero {
     padding-block: clamp(3rem, 6vw, 4.5rem);
-    background: #fff;
-    color: #231f20;
+    color: #fff;
   }
 
   .wp-signal-hero .wp-shell {
@@ -609,34 +608,46 @@ const firstPartyBullets = [
 
   .wp-signal-hero h1 {
     margin: 1.375rem 0 0;
-    color: #231f20;
+    color: #fff;
     text-align: start;
     text-wrap: balance;
   }
 
-  .wp-signal-hero p {
+  .wp-signal-hero > .wp-shell > p {
     max-width: 40rem;
     margin: 1.375rem 0 0;
-    color: #4a4547;
+    color: #fff;
     text-align: start;
   }
 
-  /* The widget centers a 720px card. Pull the welcome block onto the shell edge. */
+  /* The quiz ships as a white card. Keep that panel, stretched to the shell
+     edge, on the black band it originally sat against. */
   .wp-signal-embed :global(.sq-root) {
     inline-size: 100%;
     max-inline-size: none;
     margin-inline: 0;
   }
 
-  .wp-signal-embed :global(.sq-welcome) {
-    padding: 0;
+  .wp-signal-embed :global(.sq-card) {
+    background: #fff;
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    color: #231f20 !important;
     text-align: start;
-    background: transparent;
+  }
+
+  .wp-signal-embed :global(.sq-card :is(h2, h3, h4, p, li, label, button)) {
+    color: #231f20 !important;
+  }
+
+  .wp-signal-embed :global(.sq-welcome) {
+    text-align: start;
+    background: #fff;
   }
 
   .wp-signal-embed :global(.sq-welcome .sq-step) {
     margin: 0 0 14px;
-    color: #8dc63f;
+    color: #8dc63f !important;
   }
 
   .wp-signal-embed :global(.sq-welcome .sq-h1),
@@ -650,6 +661,17 @@ const firstPartyBullets = [
   .wp-signal-embed :global(.sq-welcome h2.sq-h1) {
     margin-top: 0;
     text-wrap: balance;
+    font-size: clamp(2.15rem, 4vw, 3.5rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  .wp-signal-embed :global(.sq-btn-primary) {
+    background: #8dc63f !important;
+    color: #231f20 !important;
+  }
+
+  .wp-signal-embed :global(.sq-card .sq-lead) {
+    color: #4a4547 !important;
   }
 
   .wp-signal-embed :global(.sq-welcome .sq-lead) {

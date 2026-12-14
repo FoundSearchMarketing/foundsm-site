@@ -388,3 +388,32 @@ body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
     font-size: min(2.15rem, 7.6vw) !important;
   }
 }
+
+/* Breadcrumb 189 / H1 239 at 1440 and 118 / 167 at 375 on the capabilities
+   hub, form landings (DataConnect) and the insights listing heroes: the
+   copy column's own gap comes back out of the crumb margin. */
+body.site-2026 main .capabilities-hero__copy > .hero-crumbs:first-child {
+  margin-block-end: calc(1.375rem - 1.5rem) !important;
+}
+
+body.site-2026 main .form-landing__copy > .hero-crumbs:first-child {
+  margin-block-end: calc(1.375rem - 1.25rem) !important;
+}
+
+body.site-2026 main .not-found-hero__copy > .hero-crumbs:first-child {
+  margin-block-end: calc(1.375rem - 1.35rem) !important;
+}
+
+@media (max-width: 899px) {
+  body.site-2026 main .not-found-hero__copy > .hero-crumbs:first-child {
+    margin-block-end: calc(1.375rem - 1rem) !important;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Capabilities hub media: top level with the H1, not the breadcrumb. */
+  body.site-2026 main .capabilities-hero__inner:has(> .capabilities-hero__copy > .hero-crumbs:first-child) > .capabilities-hero__media {
+    margin-block-start: calc(1.7rem + 1.375rem) !important;
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem)) !important;
+  }
+}

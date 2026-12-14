@@ -152,15 +152,15 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 {page.kind === 'thank-you' && (
   <section class="thank-you-page s26-band s26-band--mint" aria-label={page.heading}>
     <div class="thank-you-page__inner">
+      <HeroBreadcrumbs />
+      <h1>{page.heading}</h1>
+      <p>Please use this <a href={page.linkHref}>link</a> if the video does not automatically pop up</p>
       <div class="thank-you-page__icon" aria-hidden="true">
         <svg viewBox="0 0 32 32">
           <circle cx="16" cy="16" r="14"></circle>
           <path d="m9 16 5 5 9-10"></path>
         </svg>
       </div>
-      <HeroBreadcrumbs />
-      <h1>{page.heading}</h1>
-      <p>Please use this <a href={page.linkHref}>link</a> if the video does not automatically pop up</p>
     </div>
   </section>
 )}
@@ -543,11 +543,12 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     margin-inline: auto;
   }
 
+  /* Under the copy, so the breadcrumb leads the hero. */
   .thank-you-page__icon {
     display: inline-flex;
     inline-size: 70px;
     block-size: 70px;
-    margin-bottom: 22px;
+    margin-top: 22px;
     color: #8bc53f;
   }
 

@@ -525,6 +525,14 @@ body.site-2026 main .s26-band .split-feature--text .split-feature__inner {
   margin-inline: auto !important;
 }
 
+/* The split-hero copy inset is 10px. On this page the breadcrumb should sit
+   level with the image top, the same as other inner heroes. Mobile already does. */
+@media (min-width: 1025px) {
+  body.site-2026 main .meetup-hero .modern-hero--split .modern-hero__copy {
+    padding-block-start: 0 !important;
+  }
+}
+
 /* Inner-hero image frames are white, matching the other inner pages. */
 body.site-2026 main .s26-band .modern-hero__media,
 body.site-2026 main .s26-band .modern-hero__media .media-asset {

@@ -190,6 +190,22 @@ const firstPartyBullets = [
         <p>Take the quiz to find out.</p>
         <div class="wp-signal-embed" id="signal-quiz">
           <script is:inline src="https://quiz.foundsm.com/embed.js" defer></script>
+          <script is:inline>
+            (function () {
+              var host = document.getElementById('signal-quiz');
+              if (!host) return;
+              var demote = function () {
+                host.querySelectorAll('h1.sq-h1').forEach(function (heading) {
+                  var next = document.createElement('h2');
+                  next.className = heading.className;
+                  next.textContent = heading.textContent;
+                  heading.replaceWith(next);
+                });
+              };
+              new MutationObserver(demote).observe(host, { childList: true, subtree: true });
+              demote();
+            })();
+          </script>
         </div>
       </div>
     </section>
@@ -624,10 +640,16 @@ const firstPartyBullets = [
   }
 
   .wp-signal-embed :global(.sq-welcome .sq-h1),
+  .wp-signal-embed :global(.sq-welcome h2.sq-h1),
   .wp-signal-embed :global(.sq-welcome .sq-lead),
   .wp-signal-embed :global(.sq-welcome .sq-btn) {
     margin-inline: 0;
     text-align: start;
+  }
+
+  .wp-signal-embed :global(.sq-welcome h2.sq-h1) {
+    margin-top: 0;
+    text-wrap: balance;
   }
 
   .wp-signal-embed :global(.sq-welcome .sq-lead) {

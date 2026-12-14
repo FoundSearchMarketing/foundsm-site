@@ -69,14 +69,14 @@ const seoDescription = page?.seoDescription || '';
     object-position: center center;
   }
 
-  /* Balance was breaking the headline before "One". At the desktop copy
-     width the natural wrap ends line 2 with "One". Narrower than 900px,
-     balance stays so a short line is not a single word. */
-  @media (min-width: 900px) {
-    :global(body.site-2026 main .modern-hero h1) {
-      text-wrap: wrap;
+  /* Line 2 was ending on "One". Balance keeps that word with the line that follows. */
+  @media (max-width: 899px) {
+    :global(body.site-2026 main .modern-hero.modern-hero--split .modern-hero__inner) {
+      gap: 1.5rem;
     }
+  }
 
+  @media (min-width: 900px) {
     :global(body.site-2026 main .modern-hero.modern-hero--split .modern-hero__inner) {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;

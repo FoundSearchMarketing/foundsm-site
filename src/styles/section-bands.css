@@ -237,6 +237,18 @@ body.site-2026 main .s26-band:has(> .home2-talk) {
   color: #4a4547 !important;
 }
 
+/* Compact closing callout: brand black, white type, green button. Not the talk form. */
+.s26-callout {
+  background-color: #231f20 !important;
+  background-image: none !important;
+  color: #fff !important;
+  padding-block: 1.5rem !important;
+}
+
+.s26-callout :is(h1, h2, h3, h4, p, li) {
+  color: #fff !important;
+}
+
 /* A green form cannot follow a green section. That section becomes black. */
 :is(
   .s26-band--mint:has(+ .s26-band > .home2-talk),

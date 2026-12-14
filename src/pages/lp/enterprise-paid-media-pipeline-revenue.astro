@@ -25,7 +25,6 @@ const asText = (value: unknown) =>
   Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
 
 const heroTitle = hero?.title || '';
-const heroEyebrow = hero?.eyebrow || '';
 const heroIntro = richHtml(hero?.intro);
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
@@ -81,7 +80,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
       <div class="epm-shell">
         <HeroBreadcrumbs />
         <div class="epm-hero__copy">
-          {heroEyebrow && <p class="home2-eyebrow">{heroEyebrow}</p>}
           <h1 id="epm-hero-title">{heroTitle}</h1>
           {heroIntro && <div class="epm-copy" set:html={heroIntro} />}
           {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
@@ -281,9 +279,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     min-width: 0;
   }
   .epm-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
-  .epm-hero :global(.hero-crumbs),
-  .epm-hero :global(.home2-eyebrow),
-  .epm-split :global(.home2-eyebrow) { margin-bottom: 0; }
+  .epm-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .epm-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .epm-copy :global(p),
   .epm-lead,
   .epm-sub { margin: 0; }

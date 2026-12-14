@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../components/modern/CtaPanel.astro';
@@ -175,7 +176,7 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
 
     <section class="he-cards s26-band s26-band--white" aria-labelledby="he-cards-title">
       <div class="he-shell">
-        <h2 id="he-cards-title">{cardsTitle}</h2>
+        <h2 id="he-cards-title">{tieLastWords(cardsTitle)}</h2>
         <ul class="he-cards__grid">
           {cards.map((card: { title?: string; lead?: string; body?: unknown }) => (
             <li>

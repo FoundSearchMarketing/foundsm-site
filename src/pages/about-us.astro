@@ -275,7 +275,13 @@ const schema = {
         <div class="about-split__copy fade-in-up">
           <div>
             {page.approach.eyebrow && <p class="about-eyebrow">{page.approach.eyebrow}</p>}
-            <h2 id="about-approach-heading">{page.approach.heading}</h2>
+            <h2 id="about-approach-heading">{(() => {
+              // Keep the last two words together so one word never sits alone.
+              const words = (page.approach.heading || '').split(' ');
+              return words.length > 2
+                ? <>{words.slice(0, -2).join(' ')}{' '}<span class="about-nowrap">{words.slice(-2).join(' ')}</span></>
+                : page.approach.heading;
+            })()}</h2>
           </div>
           <div set:html={aboutRichHtml(page.approach.body)} />
           {page.approach.cta?.label && page.approach.cta?.href && (
@@ -1534,5 +1540,17 @@ const schema = {
         grid-template-columns: minmax(0, 1fr);
       }
     }
-  </style>
+  
+  .about-nowrap {
+    white-space: nowrap;
+  }
+
+  /* Small phones: the H1 token is a touch wider than the column, which left
+     "Performance" alone. Scale just enough for the last two words to share a line. */
+  @media (max-width: 480px) {
+    :global(body.site-2026 main) .about-hero h1 {
+      font-size: min(2.15rem, 8.6vw) !important;
+    }
+  }
+</style>
 </BaseLayout>

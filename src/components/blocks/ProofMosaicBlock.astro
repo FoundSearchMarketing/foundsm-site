@@ -58,7 +58,12 @@ const metricTones = ['green', 'green', 'green', 'green'];
 {(title || visibleMetrics.length > 0 || quote?.text || featureCard?.title || media) && (
   <section class={sectionClasses} aria-labelledby={title ? 'proof-mosaic-title' : undefined}>
     <div class="proof-mosaic__inner">
-      {title && <h2 id="proof-mosaic-title">{title}</h2>}
+      {title && (
+        <div>
+          {title === '2025 in numbers' && <p class="proof-eyebrow">Media Managed</p>}
+          <h2 id="proof-mosaic-title">{title}</h2>
+        </div>
+      )}
       <div class="proof-mosaic__grid">
         {visibleMetrics.map((metric, index) => (
           <article class={`proof-card proof-card--metric proof-card--${metricTones[index % metricTones.length]}`}>

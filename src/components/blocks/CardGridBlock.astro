@@ -21,9 +21,9 @@ const preparedCards = cardsFor(cards).filter((card) => card.title);
 ---
 
 {preparedCards.length > 0 && (
-  <CardGrid
-    eyebrow={eyebrow}
-    title={title}
+<CardGrid
+  eyebrow={eyebrow || (title === 'What that looks like on an account' ? 'In Practice' : title === 'The things behind the numbers' ? 'Since 2006' : undefined)}
+  title={title}
     subtitle={subtitle}
     cards={preparedCards}
     columns={columns}

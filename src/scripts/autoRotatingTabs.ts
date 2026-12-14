@@ -9,6 +9,17 @@ interface AutoRotatingTabsOptions<TabElement extends Element = Element> {
   onIntervalPause?: () => void;
 }
 
+const ACTIVATION_KEYS = new Set([
+  'Enter',
+  ' ',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'Home',
+  'End',
+]);
+
 export function setupAutoRotatingTabs<TabElement extends Element>({
   root,
   tabs,
@@ -20,7 +31,8 @@ export function setupAutoRotatingTabs<TabElement extends Element>({
   if (tabs.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let timer = 0;
-  let isPaused = false;
+  let stopped = false;
+  let hidden = false;
 
   const selectedTabIndex = () => {
     const selectedIndex = tabs.findIndex((tab) => (
@@ -40,7 +52,7 @@ export function setupAutoRotatingTabs<TabElement extends Element>({
 
   const schedule = () => {
     clearTimer();
-    if (isPaused || !root.isConnected) return;
+    if (stopped || hidden || !root.isConnected) return;
 
     onIntervalStart?.();
     timer = window.setTimeout(() => {
@@ -55,32 +67,31 @@ export function setupAutoRotatingTabs<TabElement extends Element>({
     }, interval);
   };
 
-  const pause = () => {
-    isPaused = true;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
     clearTimer();
     onIntervalPause?.();
   };
 
-  const resume = () => {
-    isPaused = false;
-    schedule();
-  };
-
-  root.addEventListener('mouseenter', pause);
-  root.addEventListener('mouseleave', resume);
-  root.addEventListener('focusin', pause);
-  root.addEventListener('focusout', () => {
-    window.setTimeout(() => {
-      if (!root.contains(document.activeElement)) resume();
-    }, 0);
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', stop);
+    tab.addEventListener('keydown', (event) => {
+      if (!(event instanceof KeyboardEvent) || !ACTIVATION_KEYS.has(event.key)) return;
+      stop();
+    });
   });
+
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
+      hidden = true;
       clearTimer();
       onIntervalPause?.();
-    } else if (!isPaused) {
-      schedule();
+      return;
     }
+
+    hidden = false;
+    if (!stopped) schedule();
   });
 
   schedule();

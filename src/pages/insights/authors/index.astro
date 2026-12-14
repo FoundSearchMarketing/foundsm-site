@@ -6,11 +6,12 @@ import { loadAuthors, loadLegacyPage } from '../../../lib/legacyPageFetch';
 import { getLegacyPageDefinitionByPath } from '../../../lib/legacyPageData';
 import { richHtml, srcFor } from '../../../lib/fixedPageRender';
 import { sanityClient } from '../../../lib/sanity';
+import { isLocalRedirectSource } from '../../../lib/redirectedRoutes';
 
 const authorIndexDefinition = getLegacyPageDefinitionByPath('/insights/authors/');
 if (!authorIndexDefinition) throw new Error('Missing legacy page definition for /insights/authors/.');
 
-const [page, authors, latestBlogPosts, teamPortraits] = await Promise.all([
+const [page, allAuthors, latestBlogPosts, teamPortraits] = await Promise.all([
   loadLegacyPage(authorIndexDefinition),
   loadAuthors(),
   getLatestBlogPosts(4),
@@ -18,6 +19,10 @@ const [page, authors, latestBlogPosts, teamPortraits] = await Promise.all([
     `*[_type == "teamMember" && defined(image.asset)]{ name, "image": image.asset->url }`
   ).catch(() => []),
 ]);
+
+// Unpublished authors redirect to the homepage (redirectedRoutes.json), so they get no card here,
+// the same filter insights/authors/[slug].astro uses for their pages.
+const authors = allAuthors.filter((author) => !isLocalRedirectSource(`/insights/authors/${author.slug}/`));
 
 const portraitByName = new Map(
   (teamPortraits || [])

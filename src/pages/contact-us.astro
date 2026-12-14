@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FormLanding from '../components/modern/FormLanding.astro';
+import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import { formPageQuery, sanityClient } from '../lib/sanity';
 import { defaultContactPageData, mergeFormPageData } from '../lib/morePageData';
-import { richHtml, richText } from '../lib/fixedPageRender';
+import { richHtml } from '../lib/fixedPageRender';
+import { homeV2Content, homeV2Forms } from '../lib/homeV2Content';
+import '../styles/homepage-v2.css';
 
 const sanityPage = await sanityClient.fetch(formPageQuery, { id: 'contactPage' }).catch(() => null);
 const page = mergeFormPageData(defaultContactPageData, sanityPage);
@@ -53,15 +55,152 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema}>
-  <FormLanding
-    variant="contact"
-    eyebrow={page.eyebrow}
-    title={page.heading || ''}
-    intro={richText(heroCopy)}
-    introHtml={richHtml(heroCopy)}
-    formId={page.formId || ''}
-    portalId={page.portalId}
-    acFormId={page.acFormId}
-  />
+<BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema} bodyClass="site-2026">
+  <section class="contact-page s26-band s26-band--mint" aria-labelledby="contact-heading">
+    <div class="home2">
+      <div class="home2-shell">
+        <HeroBreadcrumbs />
+        {page.eyebrow && <p class="home2-eyebrow">{page.eyebrow}</p>}
+        <h1 id="contact-heading">{page.heading || ''}</h1>
+        <div class="home2-talk__inner contact-page__split">
+        <div class="home2-head contact-page__copy">
+          <div class="contact-page__text" set:html={richHtml(heroCopy)} />
+        </div>
+        <form
+          class="home2-form"
+          method="post"
+          action={homeV2Forms.contact.action}
+          data-home2-contact
+          data-success={homeV2Content.talk.success}
+          data-error={homeV2Content.talk.error}
+          data-fallback-href={homeV2Content.talk.fallback.href}
+          data-fallback-label={homeV2Content.talk.fallback.label}
+        >
+          {Object.entries(homeV2Forms.contact.hidden).map(([name, value]) => (
+            <input type="hidden" name={name} value={value} />
+          ))}
+          <input type="hidden" name="firstname" value="" />
+          <input type="hidden" name="lastname" value="" />
+          <div class="home2-form__fields">
+            <div class="home2-form__field">
+              <label for="contact-name">{homeV2Content.talk.fields.name}</label>
+              <input id="contact-name" name="fullname" type="text" autocomplete="name" required />
+            </div>
+            <div class="home2-form__field">
+              <label for="contact-email">{homeV2Content.talk.fields.email}</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="home2-form__field home2-form__field--wide">
+              <label for="contact-notes">{homeV2Content.talk.fields.notes}</label>
+              <textarea id="contact-notes" name={homeV2Forms.contact.messageField} rows="3"></textarea>
+            </div>
+            <div class="home2-form__actions">
+              <button class="btn btn--primary" type="submit">{homeV2Content.talk.button}</button>
+            </div>
+          </div>
+          <p class="home2-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  import { homeV2Content } from '../lib/homeV2Content';
+
+  const initContactPageForm = () => {
+    document.querySelectorAll<HTMLFormElement>('.contact-page [data-home2-contact]').forEach((form) => {
+      if (form.dataset.contactBound === 'true') return;
+      form.dataset.contactBound = 'true';
+      const fullName = form.elements.namedItem('fullname') as HTMLInputElement | null;
+      const firstName = form.elements.namedItem('firstname') as HTMLInputElement | null;
+      const lastName = form.elements.namedItem('lastname') as HTMLInputElement | null;
+      const fields = form.querySelector<HTMLElement>('.home2-form__fields');
+      const status = form.querySelector<HTMLElement>('.home2-form__status');
+      const nameParts = () => (fullName?.value.trim() || '').split(/\s+/).filter(Boolean);
+      const validateName = () => {
+        if (!fullName) return;
+        fullName.setCustomValidity(fullName.value.trim() && nameParts().length < 2 ? 'Please enter your first and last name.' : '');
+      };
+      fullName?.addEventListener('input', validateName);
+      fullName?.addEventListener('blur', validateName);
+      form.addEventListener('submit', async (event) => {
+        validateName();
+        if (!form.checkValidity()) return;
+        event.preventDefault();
+        const parts = nameParts();
+        if (firstName) firstName.value = parts[0] || '';
+        if (lastName) lastName.value = parts.slice(1).join(' ');
+        const body = new FormData(form);
+        body.delete('fullname');
+        form.dataset.state = 'sending';
+        try {
+          const response = await fetch(`${form.action}?jsonp=true`, {
+            method: 'POST',
+            body,
+            headers: { Accept: 'application/json' },
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const payload = (await response.json().catch(() => ({}))) as { js?: string };
+          if (typeof payload.js === 'string' && payload.js.includes('_show_error')) throw new Error('rejected');
+          if (fields) fields.hidden = true;
+          form.dataset.state = 'sent';
+          if (status) {
+            status.textContent = form.dataset.success || homeV2Content.talk.success;
+            status.hidden = false;
+          }
+        } catch {
+          form.dataset.state = 'error';
+          if (status) {
+            status.replaceChildren(document.createTextNode(`${form.dataset.error || homeV2Content.talk.error} `));
+            const link = document.createElement('a');
+            link.href = form.dataset.fallbackHref || homeV2Content.talk.fallback.href;
+            link.textContent = form.dataset.fallbackLabel || homeV2Content.talk.fallback.label;
+            status.append(link);
+            status.hidden = false;
+          }
+        }
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initContactPageForm);
+  else initContactPageForm();
+</script>
+
+<style>
+  .contact-page {
+    padding-block: var(--s26-section);
+  }
+
+  .contact-page .home2 {
+    background: transparent;
+  }
+
+  .contact-page__copy {
+    max-width: none;
+  }
+
+  .contact-page :global(.hero-crumbs) {
+    margin-bottom: 0;
+  }
+
+  .contact-page h1 {
+    margin: 1.375rem 0 1.75rem;
+    text-align: start;
+    text-wrap: wrap;
+  }
+
+  .contact-page__text :global(p) {
+    margin: 0;
+  }
+
+  .contact-page__text :global(p + p) {
+    margin-top: 0.875rem;
+  }
+
+  .contact-page :global(.home2-eyebrow:empty) {
+    display: none;
+  }
+</style>

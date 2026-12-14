@@ -202,6 +202,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
   .ev-sub,
   .ev-meta { margin: 0; }
   .ev-copy :global(p + p) { margin-top: 0.875rem; }
+  .ev-copy :global(p) { text-wrap: pretty; }
   .ev-hero__text,
   .ev-statement .ev-copy,
   .ev-sub { max-width: 46rem; color: #4a4547; }
@@ -243,6 +244,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
 
   @media (max-width: 899px) {
     .ev-hero__grid--split { gap: 1.5rem; }
+  }
+
+  /* Phones: a touch less card padding so short titles such as "Meta Education
+     Summit" set on one line instead of leaving one word alone (titles keep
+     text-wrap: balance). */
+  @media (max-width: 699px) {
+    .ev-cards li { padding-inline: 1.25rem; }
   }
 
   @media (min-width: 700px) {

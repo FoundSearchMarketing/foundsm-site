@@ -112,13 +112,13 @@ const {
       gap: 48px;
     }
 
-    /* The copy sets the row. The photo fills that frame and keeps the subject in view. */
+    /* Shared inner-hero media: 606x341 at 1440, top level with the H1. */
     .insights-hero__figure {
       position: relative;
-      align-self: stretch;
-      aspect-ratio: auto;
+      align-self: start;
+      aspect-ratio: 606 / 341;
       min-height: 0;
-      height: 100%;
+      height: auto;
     }
 
     .insights-hero__figure :global(.insights-hero__media) {

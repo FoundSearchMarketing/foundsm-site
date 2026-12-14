@@ -116,6 +116,15 @@
   margin-top: 0.25rem;
 }
 
+/* The frame sets the size, so the film holds 606x341 (343x193 on phones)
+   before its metadata loads instead of starting at the 300x150 default. */
+.capability-child__media {
+  --media-asset-inline-size: 100%;
+  --media-asset-aspect-ratio: 16 / 9;
+  --media-asset-fit: cover;
+  --media-asset-radius: var(--h2-radius);
+}
+
 .capability-child__media img,
 .capability-child__media video {
   display: block;

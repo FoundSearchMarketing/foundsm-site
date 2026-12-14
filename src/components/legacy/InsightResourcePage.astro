@@ -205,7 +205,9 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
   .resource-hero__image {
     width: 100%;
     aspect-ratio: 343 / 193;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 16px;
     background: #fff;
   }
 
@@ -618,7 +620,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     .resource-hero__image {
       display: block;
       aspect-ratio: 343 / 193;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .resource-card-grid--3,

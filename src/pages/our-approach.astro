@@ -10,6 +10,7 @@ import { homeV2Content } from '../lib/homeV2Content';
 import { mergeHomePageData } from '../lib/homePageData';
 import { mergeHomeV2Content } from '../lib/homeV2Data';
 import '../styles/homepage-v2.css';
+import '../styles/progress-card.css';
 
 const assetPath = '/images/pages/our-approach';
 
@@ -165,52 +166,60 @@ const schema = {
           <div class="approach-section-header__body" set:html={richHtml(page.advantages.body)} />
         </div>
 
-        <div class="approach-advantages__accordion" data-approach-accordion>
-          {advantageColumns.map((column, columnIndex) => (
-            <div class="approach-advantages__column">
-              {column.map((item, itemIndex) => {
-                const index = columnIndex * 4 + itemIndex;
-                const isOpen = index === 0;
-                const panelId = `approach-advantage-panel-${index + 1}`;
-                const triggerId = `approach-advantage-trigger-${index + 1}`;
-
-                return (
-                  <article class:list={['approach-advantages__item', isOpen && 'is-open']}>
-                    <div class="approach-advantages__rail" aria-hidden="true"><span></span></div>
-                    <h3>
-                      <button
-                        class="approach-advantages__trigger"
-                        id={triggerId}
-                        type="button"
-                        aria-expanded={isOpen ? 'true' : 'false'}
-                        aria-controls={panelId}
-                        data-advantage-trigger
-                      >
-                        {item.title}
-                      </button>
-                    </h3>
-                    <div
-                      class="approach-advantages__panel"
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      hidden={!isOpen}
+        <div class="approach-advantages__layout" data-approach-accordion>
+          <div class="approach-advantages__list" role="tablist" aria-label="Eight key advantages">
+            {advantages.map((item, index) => {
+              const isOpen = index === 0;
+              const panelId = `approach-advantage-panel-${index + 1}`;
+              const triggerId = `approach-advantage-trigger-${index + 1}`;
+              return (
+                <article class:list={['approach-advantages__item', isOpen && 'is-open']}>
+                  <div class="approach-advantages__rail" aria-hidden="true"><span></span></div>
+                  <h3>
+                    <button
+                      class="approach-advantages__trigger"
+                      id={triggerId}
+                      type="button"
+                      role="tab"
+                      aria-selected={isOpen ? 'true' : 'false'}
+                      aria-expanded={isOpen ? 'true' : 'false'}
+                      aria-controls={panelId}
+                      data-advantage-trigger
                     >
-                      <img
-                        src={item.iconSrc}
-                        alt={`${item.title} icon`}
-                        width="50"
-                        height="50"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div set:html={richHtml(item.body)} />
+                      {item.title}
+                    </button>
+                  </h3>
+                </article>
+              );
+            })}
+          </div>
+          <div class="approach-advantages__panels">
+            {advantages.map((item, index) => {
+              const isOpen = index === 0;
+              const panelId = `approach-advantage-panel-${index + 1}`;
+              const triggerId = `approach-advantage-trigger-${index + 1}`;
+              return (
+                <div
+                  class="approach-advantages__panel"
+                  id={panelId}
+                  role="tabpanel"
+                  aria-labelledby={triggerId}
+                  hidden={!isOpen}
+                >
+                  <div class="progress-card progress-card--icon">
+                    <div class="progress-card__copy">
+                      <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(advantages.length).padStart(2, '0')}</span>
+                      <h3>{item.title}</h3>
+                      <div class="progress-card__body" set:html={richHtml(item.body)} />
                     </div>
-                  </article>
-                );
-              })}
-            </div>
-          ))}
+                    <div class="progress-card__media">
+                      <img src={item.iconSrc} alt={`${item.title} icon`} width="50" height="50" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -264,19 +273,22 @@ const schema = {
                   hidden={!isSelected}
                   data-partnership-panel
                 >
-                  <div class="approach-partnerships__panel-copy">
-                    <h3>{tab.heading || tab.label}</h3>
-                    <div set:html={richHtml(tab.body)} />
-                  </div>
-                  {tab.media && (
-                    <div class="approach-partnerships__badge">
-                      <MediaAsset
-                        src={tab.media.src}
-                        alt={tab.media.alt || tab.label || 'Partnership image'}
-                        loading={isSelected ? 'eager' : 'lazy'}
-                      />
+                  <div class="progress-card">
+                    <div class="progress-card__copy approach-partnerships__panel-copy">
+                      <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(partnershipTabs.length).padStart(2, '0')}</span>
+                      <h3>{tab.heading || tab.label}</h3>
+                      <div class="progress-card__body" set:html={richHtml(tab.body)} />
                     </div>
-                  )}
+                    {tab.media && (
+                      <div class="progress-card__media approach-partnerships__badge">
+                        <MediaAsset
+                          src={tab.media.src}
+                          alt={tab.media.alt || tab.label || 'Partnership image'}
+                          loading={isSelected ? 'eager' : 'lazy'}
+                        />
+                      </div>
+                    )}
+                  </div>
                 </section>
               );
             })}
@@ -763,11 +775,17 @@ const schema = {
       z-index: 1;
     }
 
-    .approach-advantages__accordion {
+    .approach-advantages__layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6.25rem;
-      margin-block-start: 6.25rem;
+      grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+      margin-block-start: 3rem;
+    }
+
+    .approach-advantages__list {
+      display: grid;
+      gap: 0.5rem;
     }
 
     .approach-advantages__column {
@@ -833,15 +851,9 @@ const schema = {
     }
 
     .approach-advantages__panel {
-      display: grid;
-      grid-template-columns: 3.125rem minmax(0, 1fr);
-      align-items: start;
-      gap: 1.25rem;
-      block-size: var(--approach-advantages-panel-height, auto);
-      padding-block-start: 1.875rem;
-      overflow: hidden;
-      opacity: 1;
-      transition: opacity 0.25s ease-in-out;
+      display: block;
+      padding: 0;
+      overflow: visible;
     }
 
     .approach-advantages__panel[hidden] {
@@ -950,10 +962,7 @@ const schema = {
 
     .approach-partnerships__panel {
       grid-area: 1 / 1;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 3.4375rem;
+      display: block;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease-in-out;
@@ -1103,18 +1112,10 @@ const schema = {
         padding-block: 3.125rem;
       }
 
-      .approach-advantages__accordion {
+      .approach-advantages__layout {
         grid-template-columns: 1fr;
         gap: 1.25rem;
-        margin-block-start: 2.5rem;
-      }
-
-      .approach-advantages__panel {
-        grid-template-columns: 1fr;
-      }
-
-      .approach-advantages__panel img {
-        display: none;
+        margin-block-start: 2rem;
       }
 
       .approach-partnerships {
@@ -1130,8 +1131,7 @@ const schema = {
       }
 
       .approach-partnerships__panel {
-        grid-template-columns: 1fr;
-        gap: 1.875rem;
+        display: block;
       }
 
       .approach-partnerships__cta {

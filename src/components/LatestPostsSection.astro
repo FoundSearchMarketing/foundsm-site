@@ -311,4 +311,13 @@ const normalizedPosts = posts.map((post) => ({
       padding: 15px 22px;
     }
   }
+
+  /* Tablet (768-899): two featured cards across left ~296px for the title, so
+     long titles stacked to six lines ending one word a line ("Performance /
+     Marketing"). One card across in that range; 1440 and 375 are unchanged. */
+  @media (min-width: 768px) and (max-width: 899px) {
+    .latest-posts__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

@@ -114,24 +114,19 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
               </li>
             ))}
           </ul>
+          {(exploreTitle || exploreText || exploreCta) && (
+            <div class="tls-inline-cta">
+              {exploreTitle && <h3>{exploreTitle}</h3>}
+              {exploreText && <p>{exploreText}</p>}
+              {exploreCta && <a class="btn btn--primary" href={exploreCta.href}>{exploreCta.label}</a>}
+            </div>
+          )}
         </div>
       </section>
     )}
 
-    {(exploreTitle || exploreCta) && (
-      <CtaPanel
-        title={exploreTitle || undefined}
-        body={exploreText || undefined}
-        ctaLabel={exploreCta?.label}
-        ctaHref={exploreCta?.href}
-        theme="dark"
-        align="split"
-        layoutPreset="compact"
-      />
-    )}
-
     {statementLead && (
-      <section class="tls-statement s26-band s26-band--white" aria-labelledby="tls-statement-title">
+      <section class="tls-statement s26-band s26-callout" aria-labelledby="tls-statement-title">
         <div class="tls-shell tls-statement__grid">
           <h2 id="tls-statement-title">{statementLead}</h2>
           {statementBody && <div class="tls-copy" set:html={statementBody} />}
@@ -224,8 +219,29 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
   .tls-copy :global(p + p) { margin-top: 0.875rem; }
   .tls-hero__text,
   .tls-sub,
-  .tls-statement .tls-copy,
   .tls-split .tls-copy { max-width: 46rem; color: #4a4547; }
+  .tls-inline-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem 1rem;
+    margin-top: 1.75rem;
+  }
+  .tls-inline-cta h3,
+  .tls-inline-cta p { margin: 0; }
+  body.site-2026 main .tls-statement.s26-callout {
+    padding-block: 1.5rem !important;
+    background-color: #231f20 !important;
+    background-image: none !important;
+    color: #fff !important;
+  }
+  .tls-statement h2,
+  .tls-statement .tls-copy,
+  .tls-statement .tls-copy :global(p) {
+    color: #fff !important;
+  }
+  .tls-statement .tls-copy { max-width: 46rem; }
   .tls-hero__media,
   .tls-split__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
   .tls-hero__media img,

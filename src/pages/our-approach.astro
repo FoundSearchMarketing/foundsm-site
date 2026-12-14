@@ -273,7 +273,7 @@ const schema = {
                   hidden={!isSelected}
                   data-partnership-panel
                 >
-                  <div class="progress-card">
+                  <div class="progress-card progress-card--on-dark">
                     <div class="progress-card__copy approach-partnerships__panel-copy">
                       <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(partnershipTabs.length).padStart(2, '0')}</span>
                       <h3>{tab.heading || tab.label}</h3>
@@ -1000,9 +1000,15 @@ const schema = {
     }
 
     .approach-partnerships__badge {
-      display: block;
+      display: flex;
+      align-items: flex-start;
+      align-self: start;
+      justify-content: center;
+      block-size: auto;
       min-block-size: 0;
       --media-asset-inline-size: 100%;
+      --media-asset-block-size: auto;
+      --media-asset-position: top center;
       --media-asset-radius: 2.5rem;
     }
 

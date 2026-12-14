@@ -145,7 +145,10 @@ const schema = {
     {page.closing.heading && (
       <section class="ai-closing" aria-labelledby="ai-closing-title">
         <div class="ai-shell ai-closing__inner">
-          <h2 id="ai-closing-title">{page.closing.heading}</h2>
+          <div>
+            <p class="ai-eyebrow">The Process</p>
+            <h2 id="ai-closing-title">{page.closing.heading}</h2>
+          </div>
           {page.closing.body && <p class="ai-closing__text">{page.closing.body}</p>}
           <div class="ai-actions">
             {page.closing.cta?.label && page.closing.cta?.href && (

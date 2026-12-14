@@ -98,7 +98,10 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     )}
 
     <div class="pc-work__copy">
-      <h2 id={`${idPrefix}-work-heading`}>{split.title}</h2>
+      <div>
+        <p class="pc-eyebrow">Performance Creative</p>
+        <h2 id={`${idPrefix}-work-heading`}>{split.title}</h2>
+      </div>
       {split.bodyHtml ? (
         <div class="pc-copy" set:html={split.bodyHtml} />
       ) : (
@@ -172,6 +175,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
 <section class="pc-experience s26-band s26-band--ink" data-s26-pattern="paid" aria-labelledby={`${idPrefix}-experience-heading`}>
   <div class="pc-experience__inner">
+    <p class="pc-eyebrow">Landing Pages</p>
     <h2 id={`${idPrefix}-experience-heading`}>{secondary.title}</h2>
 
     <div class="pc-experience__grid">

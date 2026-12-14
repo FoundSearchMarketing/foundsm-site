@@ -19,7 +19,7 @@ body.blog-post-page{
     --font-serif: "Fraunces", Georgia, serif;
     --container-wide: 1200px;
     --container-content: 980px;
-    --radius-media: 28px;
+    --radius-media: 16px;
     --space-page: clamp(1.25rem, 4vw, 2.5rem);
   }
 body.blog-post-page.blog-post-page{
@@ -158,7 +158,7 @@ body.blog-post-page .blog-post__back-link{
     inline-size: auto;
     max-inline-size: min(100%, 720px);
     margin-inline: auto;
-    border-radius: 20px;
+    border-radius: 16px;
   }body.blog-post-page .blog-post__content-video{
     inline-size: min(100%, 720px);
     background: var(--color-dark);
@@ -168,7 +168,7 @@ body.blog-post-page .blog-post__back-link{
     aspect-ratio: 16 / 9;
     margin-inline: auto;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 16px;
     background: var(--color-dark);
   }body.blog-post-page .blog-post__video-embed iframe{
     position: absolute;
@@ -285,7 +285,7 @@ body.blog-post-page .blog-post__back-link{
     max-inline-size: 100%;
     margin-inline: 0;
     object-fit: cover;
-    border-radius: 22px;
+    border-radius: 16px;
   }body.blog-post-page .blog-post__cta{
     margin-block: clamp(2.5rem, 6vw, 4rem);
     padding: clamp(1.5rem, 4vw, 2.5rem);

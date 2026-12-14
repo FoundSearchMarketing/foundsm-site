@@ -504,8 +504,65 @@ const firstPartyBullets = [
   .wp-privacy-notice {
     margin-block-start: 2.5rem;
     color: #231f20;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* OneTrust paints the policy in a small serif face inside a white card, and
+     offsets the section menu. Keep the notice text, and render it in the site
+     body type on the green band with the menu in the content column. */
+  .wp-privacy-notice :global(.otnotice),
+  .wp-privacy-notice :global(.otnotice-content),
+  .wp-privacy-notice :global(.otnotice-sections),
+  .wp-privacy-notice :global(.otnotice-section),
+  .wp-privacy-notice :global(.otnotice-section-content) {
+    background: transparent !important;
+    box-shadow: none !important;
+    max-inline-size: none !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-section-content),
+  .wp-privacy-notice :global(.otnotice-section-content *) {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.6 !important;
+    color: #231f20 !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-content) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-menu),
+  .wp-privacy-notice :global(#otnotice-menu),
+  .wp-privacy-notice :global(.otnotice-menu-mobile-container) {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    background: transparent !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-sections) {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  @media (max-width: 767px) {
+    .wp-privacy-notice :global(.otnotice-content) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .wp-dark-hero {

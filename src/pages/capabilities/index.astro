@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
 import StatementBand from '../../components/modern/StatementBand.astro';
@@ -135,7 +136,7 @@ const schema = {
           {page.outcomes.eyebrow && <p class="home2-eyebrow">{page.outcomes.eyebrow}</p>}
           <div class="capabilities-outcomes__split">
             <div class="home2-head">
-              <h2 id="capabilities-outcomes-title">{outcomesHeading(page)}</h2>
+              <h2 id="capabilities-outcomes-title">{tieLastWords(outcomesHeading(page))}</h2>
               <div set:html={outcomeIntro} />
             </div>
             <ul class="capabilities-outcomes__rail">

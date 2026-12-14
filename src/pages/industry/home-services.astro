@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { richHtml, richText } from '../../lib/fixedPageRender';
@@ -49,13 +50,7 @@ const closingTitle = closing?.title || 'See what your account is leaving on the 
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || "Let's Talk",
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Home Services Paid Media | Found Search Marketing';
 const description = page?.seoDescription || '';
@@ -173,19 +168,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
       </div>
     </section>
 
-    <section class="approach-callout hs-close s26-band s26-callout" aria-labelledby="hs-close-title">
-      <div class="hs-shell approach-callout__grid">
-        <div class="hs-close__copy">
-          <h2 id="hs-close-title">{closingTitle}</h2>
-          {closingText && <p>{closingText}</p>}
-        </div>
-        {closingCta && (
-          <div class="approach-callout__action">
-            <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-          </div>
-        )}
-      </div>
-    </section>
+    <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
 
     <div class="s26-band s26-band--mint">
       <HomeTalk talk={talk} />
@@ -201,7 +192,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
   }
 
   .hs-page :is(h1, h2, h3) {
-    text-wrap: wrap !important;
+    text-wrap: balance;
     text-align: start;
   }
 
@@ -349,11 +340,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     gap: 2rem 3rem;
   }
 
+  .hs-logos__row li {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    margin: 0;
+    padding-inline: 0.625rem;
+    box-sizing: content-box;
+  }
+
   .hs-logos__row img {
     display: block;
-    width: auto;
-    max-width: 12rem;
-    height: 3.5rem;
+    width: 10rem;
+    max-width: 100%;
+    height: auto;
+    max-height: 10rem;
     object-fit: contain;
   }
 
@@ -389,12 +391,24 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
 
   .hs-proof__value {
     margin: 0;
-    color: #8dc63f;
+    color: #231f20;
     font-family: 'Archivo', sans-serif;
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-size: 1.75rem !important;
     font-weight: 900;
     font-stretch: 82%;
-    line-height: 1;
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: 0.005em;
+    line-height: 1 !important;
+    text-transform: uppercase;
+  }
+
+  .hs-proof__grid li p:last-child {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem !important;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4 !important;
+    text-transform: uppercase;
   }
 
   .hs-proof__value strong {

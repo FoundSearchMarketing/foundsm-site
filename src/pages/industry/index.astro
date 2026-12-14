@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
-import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { richHtml, richText } from '../../lib/fixedPageRender';
@@ -31,13 +32,7 @@ const closingTitle = closing?.title || 'Not on this list?';
 const closingText = richText(closing?.body).trim() || 'These are the markets where we have gone deepest, not the only ones we work in. Tell us what you are trying to move.';
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : { label: "Let's Talk", href: '/contact-us/' };
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta.label,
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Our Approach by Industry | Found Search Marketing';
 const description = page?.seoDescription || 'The Found approach, shaped by the constraints of your market: home services, healthcare and pharma, and higher education.';
@@ -105,17 +100,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
       <BlockRenderer section={section} />
     ))}
 
-    <section class="approach-callout industry-close s26-band s26-callout" aria-labelledby="industry-close-title">
-      <div class="industry-shell approach-callout__grid industry-close__inner">
-        <div class="industry-close__copy">
-          <h2 id="industry-close-title">{closingTitle}</h2>
-          <p>{closingText}</p>
-        </div>
-        <div class="approach-callout__action">
-          <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-        </div>
-      </div>
-    </section>
+    <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
 
     <div class="s26-band s26-band--mint">
       <HomeTalk talk={talk} />
@@ -132,7 +125,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
 
   /* Balance would break the hero before the line is full. */
   .industry-hub :is(h1, h2, h3) {
-    text-wrap: wrap !important;
+    text-wrap: balance;
   }
 
   .industry-shell {
@@ -216,15 +209,27 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
     list-style: none;
   }
 
+  .industry-cards {
+    align-items: stretch;
+  }
+
   .industry-card {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.75rem;
     min-width: 0;
+    height: 100%;
     padding: 1.375rem 1.5rem 1.625rem;
     border: 1px solid #e3e6e1;
     border-radius: 0.875rem;
     background: #fff;
+  }
+
+  .industry-card :global(.more-2026) {
+    margin-top: auto;
+    font-size: 1.0625rem !important;
+    line-height: 1.4;
   }
 
   .industry-card__image {
@@ -295,4 +300,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  .hero-art,
+  [class$="hero__media"] { background: #fff; }
+  [class$="hero__media"] img { object-fit: contain; background: #fff; }
 </style>

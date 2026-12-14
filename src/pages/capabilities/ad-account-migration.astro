@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { richHtml, richText } from '../../lib/fixedPageRender';
@@ -44,13 +45,7 @@ const closingLines = linesOf(closingTitle);
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || homeV2Content.talk.button,
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Ad Account Migration and Consolidation | Found Search Marketing';
 const description = page?.seoDescription || 'Acquired a brand or merging ad accounts? Found migrates and consolidates paid media accounts without losing years of optimization signal.';
@@ -147,21 +142,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
     )}
 
     {closingTitle && (
-      <section class="approach-callout am-close s26-band s26-callout" aria-labelledby="am-close-title">
-        <div class="am-shell approach-callout__grid">
-          <div class="am-close__copy">
-            <h2 id="am-close-title">
-              {closingLines.map((line: string, index: number) => <span class="am-line">{shown(line, index)}</span>)}
-            </h2>
-            {closingText && <p>{closingText}</p>}
-          </div>
-          {closingCta && (
-            <div class="approach-callout__action">
-              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-            </div>
-          )}
-        </div>
-      </section>
+      <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
     )}
 
     <div class="s26-band s26-band--mint">
@@ -172,7 +161,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
 
 <style>
   .am-page { overflow-x: clip; background: #fff; color: #231f20; }
-  .am-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .am-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
   .am-shell { width: var(--s26-shell); margin-inline: auto; }
   .am-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .am-hero__grid { margin-top: 1.375rem; }
@@ -231,7 +220,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
   }
 
   @media (min-width: 900px) {
-    .am-line { display: block; }
+
     .am-hero__grid--split,
     .am-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
@@ -239,4 +228,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
     }
     .am-hero__media { aspect-ratio: 606 / 341; }
   }
+  .hero-art,
+  [class$="hero__media"] { background: #fff; }
+  [class$="hero__media"] img { object-fit: contain; background: #fff; }
 </style>

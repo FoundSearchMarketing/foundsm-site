@@ -19,6 +19,7 @@ const research = byType('accordionBlock');
 const closing = byType('modernCtaBlock');
 
 const linesOf = (value: string) => value.split(/(?<=\.)\s+/).map((line) => line.trim()).filter(Boolean);
+const hyphenParts = (value: string) => value.split(/([A-Za-z0-9]+-[A-Za-z0-9]+)/);
 const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value);
 
 const heroTitle = hero?.title || '';
@@ -94,7 +95,11 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
       <section class="att-statement s26-band s26-band--mint" aria-labelledby="att-statement-title">
         <div class="att-shell att-statement__grid">
           <h2 id="att-statement-title">
-            {statementLines.map((line: string, index: number) => <span class="att-line">{shown(line, index)}</span>)}
+            {statementLines.map((line: string, index: number) => (
+              <span class="att-line">
+                {hyphenParts(shown(line, index)).map((part) => part.includes('-') ? <span class="att-keep">{part}</span> : part)}
+              </span>
+            ))}
           </h2>
           {statementBody && <div class="att-copy" set:html={statementBody} />}
         </div>
@@ -162,6 +167,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
 <style>
   .att-page { overflow-x: clip; background: #fff; color: #231f20; }
   .att-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .att-keep { white-space: nowrap; }
   .att-shell { width: var(--s26-shell); margin-inline: auto; }
   .att-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .att-hero__grid { margin-top: 1.375rem; }

@@ -98,7 +98,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
       <section class="sst-statement s26-band s26-band--mint" aria-labelledby="sst-statement-title">
         <div class="sst-shell sst-statement__grid">
           <h2 id="sst-statement-title">
-            {statementLines.map((line: string, index: number) => <span class="sst-line">{index > 0 && index === statementLines.length - 1 ? <Fragment><span class="sst-space-desktop" aria-hidden="true">{'\u00a0'}</span><span class="sst-space-mobile">{' '}</span>{line}</Fragment> : shown(line, index)}</span>)}
+            {statementLines.map((line: string, index: number) => <span class="sst-line">{index > 0 && index === statementLines.length - 1 ? <Fragment><span class="sst-space-desktop">{'\u00a0'}</span><span class="sst-space-mobile">{' '}</span>{line}</Fragment> : shown(line, index)}</span>)}
           </h2>
           {statementBody && <div class="sst-copy" set:html={statementBody} />}
         </div>

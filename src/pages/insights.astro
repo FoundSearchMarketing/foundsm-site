@@ -142,4 +142,12 @@ const schema = {
     justify-content: flex-start;
     background: transparent;
   }
+
+  /* Award and logo art is wider or taller than the card. Contain keeps the
+     whole image inside the shared 16:9 box instead of cropping the type. */
+  .insights-page :global(.insights-article-card__image) {
+    object-fit: contain;
+    object-position: center center;
+    background: #e8ebe6;
+  }
 </style>

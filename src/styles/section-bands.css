@@ -228,6 +228,15 @@ body.site-2026 main .s26-band:has(> .home2-talk) {
   background-image: none !important;
 }
 
+/* Data & Analytics only: the talk band is white, so the form card needs an edge. */
+.s26-talk--paper.s26-band:has(> .home2-talk) {
+  background-color: #fff !important;
+}
+
+.s26-talk--paper .home2-form {
+  border: 1px solid rgba(141, 198, 63, 0.55);
+}
+
 .s26-band:has(> .home2-talk) :is(h1, h2, h3, h4, li),
 .s26-band:has(> .home2-talk) .home2-head h2 {
   color: #231f20 !important;

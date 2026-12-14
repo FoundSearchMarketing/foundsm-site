@@ -32,7 +32,7 @@ const schema = {
   robots={page.robots}
   schema={schema}
 >
-  <section class="not-found-hero s26-band s26-band--mint" aria-labelledby="not-found-heading">
+  <section class="not-found-hero s26-band s26-band--white" aria-labelledby="not-found-heading">
     <div class="not-found-hero__inner">
       <div class="not-found-hero__copy">
         <HeroBreadcrumbs />
@@ -76,32 +76,18 @@ const schema = {
   <style>
     .not-found-hero {
       position: relative;
-      display: grid;
-      align-items: center;
-      min-block-size: calc(100svh - var(--header-height));
-      overflow: hidden;
-      padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
-      background-color: #f2f3f2;
-      background-image: url("/images/pages/our-approach/topography-light.svg");
-      background-position: center;
-      background-size: cover;
-    }
-
-    .not-found-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.72);
-      pointer-events: none;
+      overflow-x: clip;
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+      background: #fff;
     }
 
     .not-found-hero__inner {
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(18rem, 0.76fr);
-      align-items: center;
-      gap: clamp(2rem, 6vw, 5rem);
-      inline-size: min(100%, var(--content-max-width));
+      align-items: start;
+      gap: 1.5rem;
+      width: var(--s26-shell);
+      inline-size: var(--s26-shell);
       margin-inline: auto;
     }
 
@@ -121,11 +107,9 @@ const schema = {
     }
 
     .not-found-hero h1 {
-      max-inline-size: 13ch;
       margin: 0;
-      font-size: clamp(3rem, 6.7vw, 5.75rem);
-      line-height: 1.02;
-      letter-spacing: 0;
+      text-align: start;
+      text-wrap: balance;
     }
 
     .not-found-hero__body {
@@ -218,8 +202,10 @@ const schema = {
 
     .not-found-hero__visual {
       justify-self: stretch;
-      min-block-size: clamp(21rem, 42vw, 33rem);
-      border-radius: var(--radius);
+      width: 100%;
+      min-width: 0;
+      min-block-size: 12rem;
+      border-radius: 1rem;
       overflow: hidden;
       background:
         linear-gradient(135deg, rgba(139, 197, 63, 0.9) 0%, rgba(139, 197, 63, 0.78) 34%, rgba(35, 31, 32, 0.96) 34.2%, rgba(35, 31, 32, 0.96) 100%),
@@ -306,9 +292,15 @@ const schema = {
       text-transform: uppercase;
     }
 
-    @media (max-width: 900px) {
+    @media (min-width: 900px) {
+      .not-found-hero__inner {
+        grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 899px) {
       .not-found-hero {
-        min-block-size: auto;
         padding-block: clamp(3rem, 9vw, 5rem);
       }
 
@@ -317,11 +309,7 @@ const schema = {
       }
 
       .not-found-hero__copy {
-        max-inline-size: 42rem;
-      }
-
-      .not-found-hero h1 {
-        max-inline-size: 12ch;
+        max-inline-size: none;
       }
 
       .not-found-hero__visual {
@@ -331,11 +319,7 @@ const schema = {
 
     @media (max-width: 520px) {
       .not-found-hero {
-        padding-inline: var(--gutter);
-      }
-
-      .not-found-hero h1 {
-        font-size: clamp(2.55rem, 16vw, 3.35rem);
+        padding-inline: 0;
       }
 
       .not-found-hero__actions {

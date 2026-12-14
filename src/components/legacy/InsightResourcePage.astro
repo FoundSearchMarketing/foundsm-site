@@ -67,7 +67,6 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
       <div class="webinar-hero__inner">
         <div class="webinar-hero__copy">
           <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: page.heroTitle }]} />
-          {page.kicker && <p class="webinar-hero__kicker">{page.kicker}</p>}
           <h1>{page.heroTitle}</h1>
           {page.actionText && (
             <p class="webinar-hero__action"><span class="btn btn--primary">{page.actionText}</span></p>

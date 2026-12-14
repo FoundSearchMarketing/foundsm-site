@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import HomeTalk from '../../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
+import { richHtml, richText } from '../../../lib/fixedPageRender';
+import { homeV2Content } from '../../../lib/homeV2Content';
+import '../../../styles/homepage-v2.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'capabilities/performance-creative/ad-creative' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const byType = (type: string) => sections.find((section: { _type?: string }) => section._type === type);
+
+const hero = byType('modernHeroBlock');
+const statement = byType('statementBandBlock');
+const watch = byType('cardGridBlock');
+const research = byType('accordionBlock');
+const closing = byType('modernCtaBlock');
+
+const linesOf = (value: string) => value.split(/(?<=\.)\s+/).map((line) => line.trim()).filter(Boolean);
+const shown = (value: string, index: number) => (index > 0 ? ` ${value}` : value);
+
+const heroTitle = hero?.title || '';
+const heroLines = linesOf(heroTitle);
+const heroIntro = richHtml(hero?.intro);
+const heroImage = typeof hero?.image === 'string' ? hero.image : '';
+const heroAlt = hero?.imageAlt || '';
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const statementLead = statement?.lead || '';
+const statementLines = linesOf(statementLead);
+const statementBody = richHtml(statement?.body);
+
+const watchTitle = watch?.title || '';
+const watchCards = Array.isArray(watch?.cards) ? watch.cards : [];
+
+const researchEyebrow = research?.eyebrow || '';
+const researchTitle = research?.title || '';
+const researchBody = richHtml(research?.body);
+const researchItems = Array.isArray(research?.items) ? research.items : [];
+
+const closingTitle = closing?.title || '';
+const closingLines = linesOf(closingTitle);
+const closingText = richText(closing?.body).trim();
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = {
+  ...homeV2Content.talk,
+  eyebrow: '',
+  heading: closingTitle,
+  intro: closingText,
+  button: closingCta?.label || homeV2Content.talk.button,
+};
+
+const title = page?.seoTitle || 'Ad Creative & Motion Graphics | Found Search Marketing';
+const description = page?.seoDescription || 'Static, motion, and video ad creative built for paid media performance: platform-specific, produced at testing volume, and judged on cost per lead.';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/performance-creative/ad-creative/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  robots={page?.robots || 'noindex, nofollow'}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="adc-page">
+    <section class="adc-hero s26-band s26-band--white" aria-labelledby="adc-hero-title">
+      <div class="adc-shell">
+        <HeroBreadcrumbs />
+        <div class:list={['adc-hero__grid', { 'adc-hero__grid--split': Boolean(heroImage) }]}>
+          <div class="adc-hero__copy">
+            <h1 id="adc-hero-title">
+              {heroLines.map((line: string, index: number) => <span class="adc-line">{shown(line, index)}</span>)}
+            </h1>
+            {heroIntro && <div class="adc-hero__text" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          {heroImage && (
+            <div class="adc-hero__media">
+              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {statementLead && (
+      <section class="adc-statement s26-band s26-band--mint" aria-labelledby="adc-statement-title">
+        <div class="adc-shell adc-statement__grid">
+          <h2 id="adc-statement-title">
+            {statementLines.map((line: string, index: number) => <span class="adc-line">{shown(line, index)}</span>)}
+          </h2>
+          {statementBody && <div class="adc-copy" set:html={statementBody} />}
+        </div>
+      </section>
+    )}
+
+    {watchTitle && (
+      <section class="adc-watch s26-band s26-band--white" aria-labelledby="adc-watch-title">
+        <div class="adc-shell">
+          <h2 id="adc-watch-title">{watchTitle}</h2>
+          <ul class="adc-watch__grid">
+            {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (
+              <li>
+                <div class="adc-watch__head">
+                  {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
+                  {card.title && <h3>{card.title}</h3>}
+                </div>
+                {card.lead && <p class="adc-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="adc-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {researchTitle && (
+      <section class="adc-research s26-band s26-band--ink" aria-labelledby="adc-research-title">
+        <div class="adc-shell">
+          <div class="adc-research__head">
+            {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+            <h2 id="adc-research-title">{researchTitle}</h2>
+          </div>
+          {researchBody && <div class="adc-copy adc-research__intro" set:html={researchBody} />}
+          <ul class="adc-research__list">
+            {researchItems.map((item: { title?: string; body?: unknown }) => (
+              <li>
+                {item.title && <h3>{item.title}</h3>}
+                {richHtml(item.body) && <div class="adc-copy" set:html={richHtml(item.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {closingTitle && (
+      <section class="approach-callout adc-close s26-band s26-callout" aria-labelledby="adc-close-title">
+        <div class="adc-shell approach-callout__grid">
+          <div class="adc-close__copy">
+            <h2 id="adc-close-title">
+              {closingLines.map((line: string, index: number) => <span class="adc-line">{shown(line, index)}</span>)}
+            </h2>
+            {closingText && <p>{closingText}</p>}
+          </div>
+          {closingCta && (
+            <div class="approach-callout__action">
+              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .adc-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .adc-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .adc-shell { width: var(--s26-shell); margin-inline: auto; }
+  .adc-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .adc-hero__grid { margin-top: 1.375rem; }
+  .adc-hero__grid,
+  .adc-hero__copy,
+  .adc-statement__grid,
+  .adc-research__head,
+  .adc-close__copy {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .adc-hero__copy { gap: 1.375rem; }
+  .adc-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .adc-copy :global(p),
+  .adc-lead,
+  .adc-close p { margin: 0; }
+  .adc-copy :global(p + p) { margin-top: 0.875rem; }
+  .adc-hero__text,
+  .adc-statement .adc-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
+  .adc-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
+  .adc-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .adc-statement, .adc-watch, .adc-research { padding-block: var(--s26-section); }
+  .adc-watch h2 { margin-bottom: 1.75rem; }
+  .adc-watch__grid, .adc-research__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .adc-watch__grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+  .adc-watch__head { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+  .adc-watch__head img { width: 2.5rem; height: 2.5rem; flex: none; object-fit: contain; }
+  .adc-lead { font-weight: 700; }
+  .adc-research__head { margin-bottom: 1.25rem; }
+  .adc-research__head :global(.home2-eyebrow) { margin-bottom: 0 !important; }
+  .adc-research__intro { max-width: 46rem; margin-bottom: 1.75rem; }
+  .adc-research__list li {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    padding-left: 1rem;
+    border-left: 0.375rem solid #8dc63f;
+  }
+  .adc-close__copy { max-width: 46rem; }
+  :global(.adc-page .home2-talk .home2-eyebrow:empty) { display: none; }
+
+  @media (min-width: 700px) {
+    .adc-watch__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .adc-line { display: block; }
+    .adc-hero__grid--split,
+    .adc-statement__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .adc-hero__media { aspect-ratio: 606 / 341; }
+  }
+</style>

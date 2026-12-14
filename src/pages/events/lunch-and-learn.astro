@@ -22,6 +22,18 @@ const metaIconKind = (icon?: string, label?: string) => {
   if (/location|place|venue|where|zoom|virtual/.test(key)) return 'location';
   return '';
 };
+// Topic chips: the Sanity icon value picks a drawn icon; unknown values
+// still show as text. The card title carries the meaning, so drawn icons are hidden from AT.
+const topicIconKind = (icon?: string) => {
+  const key = (icon || '').toLowerCase().replace(/[^a-z&]/g, '');
+  if (/^(ai|automation|agent|robot|chip)$/.test(key)) return 'ai';
+  if (/^(target|goal|audience|bullseye)$/.test(key)) return 'target';
+  if (/^(data|database|analytics|chart)$/.test(key)) return 'data';
+  if (/^(test|testing|experiment|flask|cro)$/.test(key)) return 'test';
+  if (/^(privacy|shield|security|lock)$/.test(key)) return 'privacy';
+  if (/^(q&a|qa|question|questions|chat)$/.test(key)) return 'qa';
+  return '';
+};
 const firstRowFields = page.registration.fields.slice(0, 2);
 const remainingFields = page.registration.fields.slice(2);
 const eventSchema = {
@@ -208,14 +220,25 @@ const eventSchema = {
     box-shadow: 0 8px 28px rgba(141,198,63,0.25);
   }
 
-  .btn-outline {
-    background: transparent;
-    color: var(--text-primary);
-    border: 1.5px solid var(--border-light);
-  }
-  .btn-outline:hover {
-    border-color: var(--found-green);
+  /* Secondary hero action: the site's text link with the arrow mark
+     (.more-2026 in site-2026.css, which this standalone page doesn't load). */
+  .more-2026 {
     color: var(--found-green);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .more-2026::after {
+    content: ' \203A';
+  }
+  a.more-2026:hover,
+  a.more-2026:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* ── HERO ── */
@@ -329,6 +352,7 @@ const eventSchema = {
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 14px;
     animation: fadeInUp 0.6s ease 0.3s both;
   }
@@ -500,12 +524,20 @@ const eventSchema = {
     margin-bottom: 20px;
   }
 
-  .topic-card:nth-child(1) .topic-icon { background: var(--found-green-dim); }
-  .topic-card:nth-child(2) .topic-icon { background: var(--found-blue-dim); }
-  .topic-card:nth-child(3) .topic-icon { background: var(--found-orange-dim); }
-  .topic-card:nth-child(4) .topic-icon { background: var(--found-blue-dim); }
-  .topic-card:nth-child(5) .topic-icon { background: var(--found-green-dim); }
-  .topic-card:nth-child(6) .topic-icon { background: var(--found-orange-dim); }
+  /* White line icon on a brand-green chip, same as the date chips. */
+  .topic-icon {
+    background: var(--found-green);
+  }
+
+  .topic-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
   .topic-card-title {
     font-family: 'Poppins', sans-serif;
@@ -887,7 +919,7 @@ const eventSchema = {
   @media (max-width: 600px) {
     .topics-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 32px; }
-    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .hero-actions { align-items: center; }
     .hero-card { padding: 28px 20px; }
     .section-title { font-size: 28px; }
     .form-row { grid-template-columns: 1fr; }
@@ -966,7 +998,7 @@ const eventSchema = {
           </div>
           <div class="hero-actions">
             {page.hero.primaryCta?.label && page.hero.primaryCta?.href && <a href={page.hero.primaryCta.href} class="btn-capsule btn-green">{page.hero.primaryCta.label} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>}
-            {page.hero.secondaryCta?.label && page.hero.secondaryCta?.href && <a href={page.hero.secondaryCta.href} class="btn-capsule btn-outline">{page.hero.secondaryCta.label}</a>}
+            {page.hero.secondaryCta?.label && page.hero.secondaryCta?.href && <a href={page.hero.secondaryCta.href} class="more-2026">{page.hero.secondaryCta.label}</a>}
           </div>
         </div>
         <div class="hero-visual">
@@ -1000,7 +1032,20 @@ const eventSchema = {
       <div class="topics-grid">
         {page.topics.items.map((item) => (
           <div class="topic-card">
-            <div class="topic-icon">{item.icon}</div>
+            {(() => {
+              const kind = topicIconKind(item.icon);
+              return (
+                <div class="topic-icon" aria-hidden={kind ? 'true' : undefined}>
+                  {kind === 'ai' && <svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2" /><path d="M10 10h4v4h-4zM9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg>}
+                  {kind === 'target' && <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.75" /></svg>}
+                  {kind === 'data' && <svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75" /><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75" /></svg>}
+                  {kind === 'test' && <svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6M10 3v6.5L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5l-5-9V3M7.4 15h9.2" /></svg>}
+                  {kind === 'privacy' && <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6Z" /><path d="m9 12 2.2 2.2L15.2 10" /></svg>}
+                  {kind === 'qa' && <svg viewBox="0 0 24 24" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z" /><path d="M8.5 8.5h7M8.5 12h4.5" /></svg>}
+                  {!kind && item.icon}
+                </div>
+              );
+            })()}
             <div class="topic-card-title">{item.title}</div>
             <div class="topic-card-desc">{item.description}</div>
             {item.time && <div class="topic-card-time">{item.time}</div>}

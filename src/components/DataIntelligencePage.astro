@@ -739,15 +739,6 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
   }
 
-  /* Tablet stack (768 to 1024): cap the wheel at 320px, left-aligned at the
-     page edge, so it doesn't make the band tall. Below 768 it is 240px. */
-  @media (min-width: 768px) and (max-width: 1024px) {
-    .di-work__media :global(img) {
-      max-block-size: 20rem;
-      max-inline-size: 20rem;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .di-logo-marquee__track {
       animation: none;

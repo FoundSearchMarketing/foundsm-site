@@ -60,7 +60,7 @@ export type NotFoundPageData = SeoFields & {
 export type ApproachPageData = SeoFields & {
   hero: RichSection & ImageField;
   intro: RichSection & ImageField & { eyebrow?: string; headingLines?: string[] };
-  callout: { heading?: string; cta?: Cta };
+  callout: { eyebrow?: string; heading?: string; cta?: Cta };
   advantages: { eyebrow?: string; heading?: string; body?: SimplePortableTextBlock[]; items: Array<RichSection & { icon?: EditableImage }> };
   partnerships: {
     eyebrow?: string;
@@ -370,6 +370,7 @@ export const defaultApproachPageData: ApproachPageData = {
     imageAlt: '',
   },
   callout: {
+    eyebrow: 'Lead Generation',
     heading: 'Every piece of your lead generation ecosystem complementing another - perpetually adapting and improving with each iteration - is what our formula is all about.',
     cta: { label: "Let's Talk", href: '/contact-us/' },
   },

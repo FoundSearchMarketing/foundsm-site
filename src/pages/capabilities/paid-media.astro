@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
@@ -175,7 +176,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
                   <div class="progress-card">
                     <div class="progress-card__copy">
                       <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
-                      <h3>{tab.title}</h3>
+                      <h3>{tieLastWords(tab.title, 24)}</h3>
                       <div class="progress-card__body" set:html={tab.bodyHtml} />
                     </div>
                     <div class="progress-card__media paid-media-tabs__panel-media">
@@ -212,7 +213,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
                 <span class="paid-media-placeholder paid-media-placeholder--icon">Missing card icon</span>
               )}
               <div class="paid-media-journey-card__copy">
-                <h3>{card.title}</h3>
+                <h3>{tieLastWords(card.title, 24)}</h3>
                 <p>{card.lead}</p>
                 <p class="paid-media-journey-card__detail">{card.bodyText}</p>
               </div>
@@ -256,7 +257,7 @@ const journeyTones = ['green', 'green', 'green', 'green'];
                 ) : (
                   <span class="paid-media-placeholder paid-media-placeholder--icon">Missing analytics icon</span>
                 )}
-                <h3>{card.title}</h3>
+                <h3>{tieLastWords(card.title, 24)}</h3>
               </div>
               <div class="paid-media-rich-text" set:html={card.bodyHtml} />
             </article>

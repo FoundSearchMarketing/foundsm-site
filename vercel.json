@@ -17,6 +17,16 @@
       "permanent": true
     },
     {
+      "source": "/sanity-page-builder-demo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sanity-page-builder-demo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/our-approach.html",
       "destination": "/our-approach/",
       "permanent": true

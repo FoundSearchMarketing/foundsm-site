@@ -128,15 +128,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     )}
 
     {statementLead && (
-      <section class="tls-statement s26-band s26-callout" aria-labelledby="tls-statement-title">
-        <div class="tls-shell tls-statement__grid">
-          <div class="tls-statement__copy">
-            <h2 id="tls-statement-title">{statementLead}</h2>
-            {statementBody && <div class="tls-copy" set:html={statementBody} />}
-          </div>
-          <a class="btn btn--primary" href="/contact-us/">Let's Talk</a>
-        </div>
-      </section>
+      <CtaPanel
+        title={statementLead}
+        bodyHtml={statementBody || undefined}
+        ctaLabel="Let's Talk"
+        ctaHref="/contact-us/"
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
     )}
 
     {freeTitle && (

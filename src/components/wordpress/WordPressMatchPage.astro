@@ -1607,4 +1607,15 @@ const firstPartyBullets = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+
+  /* Tablet (901-1199), Safelist: three step cards across were too narrow for
+     the unbreakable "(marketing@foundsm.com)" lines, which ran into the card
+     padding and, near 900px, past the card edge. The cards stack in that
+     range, as they already do at 900 and below. 1440 and 375 are unchanged. */
+  @media (min-width: 901px) and (max-width: 1199px) {
+    .wp-safelist-columns {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
 </style>

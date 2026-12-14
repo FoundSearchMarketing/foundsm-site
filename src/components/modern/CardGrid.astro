@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 interface CardItem {
   title: string;
   body: string;
@@ -99,7 +100,7 @@ const sectionClasses = [
               {accountBand && statTitle(card.title) ? (
                 <h3><span class="modern-card__stat">{statTitle(card.title)?.stat}</span> {statTitle(card.title)?.rest}</h3>
               ) : (
-                <h3>{card.title}</h3>
+                <h3>{tieLastWords(card.title)}</h3>
               )}
             </div>
           </div>

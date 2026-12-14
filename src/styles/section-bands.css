@@ -525,8 +525,16 @@ body.site-2026 main .s26-band .split-feature--text .split-feature__inner {
   margin-inline: auto !important;
 }
 
-/* The split-hero copy inset is 10px. On this page the breadcrumb should sit
-   level with the image top, the same as other inner heroes. Mobile already does. */
+/* Same crumb-to-heading rhythm as the industry and insights heroes:
+   a 1.375rem stack gap, with the crumb's own margin removed so it is not doubled. */
+body.site-2026 main .meetup-hero .modern-hero__copy {
+  gap: 1.375rem;
+}
+
+body.site-2026 main .meetup-hero .hero-crumbs {
+  margin-bottom: 0;
+}
+
 @media (min-width: 1025px) {
   body.site-2026 main .meetup-hero .modern-hero--split .modern-hero__copy {
     padding-block-start: 0 !important;

@@ -1,4 +1,5 @@
 ---
+import { tieLastWords, tieLastWordsHtml } from '../../lib/noOrphans';
 /*
   Shared capabilities child template. Paid Search is the only page that
   renders it. Sections are placed by block role, so the Sanity order can stay
@@ -164,7 +165,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
             {run.eyebrow && <p class="home2-eyebrow">{run.eyebrow}</p>}
             <h2 id="capability-child-run-title">{run.title}</h2>
           </div>
-          {runIntro && <div class="capability-child__copy" set:html={runIntro} />}
+          {runIntro && <div class="capability-child__copy" set:html={tieLastWordsHtml(runIntro)} />}
         </div>
         {runItems.length > 0 && (
           <ul class="wA" style={`--wA-cols: ${runCols}`}>
@@ -173,7 +174,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
                 <h3 class="wtitle">{item.title.split(' ').map((word: string, wordIndex: number) => (
                   <>{wordIndex > 0 && ' '}{word.includes('-') ? <span class="wtitle__word">{word}</span> : word}</>
                 ))}</h3>
-                {richHtml(item.body) && <div class="wbody" set:html={richHtml(item.body)} />}
+                {richHtml(item.body) && <div class="wbody" set:html={tieLastWordsHtml(richHtml(item.body))} />}
               </li>
             ))}
           </ul>
@@ -191,13 +192,13 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
           <div class="home2-head">
             <h2 id="capability-child-partners-title">{partners.title}</h2>
           </div>
-          {partnerHtml && <div class="capability-child__copy" set:html={partnerHtml} />}
+          {partnerHtml && <div class="capability-child__copy" set:html={tieLastWordsHtml(partnerHtml)} />}
         </div>
         <ul class="pH__rail">
           {partnerBadges.map((badge) => (
             <li>
               <div>
-                <p class="pH__label"><span>{badge.label}</span></p>
+                <p class="pH__label"><span>{tieLastWords(badge.label)}</span></p>
                 <p class="pH__note">{badge.note}</p>
               </div>
               <span class="pH__badge">

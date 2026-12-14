@@ -8,6 +8,7 @@ import { richHtml, richText } from '../../../lib/fixedPageRender';
 import { homeV2Content } from '../../../lib/homeV2Content';
 import '../../../styles/homepage-v2.css';
 import { wideHeroSrc } from '../../../lib/wideHeroArt';
+import { tieLastWords } from '../../../lib/noOrphans';
 
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'capabilities/performance-creative/cro' }).catch(() => null);
 const sections = Array.isArray(page?.sections) ? page.sections : [];
@@ -81,7 +82,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
         <div class:list={['cro-hero__grid', { 'cro-hero__grid--split': Boolean(heroImage) }]}>
           <div class="cro-hero__copy">
             <h1 id="cro-hero-title">
-              {heroLines.map((line: string, index: number) => <span class="cro-line">{shown(line, index)}</span>)}
+              {heroLines.map((line: string, index: number) => <span class="cro-line">{tieLastWords(shown(line, index))}</span>)}
             </h1>
             {heroIntro && <div class="cro-hero__text" set:html={heroIntro} />}
             {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}

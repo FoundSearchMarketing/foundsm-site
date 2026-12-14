@@ -363,9 +363,9 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
   .pc-work__inner {
     display: grid;
-    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
     align-items: start;
-    gap: clamp(2rem, 4vw, 3rem);
+    gap: 3rem;
     min-block-size: 0;
     inline-size: var(--s26-shell);
     margin-inline: auto;
@@ -375,25 +375,30 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     display: grid;
     justify-self: start;
     place-items: start;
-    width: max-content;
-    max-inline-size: 100%;
+    width: 100%;
+    max-width: 10rem;
+    min-width: 0;
+    aspect-ratio: 1;
     --media-asset-fit: contain;
-    --media-asset-inline-size: auto;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
+    --media-asset-aspect-ratio: 1;
   }
 
   .pc-work__media :global(img) {
     display: block;
-    width: auto;
-    height: auto;
-    max-block-size: 12rem;
-    max-inline-size: 12rem;
+    width: 100%;
+    height: 100%;
+    max-block-size: none;
+    max-inline-size: 100%;
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
   }
 
   .pc-work__copy {
     display: grid;
     gap: 1.25rem;
+    min-width: 0;
   }
 
   .pc-work h2,

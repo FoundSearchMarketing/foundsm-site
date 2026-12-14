@@ -87,6 +87,12 @@ const seoDescription = page?.seoDescription || '';
       max-width: 100%;
     }
 
+    /* Desktop: line 2 reads "million in media. One" (normal wrapping; balance
+       pushed "One" down to line 3). Phones keep balance. */
+    :global(body.site-2026 main .modern-hero.modern-hero--split h1) {
+      text-wrap: wrap !important;
+    }
+
     :global(body.site-2026 main .modern-hero.modern-hero--split .modern-hero__media) {
       inline-size: 100%;
       min-block-size: 0;

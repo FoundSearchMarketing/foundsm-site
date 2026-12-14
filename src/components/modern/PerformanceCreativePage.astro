@@ -668,10 +668,12 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       padding-block: var(--split-hero-padding-block);
     }
 
+    /* minmax(0, 1fr): the tied last words of the H1 must not widen the
+       column past the 343px shell, or the hero media grows with it. */
     .pc-hero__inner,
     .pc-work__inner,
     .pc-experience__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .pc-experience__media,
@@ -856,6 +858,14 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
     .pc-hero__media {
       aspect-ratio: 606 / 341;
+    }
+  }
+
+  /* Small phones: the tied last two words of the H1 are wider than the 343px
+     column at the H1 token. Scale just enough for them to fit, as on About. */
+  @media (max-width: 480px) {
+    :global(body.site-2026 main) .pc-hero h1 {
+      font-size: min(2.15rem, 8.6vw) !important;
     }
   }
 </style>

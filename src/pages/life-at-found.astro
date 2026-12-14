@@ -110,10 +110,14 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     <section class="life-values s26-band s26-band--white" aria-labelledby="life-values-title">
       <div class="life-shell">
         <h2 id="life-values-title">{valuesTitle}</h2>
+        {values?.subtitle && <p class="life-sub">{values.subtitle}</p>}
         <ul class="life-values__grid">
-          {valueCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+          {valueCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string }) => (
             <li>
-              {card.title && <h3>{card.title}</h3>}
+              <div class="life-card__head">
+                {card.icon && <img class="life-card__icon" src={card.icon} alt="" width="52" height="52" />}
+                {card.title && <h3>{card.title}</h3>}
+              </div>
               {card.lead && <p class="life-lead">{card.lead}</p>}
               {richHtml(card.body) && <div class="life-copy" set:html={richHtml(card.body)} />}
             </li>
@@ -143,10 +147,14 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     <section class="life-traditions s26-band s26-band--white" aria-labelledby="life-traditions-title">
       <div class="life-shell">
         <h2 id="life-traditions-title">{traditionsTitle}</h2>
+        {traditions?.subtitle && <p class="life-sub">{traditions.subtitle}</p>}
         <ul class="life-values__grid">
-          {traditionCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+          {traditionCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string }) => (
             <li>
-              {card.title && <h3>{card.title}</h3>}
+              <div class="life-card__head">
+                {card.icon && <img class="life-card__icon" src={card.icon} alt="" width="52" height="52" />}
+                {card.title && <h3>{card.title}</h3>}
+              </div>
               {card.lead && <p class="life-lead">{card.lead}</p>}
               {richHtml(card.body) && <div class="life-copy" set:html={richHtml(card.body)} />}
             </li>
@@ -158,6 +166,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     <section class="life-photos s26-band s26-band--mint" aria-labelledby="life-photos-title">
       <div class="life-shell">
         <h2 id="life-photos-title">{instagramTitle}</h2>
+        {instagram?.subtitle && <p class="life-sub">{instagram.subtitle}</p>}
         <ul class="life-photos__grid">
           {photos.map((card: { title?: string; body?: unknown; image?: string; imageAlt?: string }) => (
             <li>
@@ -273,7 +282,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
   .life-values h2,
   .life-traditions h2,
   .life-photos h2 {
-    margin-bottom: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .life-sub {
+    max-width: 40rem;
+    margin: 0 0 1.75rem;
+    color: #4a4547;
+    font-size: var(--s26-text-lead);
+    line-height: 1.6;
+  }
+
+  .life-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .life-card__icon {
+    flex: 0 0 auto;
+    width: 3.25rem;
+    height: 3.25rem;
+    object-fit: contain;
   }
 
   .life-values__grid,
@@ -323,12 +353,19 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     border-left: 0.375rem solid #8dc63f;
   }
 
+  .life-photos__grid li {
+    padding: 0 1.5rem 1.625rem;
+    overflow: hidden;
+  }
+
   .life-photos__grid img {
     display: block;
-    width: 100%;
-    height: 8.5rem;
+    width: calc(100% + 3rem);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0 -1.5rem 1.375rem;
     object-fit: cover;
-    border-radius: 0.5rem;
   }
 
   .life-close__copy {
@@ -343,6 +380,12 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     .life-values__grid,
     .life-photos__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .life-hero__grid--split {
+      gap: 1.5rem;
     }
   }
 

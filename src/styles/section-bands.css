@@ -615,6 +615,26 @@ section.not-found-hero.s26-band--white .not-found-hero__visual :is(p, span) {
   object-fit: contain;
 }
 
+/* At phone width the partnership mark sits in the 16:9 card media box.
+   A full-width square overflows that box and covers the counter. */
+@media (max-width: 767px) {
+  .approach-partnerships__badge {
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .approach-partnerships__badge .media-asset {
+    inline-size: auto !important;
+    block-size: 100% !important;
+    max-inline-size: 100% !important;
+    width: auto !important;
+    height: 100% !important;
+    aspect-ratio: 1 !important;
+    object-fit: contain;
+  }
+}
+
 body.site-2026 main .approach-partnerships__panel-copy p {
   margin-top: 1.25rem !important;
 }

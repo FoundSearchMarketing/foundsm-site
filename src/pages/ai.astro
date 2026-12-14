@@ -10,11 +10,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import StatementBand from '../components/modern/StatementBand.astro';
-import { aiPageQuery, sanityClient } from '../lib/sanity';
+import HomeTalk from '../components/home/HomeTalk.astro';
+import { aiPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { mergeAiPageData } from '../lib/aiPageData';
 import { imageProps, richHtml } from '../lib/fixedPageRender';
+import { mergeHomePageData } from '../lib/homePageData';
+import { mergeHomeV2Content } from '../lib/homeV2Data';
+import '../styles/homepage-v2.css';
 
-const sanityPage = await sanityClient.fetch(aiPageQuery).catch(() => null);
+const [sanityPage, homeDoc] = await Promise.all([
+  sanityClient.fetch(aiPageQuery).catch(() => null),
+  sanityClient.fetch(homePageQuery).catch(() => null),
+]);
 const page = mergeAiPageData(sanityPage);
 const title = page.seoTitle as string;
 const description = page.seoDescription as string;
@@ -28,6 +35,18 @@ const calloutHtml = richHtml(page.callout.body);
 const calloutCta = page.callout.cta?.label && page.callout.cta?.href
   ? { label: page.callout.cta.label, href: page.callout.cta.href }
   : undefined;
+
+/* Closing band: the site-standard talk form (ActiveCampaign form 8), with
+   this page's eyebrow, heading and paragraph. The form's own submit button
+   replaces the old "Talk about an AI build" button. */
+const baseTalk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
+const talk = {
+  ...baseTalk,
+  eyebrow: 'The Process',
+  heading: page.closing.heading || baseTalk.heading,
+  intro: page.closing.body || baseTalk.intro,
+};
+const buildLibrary = page.closing.secondaryCta?.label && page.closing.secondaryCta?.href ? page.closing.secondaryCta : undefined;
 
 const steps = page.process.steps.filter((step) => step.title);
 const systems = page.systems.items.filter((item) => item.title);
@@ -140,23 +159,13 @@ const schema = {
     )}
 
     {page.closing.heading && (
-      <section class="ai-closing" aria-labelledby="ai-closing-title">
-        <div class="ai-shell ai-closing__inner">
-          <div>
-            <p class="ai-eyebrow">The Process</p>
-            <h2 id="ai-closing-title">{page.closing.heading}</h2>
-          </div>
-          {page.closing.body && <p class="ai-closing__text">{page.closing.body}</p>}
-          <div class="ai-actions">
-            {page.closing.cta?.label && page.closing.cta?.href && (
-              <a class="btn btn--primary" href={page.closing.cta.href}>{page.closing.cta.label}</a>
-            )}
-            {page.closing.secondaryCta?.label && page.closing.secondaryCta?.href && (
-              <a class="more-2026 more-2026--light" href={page.closing.secondaryCta.href}>{page.closing.secondaryCta.label}</a>
-            )}
-          </div>
-        </div>
-      </section>
+      <div class="ai-talk">
+        <HomeTalk talk={talk}>
+          {buildLibrary && (
+            <a slot="after-intro" class="more-2026 ai-talk__link" href={buildLibrary.href}>{buildLibrary.label}</a>
+          )}
+        </HomeTalk>
+      </div>
     )}
   </div>
 </BaseLayout>
@@ -196,10 +205,11 @@ const schema = {
     margin-inline: auto;
   }
 
+  /* Headings get the full shell width, like the homepage section heads, so
+     they never wrap early at 1440. The intro keeps its reading measure. */
   .ai-head {
     display: grid;
     gap: 0.875rem;
-    max-width: 45rem;
   }
 
   /* The shared eyebrow already carries 14px of margin. These stacks gap 14px
@@ -210,6 +220,7 @@ const schema = {
   }
 
   .ai-head__intro {
+    max-width: 45rem;
     color: var(--s26-muted);
     font-size: var(--s26-text-body);
     line-height: var(--s26-lh-body);
@@ -382,13 +393,15 @@ const schema = {
     grid-template-columns: minmax(0, 54rem);
   }
 
+  /* The heading uses the whole copy column so it sits on two lines at 1440;
+     the paragraph keeps its 62ch measure. */
   .ai-paid__copy {
     display: grid;
     gap: 0.875rem;
-    max-width: 62ch;
   }
 
   .ai-paid__text {
+    max-width: 62ch;
     color: var(--s26-muted);
     font-size: var(--s26-text-body);
     line-height: var(--s26-lh-body);
@@ -409,25 +422,9 @@ const schema = {
 
   /* ------------------------------------------------------------- closing */
 
-  .ai-closing {
-    padding-block: var(--s26-section);
-    background: var(--s26-ink);
-    color: #ffffff;
-  }
-
-  .ai-closing__inner {
-    display: grid;
-    gap: 0.875rem;
-  }
-
-  .ai-closing__inner > * {
-    max-width: 45rem;
-  }
-
-  .ai-closing__text {
-    color: var(--s26-light);
-    font-size: var(--s26-text-body);
-    line-height: var(--s26-lh-body);
+  .ai-talk :global(.home2-talk__copy .ai-talk__link) {
+    justify-self: start;
+    margin-top: 0.5rem;
   }
 
   @media (min-width: 640px) {

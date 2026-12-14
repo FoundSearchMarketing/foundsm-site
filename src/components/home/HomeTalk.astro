@@ -20,6 +20,7 @@ const { talk } = Astro.props;
       <p class="home2-eyebrow">{talk.eyebrow}</p>
       <h2 id="home2-talk-title">{talk.heading}</h2>
       <p>{talk.intro}</p>
+      <slot name="after-intro" />
     </div>
     <form
       class="home2-form"

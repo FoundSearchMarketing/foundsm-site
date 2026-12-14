@@ -716,6 +716,7 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
     .pc-tabs__inner {
       flex-direction: column;
+      gap: 1.5rem;
       padding-block: 2.1875rem;
       padding-inline: 0;
     }
@@ -736,15 +737,27 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       inline-size: 100%;
     }
 
-    .pc-tabs__panel-media,
-    .pc-tabs__panel-copy {
-      order: 0;
+    .pc-tabs__panel .progress-card > .pc-tabs__panel-media {
+      order: -1;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+      --media-asset-inline-size: 100%;
+      --media-asset-block-size: 100%;
+      --media-asset-fit: cover;
+      --media-asset-aspect-ratio: 4 / 3;
     }
 
-    .pc-tabs__panel-media,
-    .pc-tabs__panel-media {
-      border-radius: 0.9375rem;
-      --media-asset-radius: 0.9375rem;
+    .pc-tabs__panel .progress-card > .pc-tabs__panel-media :global(.media-asset) {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .pc-tabs__panel-copy {
+      order: 0;
     }
 
     .pc-experience {
@@ -784,7 +797,6 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
     .pc-tabs__panel-copy,
     .pc-tabs__panel-media {
-      order: 0;
       max-inline-size: none;
       margin-inline: 0;
     }

@@ -1,6 +1,7 @@
 ---
 import { legacyUploadAsset, normalizeLegacyAssetUrl } from '../../lib/legacyAssets';
 import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
+import CtaPanel from '../modern/CtaPanel.astro';
 
 interface InsightPost {
   title: string;
@@ -284,11 +285,13 @@ const firstPartyBullets = [
       <div class="wp-first-party-hero__bg" style={`--first-party-hero-bg: url('${firstPartyHeroImage}')`} aria-hidden="true"></div>
       <div class="wp-first-party-hero__inner">
         <HeroBreadcrumbs />
-        <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
-        <aside class="wp-download-card" id="wp-download-card" aria-labelledby="download-title">
-          <h2 id="download-title">Download Now</h2>
-          <div class="_form_6"></div>
-        </aside>
+        <div class="wp-first-party-hero__grid">
+          <h1 id="first-party-title">Why First-Party Data Is Your Most Valuable Profit Lever</h1>
+          <aside class="wp-download-card" id="wp-download-card" aria-labelledby="download-title">
+            <h2 id="download-title">Download Now</h2>
+            <div class="_form_6"></div>
+          </aside>
+        </div>
       </div>
     </section>
     <section class="wp-first-party-body s26-band s26-band--mint">
@@ -324,12 +327,14 @@ const firstPartyBullets = [
       </aside>
       </div>
     </section>
-    <section class="wp-first-party-cta dark-band s26-band s26-band--ink" aria-labelledby="first-party-cta-heading">
-      <div class="wp-first-party-cta__inner">
-        <h2 id="first-party-cta-heading">Ready to make your data your most valuable profit lever?</h2>
-        <a class="btn btn--primary btn--lg" href="#wp-download-card">Get the Whitepaper</a>
-      </div>
-    </section>
+    <CtaPanel
+      title="Ready to make your data your most valuable profit lever?"
+      ctaLabel="Get the Whitepaper"
+      ctaHref="#wp-download-card"
+      theme="dark"
+      align="split"
+      layoutPreset="compact"
+    />
   </>
 )}
 
@@ -772,34 +777,40 @@ const firstPartyBullets = [
 
   .wp-first-party-hero__inner {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(25rem, 34rem);
-    gap: 2.5rem;
-    inline-size: var(--split-hero-content-width);
-    block-size: 28rem;
+    width: var(--s26-shell);
     margin-inline: auto;
-    padding-block: 3.75rem 0;
-    overflow: visible;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .wp-first-party-hero__grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: 1.375rem;
   }
 
   .wp-first-party-hero h1 {
     align-self: start;
     margin: 0;
-    /* Standard hero text offset: the section keeps 3.75rem of padding (the
-       download card is anchored to it), so the h1 makes up the difference
-       to the shared split-hero start position. */
-    margin-block-start: calc(var(--split-hero-padding-block-start) + var(--split-hero-copy-padding-block-start) - 3.75rem);
     color: #fff;
-    font-size: clamp(3rem, 4vw, 3.55rem);
-    line-height: 1.16;
-    letter-spacing: 0;
+    text-align: start;
+    text-wrap: balance;
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs),
+  .wp-first-party-hero :global(.hero-crumbs [aria-current='page']) {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .wp-first-party-hero :global(.hero-crumbs a) {
+    color: #fff;
   }
 
   .wp-download-card {
     position: relative;
     z-index: 1;
-    min-block-size: 30rem;
-    margin-block-start: 0.55rem;
+    min-block-size: 0;
+    margin-block-start: 0;
     padding: 2rem;
     background: var(--color-primary);
     color: var(--color-dark);
@@ -808,11 +819,10 @@ const firstPartyBullets = [
   .wp-download-card h2 {
     margin: 0;
     color: var(--color-dark);
-    font-family: var(--font-body);
-    font-size: 2.5rem;
     font-weight: 900;
     line-height: 1.1;
-    text-align: center;
+    text-align: start;
+    text-wrap: balance;
   }
 
   /* Restyle the injected ActiveCampaign form to match the HubSpot original:
@@ -916,18 +926,17 @@ const firstPartyBullets = [
   .wp-first-party-body {
     position: relative;
     z-index: 0;
-    padding: 4.25rem calc((100% - var(--split-hero-content-width)) / 2) 8rem;
-    background: #fff;
+    padding-block: var(--s26-section);
+    background: transparent;
   }
 
   /* Body: copy on the rail, white paper preview filling the right space */
   .wp-first-party-body__grid {
     display: grid;
-    /* Same columns/gap as the hero grid, so the cover lines up exactly
-       with the download card above it */
-    grid-template-columns: minmax(0, 1fr) minmax(25rem, 34rem);
     align-items: start;
-    gap: 2.5rem;
+    gap: 1.5rem;
+    width: var(--s26-shell);
+    margin-inline: auto;
   }
 
   .wp-first-party-copy {
@@ -1040,51 +1049,19 @@ const firstPartyBullets = [
     }
   }
 
-  /* Standard closing band; field + artwork come from .dark-band. */
-  .wp-first-party-cta {
-    isolation: isolate;
-    padding: 1.5rem var(--gutter);
-  }
-
-  .wp-first-party-cta__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 2rem;
-    inline-size: min(100%, var(--content-max-width));
-    margin-inline: auto;
-  }
-
-  .wp-first-party-cta h2 {
-    margin: 0;
-    max-inline-size: 38rem;
-    color: #ffffff;
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1.2;
-  }
-
-  @media (max-width: 700px) {
-    .wp-first-party-cta__inner {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-  }
-
   @media (min-width: 1025px) {
     .wp-newsletter-hero__grid {
       inline-size: var(--split-hero-content-width);
     }
 
-    .wp-newsletter-copy,
-    .wp-first-party-hero h1,
-    .wp-first-party-copy {
+    .wp-newsletter-copy {
       padding-inline-start: var(--split-hero-copy-padding-inline-start);
     }
 
-    /* Dark CTA bands sit on the wider visual rail site-wide (team careers,
-       paid-media, our-approach callout, data-activation) */
-    .wp-first-party-cta__inner {
-      inline-size: var(--page-visual-content-width);
+    .wp-first-party-hero__grid,
+    .wp-first-party-body__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
     }
   }
 

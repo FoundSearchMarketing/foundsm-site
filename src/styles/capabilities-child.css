@@ -557,6 +557,8 @@ body.site-2026 main .capability-child__band-lead {
 
 .capability-child .s26-band .cap-sib--parent .cap-sib__kicker {
   color: var(--eyebrow) !important;
+  /* 12px flex gap + 2px = the 14px eyebrow-to-heading standard. */
+  margin-block-end: 0.125rem !important;
 }
 
 @media (max-width: 1024px) {

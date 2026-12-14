@@ -644,9 +644,12 @@ const journeyTones = ['green', 'green', 'green', 'green'];
     align-items: start;
     gap: 2rem;
     min-block-size: 12.4rem;
-    padding: 1.35rem 3rem 1.35rem 2rem;
+    padding: 2rem 3rem 2rem 2rem;
     border: 4px solid var(--card-tone);
-    border-radius: 999px;
+    /* A fixed rounded corner instead of a full pill (999px), so the icon
+       chip and the copy always sit inside the curved outline, whatever the
+       card height. */
+    border-radius: 3rem;
     background: #ffffff;
     color: var(--paid-media-dark);
     transition:

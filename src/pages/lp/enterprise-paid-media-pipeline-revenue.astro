@@ -436,4 +436,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     .epm-tabs__nav > [role='tablist'] { grid-column: 1; align-self: start; }
     .epm-tabs__panels { grid-column: 2; grid-row: 3; }
   }
+
+  /* Tablet (600-1023): the three-card rows ran three across with ~177px of text (Which spend / creates / qualified / conversations?). 1440 and 375 are unchanged. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .epm-cards--three { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

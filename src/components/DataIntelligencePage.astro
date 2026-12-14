@@ -291,8 +291,8 @@ const stripDuplicateTitle = (title: string, body: string) => {
     display: block;
     width: auto;
     height: auto;
-    max-block-size: 12rem;
-    max-inline-size: 12rem;
+    max-block-size: 31.25rem;
+    max-inline-size: min(31.25rem, 100%);
     object-fit: contain;
     object-position: left center;
   }
@@ -604,6 +604,11 @@ const stripDuplicateTitle = (title: string, body: string) => {
     .di-work__media {
       padding: 0;
       --media-asset-inline-size: 100%;
+    }
+
+    .di-work__media :global(img) {
+      max-block-size: 15rem;
+      max-inline-size: 15rem;
     }
 
     .di-work__copy {

@@ -40,7 +40,7 @@ const normalizedPosts = posts.map((post) => ({
             <div class="featured-card__inner">
               <p class="tag-line">{post.type}</p>
               <div class="category-line">{post.categories}</div>
-              <h3 class="featured-card__title">{tieLastWords(post.title, 24)}</h3>
+              <h3 class="featured-card__title">{tieLastWords(post.title)}</h3>
               {(post.videoSrc || post.imageSrc) && (
                 <span class="featured-card__image">
                   {post.videoSrc ? (

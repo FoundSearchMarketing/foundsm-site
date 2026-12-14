@@ -1780,3 +1780,16 @@ a:hover > .home2-more {
     grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr);
   }
 }
+
+/* Four-up practice cards (1280px and wider): titles step down to 22px, inside
+   the 20-24px card title scale, so "Performance Creative" holds one line in the
+   276px column at 1440. Narrower four-up widths fall back to a balanced wrap. */
+.home2-practices__grid .home2-card__title {
+  text-wrap: balance;
+}
+
+@media (min-width: 1280px) {
+  .home2 .home2-practices__grid .home2-card__title {
+    font-size: 1.375rem;
+  }
+}

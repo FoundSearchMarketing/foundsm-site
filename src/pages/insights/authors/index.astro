@@ -5,15 +5,32 @@ import { getLatestBlogPosts } from '../../../lib/blogPosts';
 import { loadAuthors, loadLegacyPage } from '../../../lib/legacyPageFetch';
 import { getLegacyPageDefinitionByPath } from '../../../lib/legacyPageData';
 import { richHtml, srcFor } from '../../../lib/fixedPageRender';
+import { sanityClient } from '../../../lib/sanity';
 
 const authorIndexDefinition = getLegacyPageDefinitionByPath('/insights/authors/');
 if (!authorIndexDefinition) throw new Error('Missing legacy page definition for /insights/authors/.');
 
-const [page, authors, latestBlogPosts] = await Promise.all([
+const [page, authors, latestBlogPosts, teamPortraits] = await Promise.all([
   loadLegacyPage(authorIndexDefinition),
   loadAuthors(),
   getLatestBlogPosts(4),
+  sanityClient.fetch<Array<{ name?: string; image?: string }>>(
+    `*[_type == "teamMember" && defined(image.asset)]{ name, "image": image.asset->url }`
+  ).catch(() => []),
 ]);
+
+const portraitByName = new Map(
+  (teamPortraits || [])
+    .filter((person) => person.name && person.image)
+    .map((person) => [person.name.trim().toLowerCase(), person.image as string])
+);
+
+const initialsFor = (name: string) => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+};
 
 const title = page.seoTitle || 'Authors | Found Search Marketing';
 const description = page.seoDescription;
@@ -82,13 +99,17 @@ const latestPosts = latestBlogPosts.map((post, index) => {
       <div class="authors-contributors__list">
         {authors.map((author, index) => {
           const href = `/insights/authors/${author.slug}/`;
-          const authorImage = author.image || `https://placehold.co/640x600?text=${encodeURIComponent(author.name)}`;
+          const authorImage = author.image || portraitByName.get(author.name.trim().toLowerCase());
           const authorImageAlt = [author.name, author.title].filter(Boolean).join(', ');
 
           return (
             <article class="author-profile">
               <a class="author-profile__media" href={href} aria-label={`Read more about ${author.name}`}>
-                <img src={authorImage} alt={authorImageAlt} width="640" height="600" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+                {authorImage ? (
+                  <img src={authorImage} alt={authorImageAlt} width="640" height="600" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+                ) : (
+                  <span class="author-profile__placeholder" aria-hidden="true">{initialsFor(author.name)}</span>
+                )}
                 <span class="author-profile__label">
                   <span class="author-profile__name">{author.name}</span>
                   {author.title && <span class="author-profile__title">{author.title}</span>}
@@ -283,13 +304,29 @@ const latestPosts = latestBlogPosts.map((post, index) => {
     background: transparent;
   }
 
-  .author-profile__media img {
+  .author-profile__media img,
+  .author-profile__placeholder {
     position: absolute;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .author-profile__media img {
     object-fit: cover;
     object-position: center center;
+  }
+
+  .author-profile__placeholder {
+    display: grid;
+    place-items: center;
+    background: #8dc63f;
+    color: #ffffff;
+    font-family: var(--font-heading, 'Archivo', sans-serif);
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
   }
 
   .author-profile__label {
@@ -362,6 +399,7 @@ const latestPosts = latestBlogPosts.map((post, index) => {
   }
 
   .author-profile__button {
+    margin-top: auto;
     align-self: flex-start;
     display: inline-flex;
     align-items: center;

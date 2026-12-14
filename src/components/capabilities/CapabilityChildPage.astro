@@ -50,6 +50,10 @@ const runIntro = richHtml(run?.body);
 const runItems = Array.isArray(run?.items) ? run.items.filter((item: { title?: string }) => item?.title) : [];
 const partnerHtml = richHtml(partners?.body);
 const showRunLink = Boolean(run?.title);
+// Card grids run 2 to 4 columns. Past four items, use the count (3 or 4)
+// that leaves the fullest last row, so five items read 3 + 2.
+const lastRowShare = (cols: number) => ((runItems.length % cols) || cols) / cols;
+const runCols = runItems.length <= 4 ? runItems.length : (lastRowShare(3) > lastRowShare(4) ? 3 : 4);
 
 const siblingSlugs = place.related.cards
   .filter((card) => card.kind === 'sibling')
@@ -163,10 +167,12 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
           {runIntro && <div class="capability-child__copy" set:html={runIntro} />}
         </div>
         {runItems.length > 0 && (
-          <ul class="wA" style={`--wA-cols: ${runItems.length}`}>
-            {runItems.map((item: { title: string; body?: any[] }) => (
-              <li>
-                <h3 class="wtitle">{item.title}</h3>
+          <ul class="wA" style={`--wA-cols: ${runCols}`}>
+            {runItems.map((item: { title: string; body?: any[] }, index: number) => (
+              <li class:list={{ 'wA__row-start': index % runCols === 0 }}>
+                <h3 class="wtitle">{item.title.split(' ').map((word: string, wordIndex: number) => (
+                  <>{wordIndex > 0 && ' '}{word.includes('-') ? <span class="wtitle__word">{word}</span> : word}</>
+                ))}</h3>
                 {richHtml(item.body) && <div class="wbody" set:html={richHtml(item.body)} />}
               </li>
             ))}

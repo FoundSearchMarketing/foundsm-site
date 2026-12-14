@@ -238,7 +238,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
                 <li class="capability-child__leak">
                   <div class="capability-child__leak-top">
                     {card.icon && (
-                      <img class="capability-child__leak-icon" src={card.icon} alt="" decoding="async" />
+                      <span class="capability-child__leak-chip"><img class="capability-child__leak-icon" src={card.icon} alt="" decoding="async" /></span>
                     )}
                     <h3>{card.title}</h3>
                   </div>

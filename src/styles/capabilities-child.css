@@ -663,3 +663,21 @@ body.site-2026 main .capability-child__band-lead {
     width: 5.25rem;
   }
 }
+/* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+.capability-child__leak-top .capability-child__leak-chip {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 0.7rem;
+  background: #8dc63f;
+}
+.capability-child__leak-top .capability-child__leak-chip .capability-child__leak-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  max-inline-size: none;
+  margin: 0;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}

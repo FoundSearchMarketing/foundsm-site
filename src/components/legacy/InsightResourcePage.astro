@@ -67,8 +67,8 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
       <div class="webinar-hero__inner">
         <div class="webinar-hero__copy">
           <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: page.heroTitle }]} />
-          <h1>{page.heroTitle}</h1>
           {page.kicker && <p class="webinar-hero__kicker">{page.kicker}</p>}
+          <h1>{page.heroTitle}</h1>
           {page.actionText && (
             <p class="webinar-hero__action"><span class="btn btn--primary">{page.actionText}</span></p>
           )}
@@ -385,6 +385,10 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     text-wrap: balance;
   }
 
+  .webinar-hero__kicker + h1 {
+    margin-top: 0;
+  }
+
   /* The hero band is white. Keep the standard ink crumb, not the dark-hero white links. */
   .webinar-hero.s26-band--white :global(.hero-crumbs),
   .webinar-hero.s26-band--white :global(.hero-crumbs [aria-current='page']) {
@@ -402,14 +406,15 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     color: #a7ada2;
   }
 
-  .webinar-hero__kicker {
-    margin: 20px 0 0;
-    color: var(--eyebrow);
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 44px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  :global(body.site-2026 main) .webinar-hero__kicker {
+    margin: 1.375rem 0 14px !important;
+    color: #8dc63f !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
   }
 
   .webinar-hero__action {
@@ -429,16 +434,19 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     inline-size: 100%;
     min-block-size: 0;
     overflow: hidden;
-    border: 5px solid #8bc53f;
+    border: 0;
     border-radius: 1rem;
-    background: #231f20;
+    background: transparent;
   }
 
   .webinar-form-card img {
+    display: block;
+    width: 100%;
     inline-size: 100%;
-    aspect-ratio: 1024 / 576;
+    height: auto;
+    aspect-ratio: 606 / 341;
     object-fit: cover;
-    border-radius: 20px 20px 0 0;
+    border-radius: 1rem 1rem 0 0;
   }
 
   .webinar-form-card h2 {
@@ -647,9 +655,13 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 
     .webinar-form-card {
       position: static;
-      inline-size: min(100%, 550px);
+      inline-size: 100%;
       min-block-size: 0;
-      justify-self: center;
+      justify-self: stretch;
+    }
+
+    .webinar-form-card img {
+      aspect-ratio: 343 / 193;
     }
   }
 
@@ -844,9 +856,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     }
 
     .webinar-hero__kicker {
-      font-size: 29px;
-      line-height: 36px;
-      text-align: left;
+      text-align: start;
     }
 
     .webinar-hero__action {

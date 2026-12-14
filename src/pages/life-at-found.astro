@@ -115,7 +115,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
           {valueCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string }) => (
             <li>
               <div class="life-card__head">
-                {card.icon && <img class="life-card__icon" src={card.icon} alt="" width="52" height="52" />}
+                {card.icon && <span class="life-card__chip"><img class="life-card__icon" src={card.icon} alt="" width="52" height="52" /></span>}
                 {card.title && <h3>{card.title}</h3>}
               </div>
               {card.lead && <p class="life-lead">{card.lead}</p>}
@@ -152,7 +152,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
           {traditionCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string }) => (
             <li>
               <div class="life-card__head">
-                {card.icon && <img class="life-card__icon" src={card.icon} alt="" width="52" height="52" />}
+                {card.icon && <span class="life-card__chip"><img class="life-card__icon" src={card.icon} alt="" width="52" height="52" /></span>}
                 {card.title && <h3>{card.title}</h3>}
               </div>
               {card.lead && <p class="life-lead">{card.lead}</p>}
@@ -405,5 +405,23 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     .life-photos__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+  .life-card__head .life-card__chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 0.7rem;
+    background: #8dc63f;
+  }
+  .life-card__head .life-card__chip img {
+    inline-size: 2rem;
+    block-size: 2rem;
+    max-inline-size: none;
+    margin: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
   }
 </style>

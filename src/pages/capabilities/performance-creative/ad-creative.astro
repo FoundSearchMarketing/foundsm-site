@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
@@ -44,13 +45,7 @@ const closingLines = linesOf(closingTitle);
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || homeV2Content.talk.button,
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Ad Creative & Motion Graphics | Found Search Marketing';
 const description = page?.seoDescription || 'Static, motion, and video ad creative built for paid media performance: platform-specific, produced at testing volume, and judged on cost per lead.';
@@ -147,21 +142,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
     )}
 
     {closingTitle && (
-      <section class="approach-callout adc-close s26-band s26-callout" aria-labelledby="adc-close-title">
-        <div class="adc-shell approach-callout__grid">
-          <div class="adc-close__copy">
-            <h2 id="adc-close-title">
-              {closingLines.map((line: string, index: number) => <span class="adc-line">{shown(line, index)}</span>)}
-            </h2>
-            {closingText && <p>{closingText}</p>}
-          </div>
-          {closingCta && (
-            <div class="approach-callout__action">
-              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-            </div>
-          )}
-        </div>
-      </section>
+      <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
     )}
 
     <div class="s26-band s26-band--mint">
@@ -172,7 +161,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
 
 <style>
   .adc-page { overflow-x: clip; background: #fff; color: #231f20; }
-  .adc-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .adc-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
   .adc-shell { width: var(--s26-shell); margin-inline: auto; }
   .adc-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .adc-hero__grid { margin-top: 1.375rem; }
@@ -231,7 +220,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
   }
 
   @media (min-width: 900px) {
-    .adc-line { display: block; }
+
     .adc-hero__grid--split,
     .adc-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
@@ -239,4 +228,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
     }
     .adc-hero__media { aspect-ratio: 606 / 341; }
   }
+  .hero-art,
+  [class$="hero__media"] { background: #fff; }
+  [class$="hero__media"] img { object-fit: contain; background: #fff; }
 </style>

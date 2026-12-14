@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
@@ -44,13 +45,7 @@ const closingLines = linesOf(closingTitle);
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || homeV2Content.talk.button,
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Data Infrastructure and Server-Side Tracking | Found Search Marketing';
 const description = page?.seoDescription || 'Recover the 15-35% of conversion signals lost to browser limits. Found’s server-side tracking system feeds platforms complete, revenue-grade data.';
@@ -147,21 +142,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     )}
 
     {closingTitle && (
-      <section class="approach-callout sst-close s26-band s26-callout" aria-labelledby="sst-close-title">
-        <div class="sst-shell approach-callout__grid">
-          <div class="sst-close__copy">
-            <h2 id="sst-close-title">
-              {closingLines.map((line: string, index: number) => <span class="sst-line">{shown(line, index)}</span>)}
-            </h2>
-            {closingText && <p>{closingText}</p>}
-          </div>
-          {closingCta && (
-            <div class="approach-callout__action">
-              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-            </div>
-          )}
-        </div>
-      </section>
+      <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
     )}
 
     <div class="s26-band s26-band--mint">
@@ -172,7 +161,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
 
 <style>
   .sst-page { overflow-x: clip; background: #fff; color: #231f20; }
-  .sst-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .sst-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
   .sst-shell { width: var(--s26-shell); margin-inline: auto; }
   .sst-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .sst-hero__grid { margin-top: 1.375rem; }
@@ -231,7 +220,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
   }
 
   @media (min-width: 900px) {
-    .sst-line { display: block; }
+
     .sst-hero__grid--split,
     .sst-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
@@ -239,4 +228,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     }
     .sst-hero__media { aspect-ratio: 606 / 341; }
   }
+  .hero-art,
+  [class$="hero__media"] { background: #fff; }
+  [class$="hero__media"] img { object-fit: contain; background: #fff; }
 </style>

@@ -11,7 +11,7 @@ const description = page.seoDescription || defaultNewsletterPageData.seoDescript
 const canonical = page.canonicalUrl || defaultNewsletterPageData.canonicalUrl;
 const heading = page.heading || defaultNewsletterPageData.heading;
 const intro = 'Problem-first strategy from the Found team, the platform changes that actually move your budget, and first invites to our events \u2014 plus recaps of the ones you missed.';
-const consent = 'By subscribing, you agree to receive marketing emails from FoundSM. You can unsubscribe anytime.';
+const consent = 'By subscribing, you agree to receive marketing emails from Found Search Marketing. You can unsubscribe anytime.';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -94,8 +94,33 @@ const schema = {
     background: #fff;
   }
 
+  .newsletter-form :global(._form),
+  .newsletter-form :global(form) {
+    margin: 0;
+    padding: 0;
+  }
+
+  .newsletter-form :global(input:not([type='hidden']):not([type='submit'])),
+  .newsletter-form :global(textarea),
+  .newsletter-form :global(select) {
+    border: 1px solid #c9cec4 !important;
+    border-radius: 0.625rem !important;
+    box-shadow: none !important;
+  }
+
+  .newsletter-form :global(button),
+  .newsletter-form :global(input[type='submit']),
+  .newsletter-form :global(._submit) {
+    border: 0 !important;
+    border-radius: 50rem !important;
+    background: #8dc63f !important;
+    color: #231f20 !important;
+    font-weight: 600;
+  }
+
   .newsletter-consent {
-    margin-top: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
     font-size: 0.9375rem;
   }
 

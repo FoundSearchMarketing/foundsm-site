@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
@@ -57,13 +58,7 @@ const closingLines = linesOf(closingTitle);
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || homeV2Content.talk.button,
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Paid Social | Found Search Marketing';
 const description = page?.seoDescription || 'Paid social for lead generation: layered first-party audiences, structured creative testing, and measurement that survives platform-reported conversions.';
@@ -228,21 +223,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     )}
 
     {closingTitle && (
-      <section class="approach-callout ps-close s26-band s26-callout" aria-labelledby="ps-close-title">
-        <div class="ps-shell approach-callout__grid">
-          <div class="ps-close__copy">
-            <h2 id="ps-close-title">
-              {closingLines.map((line: string, index: number) => <span class="ps-line">{shown(line, index)}</span>)}
-            </h2>
-            {closingText && <p>{closingText}</p>}
-          </div>
-          {closingCta && (
-            <div class="approach-callout__action">
-              <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-            </div>
-          )}
-        </div>
-      </section>
+      <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
     )}
 
     <div class="s26-band s26-band--mint">
@@ -301,7 +290,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
 
 <style>
   .ps-page { overflow-x: clip; background: #fff; color: #231f20; }
-  .ps-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: wrap !important; }
+  .ps-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
   .ps-shell { width: var(--s26-shell); margin-inline: auto; }
   .ps-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .ps-hero__grid { margin-top: 1.375rem; }
@@ -402,15 +391,23 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
   }
 
   @media (min-width: 900px) {
-    .ps-line { display: block; }
+
     .ps-hero__grid--split,
     .ps-statement__grid,
-    .ps-tabs__layout,
     .ps-partners__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }
+
+    .ps-tabs__layout {
+      grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
     .ps-hero__media { aspect-ratio: 606 / 341; }
     .ps-partners__badge { justify-self: end; }
   }
+  .hero-art,
+  [class$="hero__media"] { background: #fff; }
+  [class$="hero__media"] img { object-fit: contain; background: #fff; }
 </style>

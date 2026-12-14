@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
+import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { richHtml, richText } from '../../lib/fixedPageRender';
@@ -51,13 +52,7 @@ const closingTitle = closing?.title || 'Let\'s talk about the class you need to 
 const closingText = richText(closing?.body).trim();
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
 
-const talk = {
-  ...homeV2Content.talk,
-  eyebrow: '',
-  heading: closingTitle,
-  intro: closingText,
-  button: closingCta?.label || "Let's Talk",
-};
+const talk = homeV2Content.talk;
 
 const title = page?.seoTitle || 'Higher Education Paid Media | Found Search Marketing';
 const description = page?.seoDescription || 'Enrollment marketing for universities and business schools: inquiry-to-enrollment tracking, long consideration window measurement, and program-level budget allocation.';
@@ -116,11 +111,12 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
 
     <section class="he-tabs s26-band s26-band--white" aria-labelledby="he-tabs-title">
       <div class="he-shell">
-        <h2 id="he-tabs-title">
-          {tabsLines.map((item: string, index: number) => <span class="he-line">{line(item, index)}</span>)}
-        </h2>
         <div class="he-tabs__layout" data-he-tabs>
-          <div class="he-tabs__nav" role="tablist" aria-label={tabsTitle}>
+          <div class="he-tabs__nav">
+          <h2 id="he-tabs-title">
+            {tabsLines.map((item: string, index: number) => <span class="he-line">{line(item, index)}</span>)}
+          </h2>
+          <div role="tablist" aria-label={tabsTitle}>
             {tabs.map((tab: { title: string }, index: number) => {
               const selected = index === 0;
               return (
@@ -138,6 +134,7 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
                 </button>
               );
             })}
+          </div>
           </div>
           <div class="he-tabs__panels">
             {tabs.map((tab: { title: string; body?: unknown }, index: number) => {
@@ -191,19 +188,15 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
       </div>
     </section>
 
-    <section class="approach-callout he-close s26-band s26-callout" aria-labelledby="he-close-title">
-      <div class="he-shell approach-callout__grid">
-        <div class="he-close__copy">
-          <h2 id="he-close-title">{closingTitle}</h2>
-          {closingText && <p>{closingText}</p>}
-        </div>
-        {closingCta && (
-          <div class="approach-callout__action">
-            <a class="btn btn--primary btn--lg" href={closingCta.href}>{closingCta.label}</a>
-          </div>
-        )}
-      </div>
-    </section>
+    <CtaPanel
+        title={closingTitle}
+        body={closingText}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
 
     <div class="s26-band s26-band--mint">
       <HomeTalk talk={talk} />
@@ -275,7 +268,7 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
   }
 
   .he-page :is(h1, h2, h3) {
-    text-wrap: wrap !important;
+    text-wrap: balance;
     text-align: start;
   }
 
@@ -446,17 +439,19 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
   .he-logos__row li {
     display: grid;
     place-items: center;
-    width: 7.5rem;
-    height: 4.5rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.75rem;
-    background: #fff;
+    width: 10rem;
+    height: 10rem;
+    margin: 0;
+    padding-inline: 0.625rem;
+    box-sizing: content-box;
   }
 
   .he-logos__row img {
     display: block;
+    width: 10rem;
     max-width: 100%;
-    max-height: 3.25rem;
+    height: auto;
+    max-height: 10rem;
     object-fit: contain;
   }
 
@@ -490,15 +485,18 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
   }
 
   @media (min-width: 900px) {
-    .he-line {
-      display: block;
-    }
+
 
     .he-hero__grid--split,
-    .he-statement__grid,
-    .he-tabs__layout {
+    .he-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
+    }
+
+    .he-tabs__layout {
+      grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
     }
 
     .he-hero__media {

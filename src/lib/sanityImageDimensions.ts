@@ -36,3 +36,12 @@ export function shouldCropToHeroFrame(ref: string | undefined | null): boolean {
   if (!dimensions) return true;
   return dimensions.aspectRatio < PANORAMIC_ASPECT_RATIO;
 }
+
+/** True for panoramic banners, including Sanity CDN urls that use a dot before the extension. */
+export function isPanoramicImageSource(source: string | undefined | null): boolean {
+  if (!source) return false;
+  const path = source.split('?')[0];
+  const normalized = path.replace(/(\d+x\d+)\.([a-z0-9]+)$/i, '$1-$2');
+  const dimensions = parseSanityImageDimensions(normalized);
+  return Boolean(dimensions && dimensions.aspectRatio >= PANORAMIC_ASPECT_RATIO);
+}

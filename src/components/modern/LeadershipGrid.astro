@@ -34,7 +34,7 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
 <section class={sectionClass} aria-labelledby="leadership-heading">
   <div class="leadership-section__inner">
     <div class="leadership-section__header">
-      <div>
+      <div class="leadership-section__heading">
         {eyebrow && <p class="eyebrow-2026">{eyebrow}</p>}
         <h2 id="leadership-heading">{title}</h2>
       </div>
@@ -121,6 +121,11 @@ const sectionClass = ['leadership-section', `leadership-section--${layout}`].joi
     font-size: clamp(2.375rem, 4vw, 3.75rem);
     font-weight: 900;
     line-height: 1.083;
+  }
+
+  .leadership-section__header .leadership-section__heading {
+    display: block;
+    gap: 0;
   }
 
   .leadership-section__header div {

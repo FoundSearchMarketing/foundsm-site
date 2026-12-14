@@ -302,13 +302,20 @@ const stripDuplicateTitle = (title: string, body: string) => {
     gap: 1.875rem;
   }
 
-  /* Two-column desktop: the wheel stays shorter than the copy beside it
-     (about 272px at 1440), so the copy sets the band height. Its top lines
-     up with the eyebrow. Phones and tablets keep the stacked sizing. */
+  /* Two-column desktop: the wheel column hugs the wheel with a 48px gap,
+     and the copy keeps a readable measure (45rem, about 720px). The wheel
+     is sized close to the copy's height but never taller, so the copy sets
+     the band height. Its top lines up with the eyebrow. Phones and tablets
+     keep the stacked sizing. */
   @media (min-width: 1025px) {
+    .di-work__inner {
+      grid-template-columns: max-content minmax(0, 45rem);
+      gap: 48px;
+    }
+
     .di-work__media :global(img) {
-      max-block-size: 16rem;
-      max-inline-size: min(16rem, 100%);
+      max-block-size: 18rem;
+      max-inline-size: 18rem;
     }
   }
 

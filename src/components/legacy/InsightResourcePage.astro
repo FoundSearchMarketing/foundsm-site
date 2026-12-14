@@ -68,6 +68,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
         <div class="webinar-hero__copy">
           <HeroBreadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: page.heroTitle }]} />
           <h1>{page.heroTitle}</h1>
+          {page.heroIntro && <p class="webinar-hero__intro">{page.heroIntro}</p>}
           {page.actionText && (
             <p class="webinar-hero__action"><span class="btn btn--primary">{page.actionText}</span></p>
           )}
@@ -80,22 +81,44 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     </section>
 
     <section class="webinar-body s26-band s26-band--mint" aria-label="Webinar details">
-      <div class="webinar-body__inner">
-        <div class="webinar-body__content">
-          <h2>{page.bodyHeading}</h2>
+      <div class="webinar-body__inner webinar-body__split">
+        <h2>{page.bodyHeading}</h2>
+        <div class="webinar-body__copy">
           {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-
-          <h2>{page.takeawayHeading}</h2>
-          <p><strong>{page.takeawayIntro}</strong></p>
-          <ul>
-            {page.takeaways.map((item) => <li>{item}</li>)}
-          </ul>
-
-          <h2>{page.topicsHeading}</h2>
-          <ul class="webinar-body__topics">
-            {page.topics.map((item) => <li>{item}</li>)}
-          </ul>
         </div>
+      </div>
+    </section>
+
+    <section class="webinar-takeaways s26-band s26-band--white" aria-labelledby="webinar-takeaways-title">
+      <div class="webinar-body__inner">
+        <h2 id="webinar-takeaways-title">{page.takeawayHeading}</h2>
+        <p class="webinar-takeaways__intro"><strong>{page.takeawayIntro}</strong></p>
+        <ul class="webinar-cards webinar-cards--takeaways">
+          {page.takeaways.map((item) => (
+            <li class="webinar-card">
+              <span class="webinar-card__chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              </span>
+              <span class="webinar-card__text">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="webinar-topics s26-band s26-band--mint" aria-labelledby="webinar-topics-title">
+      <div class="webinar-body__inner">
+        <h2 id="webinar-topics-title">{page.topicsHeading}</h2>
+        <ul class="webinar-cards webinar-cards--topics">
+          {page.topics.map((item) => (
+            <li class="webinar-card webinar-card--topic">
+              <span class="webinar-card__chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" /></svg>
+              </span>
+              <span class="webinar-card__text">{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   </>
@@ -461,50 +484,10 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     text-transform: uppercase;
   }
 
-  .webinar-body {
-    background: transparent;
-    padding-block: var(--s26-section);
-  }
-
   .webinar-body__inner {
     width: var(--s26-shell);
     inline-size: var(--s26-shell);
     margin-inline: auto;
-  }
-
-  .webinar-body__content {
-    max-inline-size: 670px;
-  }
-
-  .webinar-body h2 {
-    margin: 0 0 1.25rem;
-    color: #231f20;
-    text-align: start;
-    text-wrap: balance;
-  }
-
-  .webinar-body p {
-    margin: 0 0 24px;
-    color: #231f20;
-    font-size: 16px;
-    line-height: 30px;
-  }
-
-  .webinar-body ul {
-    margin: 0 0 56px 24px;
-    padding: 0;
-    list-style: disc;
-    color: #231f20;
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .webinar-body li + li {
-    margin-top: 14px;
-  }
-
-  .webinar-body__topics {
-    font-weight: 700;
   }
 
   .video-page {
@@ -872,21 +855,6 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
       min-block-size: 240px;
     }
 
-    .webinar-body {
-      padding-block: 36px 70px;
-    }
-
-    .webinar-body h2 {
-      font-size: 30px;
-      line-height: 34px;
-    }
-
-    .webinar-body p,
-    .webinar-body ul {
-      font-size: 13px;
-      line-height: 24px;
-    }
-
     .video-page {
       padding: 3rem 0;
     }
@@ -913,6 +881,149 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     .thank-you-page p {
       font-size: 18px;
       line-height: 30px;
+    }
+  }
+
+  /* Webinar details: heading left, copy right on a green band, then the
+     takeaways as cards on white and the topics as cards on green. Same
+     shell, 696/606 split, H2 token and card treatment as the rest of the site. */
+  .webinar-body,
+  .webinar-takeaways,
+  .webinar-topics {
+    padding-block: var(--s26-section);
+  }
+
+  .webinar-body__split {
+    display: grid;
+    gap: 1.375rem;
+    align-items: start;
+  }
+
+  .webinar-body h2,
+  .webinar-takeaways h2,
+  .webinar-topics h2 {
+    margin: 0;
+    color: #231f20;
+    font-size: var(--s26-size-h2);
+    line-height: 1.05;
+    text-align: start;
+    text-wrap: balance;
+  }
+
+  .webinar-body__copy p {
+    margin: 0;
+    color: #231f20;
+    font-size: var(--s26-text-body);
+    line-height: var(--s26-lh-body);
+    text-wrap: pretty;
+  }
+
+  .webinar-body__copy p + p {
+    margin-top: 1rem;
+  }
+
+  .webinar-takeaways__intro {
+    margin: 1.375rem 0 0;
+    color: #231f20;
+    font-size: var(--s26-text-body);
+    line-height: var(--s26-lh-body);
+  }
+
+  .webinar-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .webinar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--section-green, #eef1ec);
+    color: #231f20;
+    font-size: var(--s26-text-body);
+    line-height: var(--s26-lh-body);
+  }
+
+  .webinar-card--topic {
+    background: #fff;
+    font-weight: 600;
+  }
+
+  .webinar-card__chip {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    flex: none;
+    border-radius: 0.75rem;
+    background: #8dc63f;
+  }
+
+  .webinar-card__chip svg {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .webinar-card__text {
+    text-wrap: pretty;
+  }
+
+  .webinar-hero__intro {
+    max-inline-size: 40rem;
+    margin: 1.375rem 0 0;
+    color: #231f20;
+    font-size: var(--s26-text-body);
+    line-height: var(--s26-lh-body);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 640px) {
+    .webinar-cards--takeaways,
+    .webinar-cards--topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .webinar-body__split {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      column-gap: 48px;
+    }
+
+    .webinar-cards {
+      gap: 1.5rem;
+    }
+
+    .webinar-cards--takeaways {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .webinar-cards--topics {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .webinar-card {
+      padding: 1.75rem;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .webinar-body h2,
+    .webinar-takeaways h2,
+    .webinar-topics h2 {
+      font-size: 2rem;
     }
   }
 </style>

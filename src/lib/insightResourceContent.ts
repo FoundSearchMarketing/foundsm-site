@@ -39,6 +39,8 @@ export interface InsightWebinarPage {
   canonicalUrl: string;
   ogImage: string;
   heroTitle: string;
+  /** Short intro under the hero headline. Verbatim page copy only. */
+  heroIntro?: string;
   kicker?: string;
   actionText?: string;
   formHeading: string;
@@ -341,6 +343,7 @@ const resourcePages: InsightResourcePage[] = [
     canonicalUrl: 'https://foundsm.com/insights/modernize-your-data-architecture-webinar/',
     ogImage: legacyUploadAsset('2026/02/infotrust-webinar-formheader-postevent-1.webp'),
     heroTitle: 'Modernize Your Data Architecture',
+    heroIntro: webinarText.paragraphs[1],
     kicker: 'On-Demand Webinar',
     actionText: 'Watch Now',
     formHeading: 'Unlock the Webinar',

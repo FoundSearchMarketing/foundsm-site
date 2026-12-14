@@ -1,6 +1,6 @@
 ---
 import SplitFeature from '../modern/SplitFeature.astro';
-import { imageProps, richHtml, richText } from '../../lib/fixedPageRender';
+import { absoluteHref, imageProps, richHtml, richText } from '../../lib/fixedPageRender';
 
 interface Props {
   eyebrow?: string;
@@ -31,7 +31,7 @@ const {
   theme = 'light',
 } = Astro.props;
 
-const ctaLink = cta?.label && cta.href ? { label: cta.label, href: cta.href } : undefined;
+const ctaLink = cta?.label && cta.href ? { label: cta.label, href: absoluteHref(cta.href) } : undefined;
 ---
 
 <SplitFeature

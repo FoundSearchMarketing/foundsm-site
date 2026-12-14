@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
 import HomeTalk from '../components/home/HomeTalk.astro';
+import CtaPanel from '../components/modern/CtaPanel.astro';
 import { approachPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
@@ -150,17 +151,15 @@ const schema = {
       </div>
     </section>
 
-    <section class="approach-callout dark-band s26-band s26-band--ink" aria-label="Approach callout">
-      <div class="approach-shell approach-callout__grid">
-        <div>
-          {page.callout.eyebrow && <p class="approach-eyebrow">{page.callout.eyebrow}</p>}
-          <h2>{(page.callout.heading || '').replace(/ (?=-)/g, '\u00A0')}</h2>
-        </div>
-        <div class="approach-callout__action">
-          {page.callout.cta?.label && page.callout.cta?.href && <a class="btn btn--primary btn--lg" href={page.callout.cta.href}>{page.callout.cta.label}</a>}
-        </div>
-      </div>
-    </section>
+    {/* Site-standard compact callout (same component as Tools, Safelist and Events). */}
+    <CtaPanel
+      title={(page.callout.heading || '').replace(/ (?=-)/g, ' ') || undefined}
+      ctaLabel={page.callout.cta?.label}
+      ctaHref={page.callout.cta?.href}
+      theme="dark"
+      align="split"
+      layoutPreset="compact"
+    />
 
     <section class="approach-advantages s26-band s26-band--mint" aria-labelledby="approach-advantages-title">
       <div class="approach-shell">

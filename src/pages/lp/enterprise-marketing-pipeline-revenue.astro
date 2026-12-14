@@ -1,0 +1,365 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import CtaPanel from '../../components/modern/CtaPanel.astro';
+import HomeTalk from '../../components/home/HomeTalk.astro';
+import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
+import { richHtml, richText } from '../../lib/fixedPageRender';
+import { homeV2Content } from '../../lib/homeV2Content';
+import '../../styles/homepage-v2.css';
+import '../../styles/progress-card.css';
+
+const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'enterprise-marketing-pipeline-revenue' }).catch(() => null);
+const sections = Array.isArray(page?.sections) ? page.sections : [];
+const grids = sections.filter((section: { _type?: string }) => section._type === 'cardGridBlock');
+
+const hero = sections.find((section: { _type?: string }) => section._type === 'modernHeroBlock');
+const statement = sections.find((section: { _type?: string }) => section._type === 'statementBandBlock');
+const split = sections.find((section: { _type?: string }) => section._type === 'splitFeatureBlock');
+const tabsBlock = sections.find((section: { _type?: string }) => section._type === 'featureTabsBlock');
+const answers = grids[0];
+const practice = grids[1];
+const closing = sections.find((section: { _type?: string }) => section._type === 'modernCtaBlock');
+
+const asText = (value: unknown) =>
+  Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
+
+const heroTitle = hero?.title || '';
+const heroEyebrow = hero?.eyebrow || '';
+const heroIntro = richHtml(hero?.intro);
+const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
+
+const statementLead = statement?.lead || '';
+const statementBody = richHtml(statement?.body);
+
+const splitTitle = split?.title || '';
+const splitEyebrow = split?.eyebrow || '';
+const splitBody = richHtml(split?.body);
+const splitCta = split?.cta?.label && split?.cta?.href ? split.cta : null;
+
+const tabsTitle = tabsBlock?.title || '';
+const tabsSubtitle = tabsBlock?.subtitle || '';
+const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
+
+const answersTitle = answers?.title || '';
+const answersSubtitle = answers?.subtitle || '';
+const answerCards = Array.isArray(answers?.cards) ? answers.cards : [];
+
+const practiceTitle = practice?.title || '';
+const practiceSubtitle = practice?.subtitle || '';
+const practiceCards = Array.isArray(practice?.cards) ? practice.cards : [];
+
+const closingTitle = asText(closing?.title);
+const closingText = asText(closing?.body);
+const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
+
+const talk = homeV2Content.talk;
+const title = page?.seoTitle || 'Enterprise Marketing Pipeline Revenue | FoundSM';
+const description = page?.seoDescription || '';
+const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marketing-pipeline-revenue/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={page?.ogTitle}
+  ogDescription={page?.ogDescription}
+  ogImage={page?.ogImage}
+  robots={page?.robots}
+  twitterCard={page?.twitterCard}
+  twitterTitle={page?.twitterTitle}
+  twitterDescription={page?.twitterDescription}
+  twitterImage={page?.twitterImage}
+  schemaJson={page?.schemaJson}
+  hideNavigation={page?.hideNavigation}
+  hideFooter={page?.hideFooter}
+  bodyClass="site-2026"
+>
+  <div class="emr-page">
+    <section class="emr-hero s26-band s26-band--white" aria-labelledby="emr-hero-title">
+      <div class="emr-shell">
+        <HeroBreadcrumbs />
+        <div class="emr-hero__copy">
+          {heroEyebrow && <p class="home2-eyebrow">{heroEyebrow}</p>}
+          <h1 id="emr-hero-title">{heroTitle}</h1>
+          {heroIntro && <div class="emr-copy" set:html={heroIntro} />}
+          {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+        </div>
+      </div>
+    </section>
+
+    {statementLead && (
+      <section class="emr-statement s26-band s26-band--mint" aria-labelledby="emr-statement-title">
+        <div class="emr-shell emr-statement__grid">
+          <h2 id="emr-statement-title">{statementLead}</h2>
+          {statementBody && <div class="emr-copy" set:html={statementBody} />}
+        </div>
+      </section>
+    )}
+
+    {splitTitle && (
+      <section class="emr-split s26-band s26-band--white" aria-labelledby="emr-split-title">
+        <div class="emr-shell emr-split__copy">
+          {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
+          <h2 id="emr-split-title">{splitTitle}</h2>
+          {splitBody && <div class="emr-copy" set:html={splitBody} />}
+          {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+        </div>
+      </section>
+    )}
+
+    {tabsTitle && (
+      <section class="emr-tabs s26-band s26-band--ink" aria-labelledby="emr-tabs-title">
+        <div class="emr-shell">
+          <div class="emr-tabs__layout" data-emr-tabs>
+            <div class="emr-tabs__nav">
+              <h2 id="emr-tabs-title">{tabsTitle}</h2>
+              {tabsSubtitle && <p class="emr-sub">{tabsSubtitle}</p>}
+              <div role="tablist" aria-label={tabsTitle}>
+                {tabs.map((tab: { title: string }, index: number) => {
+                  const selected = index === 0;
+                  return (
+                    <button
+                      class:list={['emr-tabs__tab', { 'is-active': selected }]}
+                      id={`emr-tab-${index + 1}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={String(selected)}
+                      aria-controls={`emr-panel-${index + 1}`}
+                      tabindex={selected ? '0' : '-1'}
+                    >
+                      <span class="emr-tabs__rail" aria-hidden="true"></span>
+                      <span>{tab.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div class="emr-tabs__panels">
+              {tabs.map((tab: { title: string; body?: unknown }, index: number) => {
+                const selected = index === 0;
+                return (
+                  <article
+                    class:list={['emr-tabs__panel', { 'is-active': selected }]}
+                    id={`emr-panel-${index + 1}`}
+                    role="tabpanel"
+                    aria-labelledby={`emr-tab-${index + 1}`}
+                    hidden={!selected}
+                  >
+                    <div class="progress-card">
+                      <div class="progress-card__copy">
+                        <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
+                        <h3>{tab.title}</h3>
+                        {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {answersTitle && (
+      <section class="emr-list s26-band s26-band--white" aria-labelledby="emr-answers-title">
+        <div class="emr-shell">
+          <h2 id="emr-answers-title">{answersTitle}</h2>
+          {answersSubtitle && <p class="emr-sub">{answersSubtitle}</p>}
+          <ul class="emr-cards emr-cards--three">
+            {answerCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+              <li>
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="emr-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="emr-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {practiceTitle && (
+      <section class="emr-list s26-band s26-band--mint" aria-labelledby="emr-practice-title">
+        <div class="emr-shell">
+          <h2 id="emr-practice-title">{practiceTitle}</h2>
+          {practiceSubtitle && <p class="emr-sub">{practiceSubtitle}</p>}
+          <ul class="emr-cards emr-cards--four">
+            {practiceCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
+              <li>
+                {card.title && <h3>{card.title}</h3>}
+                {card.lead && <p class="emr-lead">{card.lead}</p>}
+                {richHtml(card.body) && <div class="emr-copy" set:html={richHtml(card.body)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {(closingTitle || closingCta) && (
+      <CtaPanel
+        title={closingTitle || undefined}
+        body={closingText || undefined}
+        ctaLabel={closingCta?.label}
+        ctaHref={closingCta?.href}
+        theme="dark"
+        align="split"
+        layoutPreset="compact"
+      />
+    )}
+
+    <div class="s26-band s26-band--mint">
+      <HomeTalk talk={talk} />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { setupAutoRotatingTabs } from '../../scripts/autoRotatingTabs';
+  import { createRailProgressFill } from '../../scripts/railProgressFill';
+
+  const initTabs = () => {
+    document.querySelectorAll<HTMLElement>('[data-emr-tabs]').forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+      const tabButtons = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(container.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const activate = (tab: HTMLButtonElement) => {
+        const panelId = tab.getAttribute('aria-controls');
+        tabButtons.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.id === panelId;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      };
+      const railProgress = createRailProgressFill({
+        bars: () => Array.from(container.querySelectorAll('.emr-tabs__tab.is-active .emr-tabs__rail')),
+        pseudoElement: '::before',
+      });
+      tabButtons.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          railProgress.cancel();
+          activate(tab);
+        });
+      });
+      setupAutoRotatingTabs({
+        root: container,
+        tabs: tabButtons,
+        activate,
+        onIntervalStart: railProgress.start,
+        onIntervalPause: railProgress.pause,
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTabs);
+  else initTabs();
+</script>
+
+<style>
+  .emr-page { overflow-x: clip; background: #fff; color: #231f20; }
+  .emr-page :is(h1, h2, h3) { margin: 0; text-align: start; text-wrap: balance; }
+  .emr-shell { width: var(--s26-shell); margin-inline: auto; }
+  .emr-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .emr-hero__copy,
+  .emr-statement__grid,
+  .emr-split__copy,
+  .emr-tabs__nav {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+  .emr-hero__copy { gap: 1.375rem; }
+  .emr-hero :global(.hero-crumbs),
+  .emr-hero :global(.home2-eyebrow),
+  .emr-split :global(.home2-eyebrow) { margin-bottom: 0; }
+  .emr-copy :global(p),
+  .emr-lead,
+  .emr-sub { margin: 0; }
+  .emr-copy :global(p + p) { margin-top: 0.875rem; }
+  .emr-copy,
+  .emr-sub { max-width: 46rem; color: #4a4547; }
+  .emr-statement,
+  .emr-split,
+  .emr-tabs,
+  .emr-list { padding-block: var(--s26-section); }
+  .emr-list h2 { margin-bottom: 0.75rem; }
+  .emr-sub { margin-bottom: 1.75rem; }
+  .emr-tabs .emr-sub { color: rgba(255, 255, 255, 0.78); }
+  .emr-tabs__layout { display: grid; gap: 1.5rem; }
+  .emr-tabs__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: none;
+  }
+  .emr-tabs__rail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    width: 0.375rem;
+    border-radius: 0.1875rem;
+    background: rgba(141, 198, 63, 0.45);
+  }
+  .emr-tabs__rail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    border-radius: inherit;
+    background: #8dc63f;
+  }
+  .emr-cards { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .emr-cards li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-radius: 0.875rem;
+    background: #fff;
+    color: #231f20;
+  }
+  .emr-lead { font-weight: 700; }
+
+  @media (min-width: 700px) {
+    .emr-cards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .emr-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 900px) {
+    .emr-statement__grid {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+    }
+    .emr-tabs__layout {
+      grid-template-columns: minmax(16rem, 23.75rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+</style>

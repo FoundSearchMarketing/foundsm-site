@@ -332,6 +332,14 @@ a:hover > .home2-more {
   }
 }
 
+@media (max-width: 640px) {
+  .home2-video video,
+  .home2-video__poster {
+    object-fit: contain;
+    transform: scale(0.92);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home2-video--live video {
     display: none;
@@ -585,7 +593,7 @@ a:hover > .home2-more {
 }
 
 .home2-logos h2 {
-  text-align: center;
+  text-align: start;
 }
 
 /* Same logo size and spacing as the previous homepage marquee (160px tiles,
@@ -1067,8 +1075,10 @@ a:hover > .home2-more {
   animation: rx-rise 1.472s linear 3.518s both;
 }
 
+/* Armed holds the finished chart. Frame 0 is only for the play that follows. */
+.rx.is-armed,
 .rx.is-armed * {
-  animation-play-state: paused !important;
+  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1216,6 +1226,19 @@ a:hover > .home2-more {
   position: relative;
   z-index: 1;
   align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .home2-panel {
+    padding-bottom: 6.5rem;
+  }
+
+  .home2-panel__loop {
+    right: -7.5rem;
+    bottom: -7.5rem;
+    width: 15rem;
+    height: 15rem;
+  }
 }
 
 @media (min-width: 640px) {

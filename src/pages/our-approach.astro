@@ -1209,5 +1209,12 @@ const schema = {
         --media-asset-radius: 1rem;
       }
     }
+
+  /* Phones: the standard 24px between the hero text and the stacked media. */
+  @media (max-width: 640px) {
+    .approach-hero__grid {
+      row-gap: 24px;
+    }
+  }
   </style>
 </BaseLayout>

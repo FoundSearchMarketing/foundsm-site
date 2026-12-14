@@ -1,6 +1,6 @@
 ---
 import ModernHero from '../modern/ModernHero.astro';
-import { imageProps, richHtml, richText } from '../../lib/fixedPageRender';
+import { absoluteHref, imageProps, richHtml, richText } from '../../lib/fixedPageRender';
 
 interface Props {
   eyebrow?: string;
@@ -39,8 +39,8 @@ const {
 const heroImage = layoutPreset === 'textOnly'
   ? undefined
   : imageProps({ image, imageAlt, videoUrl }, 'eager');
-const ctaLink = cta?.label && cta.href ? { label: cta.label, href: cta.href, newTab: cta.newTab } : undefined;
-const secondaryCtaLink = secondaryCta?.label && secondaryCta.href ? { label: secondaryCta.label, href: secondaryCta.href, newTab: secondaryCta.newTab } : undefined;
+const ctaLink = cta?.label && cta.href ? { label: cta.label, href: absoluteHref(cta.href), newTab: cta.newTab } : undefined;
+const secondaryCtaLink = secondaryCta?.label && secondaryCta.href ? { label: secondaryCta.label, href: absoluteHref(secondaryCta.href), newTab: secondaryCta.newTab } : undefined;
 const introHtml = richHtml(intro);
 const mediaHeights = {
   compact: { desktop: '26rem', tablet: '22rem', mobile: '18rem' },

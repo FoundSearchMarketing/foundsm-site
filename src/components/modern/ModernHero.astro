@@ -39,6 +39,7 @@ interface Props {
 }
 
 const {
+  eyebrow,
   title,
   intro,
   introHtml,
@@ -80,6 +81,7 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
   <div class="modern-hero__inner">
     <div class="modern-hero__copy">
       <HeroBreadcrumbs />
+      {eyebrow && <p class="modern-hero__eyebrow">{eyebrow}</p>}
       <h1 id={`${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hero-heading`}>{title}</h1>
       {introHtml ? (
         <div class="modern-hero__intro" set:html={introHtml} />
@@ -112,7 +114,6 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
           height={image.height}
           loading={image.loading ?? 'eager'}
           fill
-          fit={imageFit}
         />
       </div>
     )}
@@ -159,6 +160,11 @@ const heroStyle = mediaGridColumns ? `--modern-hero-grid-columns: ${mediaGridCol
   .modern-hero__copy {
     display: grid;
     gap: 1.35rem;
+  }
+
+  /* The crumb's own bottom margin would stack on the grid gap. */
+  .modern-hero__copy > :global(.hero-crumbs):has(+ .modern-hero__eyebrow) {
+    margin-bottom: 0;
   }
 
   .modern-hero__eyebrow {

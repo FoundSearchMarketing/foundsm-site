@@ -7,6 +7,17 @@ type TabList = NonNullable<CapabilityDetailPageData['featureTabs']>['tabs'];
 
 export const richHtml = renderSimplePortableText;
 export const richText = portableTextToPlainText;
+
+/** Hosts stored without a scheme (foundsm.com/contact-us) must not resolve relative to the page. */
+export function absoluteHref(href?: string) {
+  if (!href) return href;
+  const value = href.trim();
+  if (!value) return value;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('/') || value.startsWith('#') || value.startsWith('?')) {
+    return value;
+  }
+  return `https://${value.replace(/^\/+/, '')}`;
+}
 const toImageUrl = (source: unknown) => imageUrl(source as Parameters<typeof imageUrl>[0]);
 const toVideoUrl = (item?: { videoUrl?: string; videoFile?: any }) => {
   const directUrl = typeof item?.videoUrl === 'string' ? item.videoUrl.trim() : '';
@@ -37,7 +48,7 @@ export function cardsFor(cards: CardList = []) {
       body: portableTextToPlainText(card.body),
       bodyHtml: renderSimplePortableText(card.body),
       ctaLabel: (card as any).cta?.label,
-      ctaHref: (card as any).cta?.href,
+      ctaHref: absoluteHref((card as any).cta?.href),
       ctaNewTab: (card as any).cta?.newTab === true,
       icon: toImageUrl(card.icon),
       image: videoSrc || imageSrc,

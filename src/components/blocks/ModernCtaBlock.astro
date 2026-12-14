@@ -1,6 +1,6 @@
 ---
 import CtaPanel from '../modern/CtaPanel.astro';
-import { richHtml, richText } from '../../lib/fixedPageRender';
+import { absoluteHref, richHtml, richText } from '../../lib/fixedPageRender';
 
 interface Props {
   title?: string;
@@ -19,7 +19,7 @@ const { title, body = [], cta, theme = 'dark', align = 'split', layoutPreset = '
   body={richText(body)}
   bodyHtml={richHtml(body)}
   ctaLabel={cta?.label}
-  ctaHref={cta?.href}
+  ctaHref={absoluteHref(cta?.href)}
   theme={theme}
   align={align}
   layoutPreset={layoutPreset}

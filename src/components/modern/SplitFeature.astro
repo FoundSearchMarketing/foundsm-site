@@ -47,6 +47,7 @@ const sectionClasses = [
   `split-feature--${theme}`,
   `split-feature--image-${imagePosition}`,
   mediaHeight && mediaHeight !== 'standard' ? `split-feature--media-${mediaHeight}` : '',
+  !image && !showForm ? 'split-feature--text' : '',
   showForm ? 'split-feature--has-form' : '',
 ].filter(Boolean).join(' ');
 ---
@@ -122,18 +123,54 @@ const sectionClasses = [
     --media-asset-fit: cover;
   }
 
+  .split-feature--text .split-feature__inner {
+    grid-template-columns: minmax(0, 46rem);
+  }
+
+  .split-feature--media-short {
+    padding-inline: 0;
+  }
+
+  .split-feature--media-short .split-feature__inner {
+    align-items: start;
+    inline-size: var(--s26-shell);
+    width: var(--s26-shell);
+  }
+
   .split-feature--media-short .split-feature__media {
-    aspect-ratio: 3 / 2;
-    inline-size: min(100%, 33rem);
-    align-self: center;
+    aspect-ratio: 606 / 341;
+    inline-size: 100%;
+    block-size: auto;
+    align-self: start;
+    justify-self: stretch;
+    border-radius: 1rem;
   }
 
-  .split-feature--media-short.split-feature--image-right .split-feature__media {
-    justify-self: end;
+  @media (min-width: 900px) {
+    .split-feature--media-short .split-feature__inner {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .split-feature--media-short.split-feature--image-left .split-feature__inner {
+      grid-template-columns: minmax(0, 606fr) minmax(0, 696fr);
+    }
   }
 
-  .split-feature--media-short.split-feature--image-left .split-feature__media {
-    justify-self: start;
+  @media (max-width: 899px) {
+    .split-feature--media-short .split-feature__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .split-feature--media-short.split-feature--image-right .split-feature__copy {
+      order: 1;
+    }
+
+    .split-feature--media-short.split-feature--image-right .split-feature__media {
+      order: 2;
+    }
   }
 
   /* Mirror the framed split hero's media geometry so the image matches the

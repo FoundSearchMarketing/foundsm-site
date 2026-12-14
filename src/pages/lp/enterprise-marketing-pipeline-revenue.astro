@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
+import MediaAsset from '../../components/MediaAsset.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
@@ -39,6 +40,18 @@ const splitCta = split?.cta?.label && split?.cta?.href ? split.cta : null;
 const tabsTitle = tabsBlock?.title || '';
 const tabsSubtitle = tabsBlock?.subtitle || '';
 const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
+
+/* Existing wide illustrations from /public/images/heroes/wide. Decorative, so alt stays empty. */
+const heroArt = '/images/heroes/wide/reporting.webp';
+const splitArt = '/images/heroes/wide/discovery-audit.webp';
+/* Tab art follows the tab topic so reordered or renamed tabs keep a fitting image. */
+const tabArt = (title = '') => {
+  const t = title.toLowerCase();
+  if (t.includes('creative')) return '/images/heroes/wide/ad-creative.webp';
+  if (t.includes('attribution') || t.includes('analytics')) return '/images/heroes/wide/attribution.webp';
+  if (t.includes('first-party') || t.includes('data')) return '/images/heroes/wide/first-party-data.webp';
+  return '/images/heroes/wide/results.webp';
+};
 
 const answersTitle = answers?.title || '';
 const answersSubtitle = answers?.subtitle || '';
@@ -79,16 +92,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     <section class="emr-hero s26-band s26-band--white" aria-labelledby="emr-hero-title">
       <div class="emr-shell">
         <HeroBreadcrumbs />
-        <div class="emr-hero__copy">
-          <h1 id="emr-hero-title">{heroTitle}</h1>
-          {heroIntro && <div class="emr-copy" set:html={heroIntro} />}
-          {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+        <div class="emr-hero__grid">
+          <div class="emr-hero__copy">
+            <h1 id="emr-hero-title">{heroTitle}</h1>
+            {heroIntro && <div class="emr-copy" set:html={heroIntro} />}
+            {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
+          </div>
+          <div class="emr-media emr-hero__media">
+            <MediaAsset src={heroArt} alt="" loading="eager" fill />
+          </div>
         </div>
       </div>
     </section>
 
     {statementLead && (
-      <section class="emr-statement s26-band s26-band--mint" aria-labelledby="emr-statement-title">
+      <section class="emr-statement s26-band s26-band--ink s26-callout" aria-labelledby="emr-statement-title">
         <div class="emr-shell emr-statement__grid">
           <h2 id="emr-statement-title">{statementLead}</h2>
           {statementBody && <div class="emr-copy" set:html={statementBody} />}
@@ -98,11 +116,16 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
 
     {splitTitle && (
       <section class="emr-split s26-band s26-band--white" aria-labelledby="emr-split-title">
-        <div class="emr-shell emr-split__copy">
-          {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
-          <h2 id="emr-split-title">{splitTitle}</h2>
-          {splitBody && <div class="emr-copy" set:html={splitBody} />}
-          {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+        <div class="emr-shell emr-split__grid">
+          <div class="emr-split__copy">
+            {splitEyebrow && <p class="home2-eyebrow">{splitEyebrow}</p>}
+            <h2 id="emr-split-title">{splitTitle}</h2>
+            {splitBody && <div class="emr-copy" set:html={splitBody} />}
+            {splitCta && <a class="btn btn--primary" href={splitCta.href}>{splitCta.label}</a>}
+          </div>
+          <div class="emr-media emr-split__media">
+            <MediaAsset src={splitArt} alt="" loading="lazy" fill />
+          </div>
         </div>
       </section>
     )}
@@ -150,6 +173,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
                         <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(tabs.length).padStart(2, '0')}</span>
                         <h3>{tab.title}</h3>
                         {richHtml(tab.body) && <div class="progress-card__body" set:html={richHtml(tab.body)} />}
+                      </div>
+                      <div class="progress-card__media emr-tabs__media">
+                        <MediaAsset src={tabArt(tab.title)} alt="" loading="eager" fill />
                       </div>
                     </div>
                   </article>
@@ -269,7 +295,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
   .emr-shell { width: var(--s26-shell); margin-inline: auto; }
   .emr-hero { padding-block: clamp(3rem, 6vw, 4.5rem); }
   .emr-hero__copy,
-  .emr-statement__grid,
   .emr-split__copy,
   .emr-tabs__nav {
     display: grid;
@@ -278,7 +303,21 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     gap: 0.875rem;
     min-width: 0;
   }
-  .emr-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
+  .emr-hero__copy { gap: 1.375rem; }
+  .emr-hero__grid,
+  .emr-split__grid,
+  .emr-statement__grid { display: grid; align-items: start; gap: 1.5rem; min-width: 0; }
+  .emr-hero__grid { margin-top: 1.375rem; }
+  /* Standard inner media frame: 16:9 (606x341 at 1440, 343x193 at 375), white, 16px radius. */
+  .emr-media {
+    width: 100%;
+    aspect-ratio: 606 / 341;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .emr-media :global(.media-asset),
+  .emr-media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .emr-hero :global(.hero-crumbs) { margin-bottom: 0; }
   .emr-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .emr-copy :global(p),
@@ -287,13 +326,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
   .emr-copy :global(p + p) { margin-top: 0.875rem; }
   .emr-copy,
   .emr-sub { max-width: 46rem; color: #4a4547; }
-  .emr-statement,
   .emr-split,
   .emr-tabs,
   .emr-list { padding-block: var(--s26-section); }
   .emr-list h2 { margin-bottom: 0.75rem; }
   .emr-sub { margin-bottom: 1.75rem; }
   .emr-tabs .emr-sub { color: rgba(255, 255, 255, 0.78); }
+  /* Compact black callout: heading left, copy right, tight padding. */
+  :global(body.site-2026 main) .emr-statement.s26-band {
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 10.125rem;
+    padding-block: 1.5rem !important;
+    color: #fff;
+  }
+  #emr-statement-title { color: #fff; font-size: 2rem !important; line-height: 1.05 !important; }
+  .emr-statement .emr-copy,
+  .emr-statement .emr-copy :global(p) { color: #fff; }
+  .emr-tabs__nav [role='tablist'] { display: grid; gap: 0.5rem; }
+  .emr-tabs__media { overflow: hidden; }
+  .emr-tabs__media :global(.media-asset),
+  .emr-tabs__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .emr-tabs__layout { display: grid; gap: 1.5rem; }
   .emr-tabs__tab {
     position: relative;
@@ -348,7 +402,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     .emr-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  @media (min-width: 768px) {
+    .emr-tabs .progress-card { grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); }
+  }
+
   @media (min-width: 900px) {
+    .emr-hero__grid,
+    .emr-split__grid,
     .emr-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;

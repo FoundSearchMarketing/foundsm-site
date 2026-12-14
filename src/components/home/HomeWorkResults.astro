@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 /*
   Homepage Work block: client logo strip, the 46% ROAS story, and the quote.
   Markup matches the homepage so the motion graphic and marquee stay in sync.
@@ -22,7 +23,7 @@ const logoLoop = [...logos, ...logos];
   <div class="home2-shell home2-work__inner">
     {logos.length > 0 && (
       <div class="home2-logos">
-        <h2 id="home2-logos-title">{work.logosHeading}</h2>
+        <h2 id="home2-logos-title">{tieLastWords(work.logosHeading)}</h2>
         <div class="home2-marquee" aria-label="Client logos">
           <div class="home2-marquee__track">
             {logoLoop.map((logo, index) => (

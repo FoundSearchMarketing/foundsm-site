@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 /*
   Homepage built on the October 2026 review decisions: hero, numbers band,
   practices, The Found Loop, AI inside the Loop, Work (logos, the 46% case
@@ -109,7 +110,7 @@ const proof = [
     <div class="home2-shell home2-practices__inner">
       <div class="home2-head">
         <p class="home2-eyebrow">{content.practices.eyebrow}</p>
-        <h2 id="home2-practices-title">{content.practices.heading}</h2>
+        <h2 id="home2-practices-title">{tieLastWords(content.practices.heading)}</h2>
         <p>{content.practices.intro}</p>
       </div>
       <div class="home2-practices__grid">

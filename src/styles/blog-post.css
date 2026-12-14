@@ -566,6 +566,40 @@ body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs [aria-current='
   text-wrap: balance;
 }
 
+/* Desktop: the trail stays on one line, like the mobile rule. Home and
+   Insights stay whole; the post title (the H1 right below) trims with an
+   ellipsis, so the breadcrumb sits at 189 and the H1 at 239. */
+@media (min-width: 900px) {
+  body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs {
+    contain: inline-size;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs li {
+    flex: none;
+  }
+
+  body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs li:last-child {
+    flex: 0 1 auto;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  body.blog-post-page.site-2026 .blog-post__hero-copy .hero-crumbs [aria-current='page'] {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
+
 body.blog-post-page.site-2026 .blog-post__title {
   margin: 0;
   max-inline-size: none;

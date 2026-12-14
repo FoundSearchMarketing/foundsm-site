@@ -764,9 +764,13 @@ body.blog-post-page.site-2026 .blog-post__stale-notice {
     gap: 48px;
   }
 
+  /* Media top level with the H1, not the breadcrumb: the one-line crumb
+     (1.7rem) plus the copy stack gap (1.375rem), as on the capabilities hub. */
   body.blog-post-page.site-2026 .blog-post__hero-media {
     max-inline-size: none;
     aspect-ratio: 606 / 341;
+    margin-block-start: calc(1.7rem + 1.375rem);
+    margin-block-end: calc(-1 * (1.7rem + 1.375rem));
   }
 
   body.blog-post-page.site-2026 .blog-post__hero-media--panoramic {

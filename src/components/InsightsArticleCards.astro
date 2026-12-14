@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../lib/noOrphans';
 import { normalizeLegacyAssetSrcset, normalizeLegacyAssetUrl } from '../lib/legacyAssets';
 
 interface ArticleCategory {
@@ -119,7 +120,7 @@ const normalizedArticles = articles.map((article) => ({
 
                 <h3 class="insights-article-card__title" data-source-widget="bad4e0c">
                   <a class="insights-article-card__title-link" href={article.url}>
-                    {article.title}
+                    {tieLastWords(article.title, 24)}
                   </a>
                 </h3>
 
@@ -128,7 +129,7 @@ const normalizedArticles = articles.map((article) => ({
                 </p>
 
                 <p class="insights-article-card__excerpt" data-source-widget="d3ab759">
-                  {article.excerpt}
+                  {tieLastWords(article.excerpt)}
                 </p>
 
                 <a

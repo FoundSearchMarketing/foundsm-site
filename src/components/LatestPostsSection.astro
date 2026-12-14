@@ -1,5 +1,6 @@
 ---
 import { normalizeLegacyAssetUrl } from '../lib/legacyAssets';
+import { tieLastWords } from '../lib/noOrphans';
 
 interface LatestPost {
   type: string;
@@ -39,7 +40,7 @@ const normalizedPosts = posts.map((post) => ({
             <div class="featured-card__inner">
               <p class="tag-line">{post.type}</p>
               <div class="category-line">{post.categories}</div>
-              <h3 class="featured-card__title">{post.title}</h3>
+              <h3 class="featured-card__title">{tieLastWords(post.title, 24)}</h3>
               {(post.videoSrc || post.imageSrc) && (
                 <span class="featured-card__image">
                   {post.videoSrc ? (
@@ -52,7 +53,7 @@ const normalizedPosts = posts.map((post) => ({
                 </span>
               )}
               <p class="meta-line">{post.date}</p>
-              <p class="excerpt">{post.excerpt}</p>
+              <p class="excerpt">{tieLastWords(post.excerpt)}</p>
               <span class="button">{post.ctaLabel || 'Keep Reading'} <span aria-hidden="true">&rarr;</span></span>
             </div>
           </a>

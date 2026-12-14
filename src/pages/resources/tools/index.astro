@@ -210,6 +210,12 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     gap: 0.875rem;
     min-width: 0;
   }
+  .tls-split__grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+    min-width: 0;
+  }
   .tls-hero__copy { gap: 1.375rem; }
   .tls-hero :global(.hero-crumbs) { margin-bottom: 0; }
   .tls-copy :global(p),
@@ -291,7 +297,18 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }
-    .tls-hero__media,
-    .tls-split__media { aspect-ratio: 606 / 341; }
+    .tls-split__grid--media { align-items: stretch; }
+    .tls-hero__media { aspect-ratio: 606 / 341; }
+    .tls-split__media {
+      position: relative;
+      aspect-ratio: auto;
+      align-self: stretch;
+      min-height: 0;
+    }
+    .tls-split__media img {
+      position: absolute;
+      inset: 0;
+      object-position: center top;
+    }
   }
 </style>

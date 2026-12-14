@@ -622,7 +622,6 @@ body.site-2026 main .modern-cta--green :is(a.btn, .btn) {
 }
 
 .s26-band .blog-post__quote :is(h1, h2, h3, h4, p, li, blockquote, span),
-section.wp-first-party-hero.s26-band--white :is(h1, p),
 section.not-found-hero.s26-band--white .not-found-hero__visual :is(p, span) {
   color: #fff !important;
 }

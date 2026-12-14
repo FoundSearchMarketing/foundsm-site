@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -140,7 +141,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
           <ul class="pg-controls__list">
             {controlsItems.map((item: { title?: string; body?: unknown }) => (
               <li>
-                {item.title && <h3>{item.title}</h3>}
+                {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
                 {richHtml(item.body) && <div class="pg-copy" set:html={richHtml(item.body)} />}
               </li>
             ))}

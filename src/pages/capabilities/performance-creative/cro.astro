@@ -209,7 +209,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
   .cro-hero__text,
   .cro-statement .cro-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
   .cro-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
-  .cro-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cro-hero__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .cro-statement, .cro-watch, .cro-research { padding-block: var(--s26-section); }
   .cro-watch h2 { margin-bottom: 1.75rem; }
   .cro-watch__grid, .cro-research__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
@@ -254,5 +254,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }
-  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #fff; }
+  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
 </style>

@@ -213,7 +213,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
   .pg-hero__text,
   .pg-statement .pg-copy { max-width: 40rem; color: #4a4547; font-size: var(--s26-text-lead); line-height: 1.6; }
   .pg-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
-  .pg-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pg-hero__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .pg-statement, .pg-budget, .pg-controls, .pg-partners { padding-block: var(--s26-section); }
   .pg-budget h2 { margin-bottom: 1.75rem; }
   .pg-budget__grid, .pg-controls__list { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
@@ -276,5 +276,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }
-  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #fff; }
+  [class$="hero__media"] img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
 </style>

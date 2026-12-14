@@ -340,29 +340,8 @@ const firstPartyBullets = [
         </div>
       </div>
     </section>
-    <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-unlock">
-      <div class="wp-first-party-body__grid">
-        <div class="wp-first-party-copy">
-          <h2 id="first-party-unlock">Unlock the Profit Potential of Your First-Party Data</h2>
-        </div>
-        <aside class="wp-first-party-aside" aria-label="White paper preview">
-          <div class="wp-paper-preview">
-            <img
-              class="wp-paper-preview__cover"
-              src="/images/whitepapers/first-party-data-cover.webp"
-              alt="Cover of the white paper: Master the Data Feedback Loop — Why First-Party Data Is Your Most Valuable Profit Lever"
-              width="1100"
-              height="1423"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="wp-paper-preview__caption">9 pages · Free download</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-    <section class="wp-first-party-body s26-band s26-band--white" aria-labelledby="first-party-gain">
-      <div class="wp-first-party-body__grid wp-first-party-body__grid--copy">
+    <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-gain">
+      <div class="wp-first-party-body__grid wp-first-party-body__grid--media">
         <div class="wp-first-party-copy">
           <h2 id="first-party-gain">What You'll Gain</h2>
           <p>Marketers, revenue leaders, and technical operators will walk away with a deep understanding of:</p>
@@ -370,9 +349,19 @@ const firstPartyBullets = [
             {firstPartyBullets.map((item) => <li><strong>{item.lead}</strong>{item.body}</li>)}
           </ul>
         </div>
+        <div class="wp-first-party-media">
+          <img
+            src="/images/whitepapers/first-party-data-cover.webp"
+            alt="Cover of the white paper: Master the Data Feedback Loop — Why First-Party Data Is Your Most Valuable Profit Lever"
+            width="1100"
+            height="1423"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
-    <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-who">
+    <section class="wp-first-party-body s26-band s26-band--white" aria-labelledby="first-party-who">
       <div class="wp-first-party-body__grid wp-first-party-body__grid--copy">
         <div class="wp-first-party-copy">
           <h2 id="first-party-who">Who This Is For</h2>
@@ -1415,60 +1404,37 @@ const firstPartyBullets = [
     min-inline-size: 0;
   }
 
-  .wp-first-party-aside {
-    margin-block-start: 0;
-    min-width: 0;
+  /* Text beside image (site row): copy sets the height, the image stays
+     short (606x341 at 1440), top level with the heading. Stacks below the
+     copy at full content width on narrow screens. */
+  .wp-first-party-media {
+    min-inline-size: 0;
+    aspect-ratio: 606 / 341;
+    overflow: hidden;
+    border-radius: 1rem;
+    align-self: start;
   }
 
-  .wp-paper-preview {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.9rem;
-    height: 100%;
-    min-height: 0;
-  }
-
-  /* Page 1 of the PDF, rendered as the cover preview */
-  .wp-paper-preview__cover {
+  .wp-first-party-media img {
     display: block;
-    width: auto;
-    max-inline-size: 100%;
-    height: auto;
-    max-block-size: calc(100% - 2.2rem);
-    object-fit: contain;
-    object-position: top center;
-    border-radius: 0.25rem;
-    box-shadow: 0 18px 42px rgba(26, 26, 26, 0.22);
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 
-  .wp-paper-preview__caption {
-    margin: 0;
-    color: rgba(26, 26, 26, 0.62);
-    font-size: 0.9rem;
-    line-height: 1.4;
+  @media (min-width: 900px) {
+    .wp-first-party-body__grid--media {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      gap: 48px;
+      align-items: start;
+    }
   }
 
-  @media (max-width: 900px) {
-    .wp-first-party-body__grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .wp-first-party-aside {
-      height: auto;
-      min-height: 0;
-      order: 2;
-    }
-
-    .wp-paper-preview {
-      height: auto;
-    }
-
-    .wp-paper-preview__cover {
-      inline-size: min(100%, 18rem);
-      max-block-size: none;
-      height: auto;
+  @media (max-width: 899px) {
+    .wp-first-party-body__grid--media {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
     }
   }
 
@@ -1540,38 +1506,6 @@ const firstPartyBullets = [
 
     .wp-newsletter-copy {
       padding-inline-start: var(--split-hero-copy-padding-inline-start);
-    }
-
-    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) {
-      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
-      gap: 48px;
-      align-items: stretch;
-    }
-
-    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-first-party-aside {
-      position: relative;
-      inset-block-start: auto;
-      align-self: start;
-      min-height: 0;
-    }
-
-    /* The form moved up to the hero, so the cover keeps its own short size. */
-    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview {
-      position: static;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      min-height: 0;
-    }
-
-    .wp-first-party-body__grid:not(.wp-first-party-body__grid--copy) .wp-paper-preview__cover {
-      width: min(100%, 16rem);
-      max-width: 100%;
-      height: auto;
-      max-height: none;
-      object-fit: contain;
-      object-position: left top;
     }
   }
 

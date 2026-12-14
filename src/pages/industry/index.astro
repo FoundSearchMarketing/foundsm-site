@@ -43,6 +43,8 @@ const heroMedia = heroImage
     : null;
 
 const gridTitle = grid?.title || 'Where we go deep';
+/* Megan approved this eyebrow (Dec 14). Sanity's eyebrow wins when it is set. */
+const gridEyebrow = grid?.eyebrow || 'BUILT FOR YOUR INDUSTRY';
 const cards = Array.isArray(grid?.cards) ? grid.cards : [];
 
 const closingTitle = closing?.title || 'Not on this list?';
@@ -94,6 +96,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
 
     <section class="industry-deep s26-band s26-band--mint" aria-labelledby="industry-deep-title">
       <div class="industry-shell">
+        {gridEyebrow && <p class="home2-eyebrow industry-deep__eyebrow">{gridEyebrow}</p>}
         <h2 id="industry-deep-title">{gridTitle}</h2>
         <ul class="industry-cards">
           {cards.map((card: { title?: string; lead?: string; body?: unknown; image?: string; imageAlt?: string; cta?: { label?: string; href?: string } }) => (
@@ -213,6 +216,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/';
   .industry-deep {
     padding-block: var(--s26-section);
   }
+
+  .industry-deep__eyebrow { margin: 0 0 0.875rem !important; color: #8dc63f; }
 
   .industry-deep h2 {
     margin: 0 0 1.75rem;

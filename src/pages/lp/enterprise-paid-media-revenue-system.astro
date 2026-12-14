@@ -25,7 +25,6 @@ const asText = (value: unknown) =>
   Array.isArray(value) ? richText(value).trim() : typeof value === 'string' ? value.trim() : '';
 
 const heroTitle = hero?.title || '';
-const heroEyebrow = hero?.eyebrow || '';
 const heroIntro = richHtml(hero?.intro);
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
@@ -81,7 +80,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
       <div class="ers-shell">
         <HeroBreadcrumbs />
         <div class="ers-hero__copy">
-          {heroEyebrow && <p class="home2-eyebrow">{heroEyebrow}</p>}
           <h1 id="ers-hero-title">{heroTitle}</h1>
           {heroIntro && <div class="ers-copy" set:html={heroIntro} />}
           {heroCta && <a class="btn btn--primary" href={heroCta.href}>{heroCta.label}</a>}
@@ -281,9 +279,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     min-width: 0;
   }
   .ers-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
-  .ers-hero :global(.hero-crumbs),
-  .ers-hero :global(.home2-eyebrow),
-  .ers-split :global(.home2-eyebrow) { margin-bottom: 0; }
+  .ers-hero :global(.hero-crumbs) { margin-bottom: 0; }
+  .ers-split :global(.home2-eyebrow) { margin-bottom: 0 !important; }
   .ers-copy :global(p),
   .ers-lead,
   .ers-sub { margin: 0; }

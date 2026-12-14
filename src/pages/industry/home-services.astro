@@ -1,4 +1,5 @@
 ---
+import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../components/modern/CtaPanel.astro';
@@ -107,9 +108,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
             <li class="hs-problem">
               <div class="hs-problem__head">
                 {typeof card.icon === 'string' && card.icon && (
-                  <span class="hs-problem__chip"><img src={card.icon} alt="" width="48" height="48" /></span>
+                  <img src={card.icon} alt="" width="48" height="48" />
                 )}
-                {card.title && <h3>{card.title}</h3>}
+                {card.title && <h3>{tieLastWords(card.title, 18)}</h3>}
               </div>
               {card.lead && <p class="hs-problem__lead">{card.lead}</p>}
               {richHtml(card.body) && <div class="hs-problem__body" set:html={richHtml(card.body)} />}
@@ -142,7 +143,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
         <ul class="hs-approach__list">
           {approachItems.map((item: { title?: string; body?: unknown }) => (
             <li>
-              {item.title && <h3>{item.title}</h3>}
+              {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
               {richHtml(item.body) && <div set:html={richHtml(item.body)} />}
             </li>
           ))}
@@ -459,23 +460,5 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     .hs-proof__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
-  .hs-problem__head .hs-problem__chip {
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    border-radius: 0.7rem;
-    background: #8dc63f;
-  }
-  .hs-problem__head .hs-problem__chip img {
-    inline-size: 2rem;
-    block-size: 2rem;
-    max-inline-size: none;
-    margin: 0;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
   }
 </style>

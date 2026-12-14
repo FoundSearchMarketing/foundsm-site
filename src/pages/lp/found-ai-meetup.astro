@@ -8,7 +8,10 @@ import { homeV2Content } from '../../lib/homeV2Content';
 import '../../styles/homepage-v2.css';
 
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'found-ai-meetup' }).catch(() => null);
-const sections = Array.isArray(page?.sections) ? page.sections : [];
+/* The RSVP callout uses the site's compact black callout. Copy stays in Sanity. */
+const sections = (Array.isArray(page?.sections) ? page.sections : []).map((section: { _type?: string }) =>
+  section?._type === 'modernCtaBlock' ? { ...section, theme: 'dark', align: 'split', layoutPreset: 'compact' } : section,
+);
 
 const title = page?.seoTitle || 'Found AI Meetup — Monthly AI Meetup for Marketers & SEOs';
 const description = page?.seoDescription || '';

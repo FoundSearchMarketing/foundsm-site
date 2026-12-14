@@ -1,4 +1,5 @@
 ---
+import CtaPanel from './modern/CtaPanel.astro';
 import MediaAsset from './MediaAsset.astro';
 import HeroBreadcrumbs from './HeroBreadcrumbs.astro';
 import type { CapabilityDetailPageData } from '../lib/fixedPageData';
@@ -79,17 +80,15 @@ const secondActionColumn = actionItems.slice(3);
   )}
 
   {page.cta && (
-    <section class="da-cta s26-band s26-callout" aria-label={page.cta.title || page.cta.cta?.label || 'Contact FoundSM'}>
-      <div class="da-cta__inner">
-        <div class="da-cta__copy">
-          {page.cta.title && <h2>{page.cta.title}</h2>}
-          <div class="da-cta__body green-band__body" set:html={richHtml(page.cta.body)} />
-        </div>
-        {page.cta.cta?.label && page.cta.cta?.href && (
-          <a class="btn btn--primary da-cta__button" href={page.cta.cta.href}>{page.cta.cta.label}</a>
-        )}
-      </div>
-    </section>
+    <CtaPanel
+      title={page.cta.title || undefined}
+      bodyHtml={richHtml(page.cta.body) || undefined}
+      ctaLabel={page.cta.cta?.label}
+      ctaHref={page.cta.cta?.href}
+      theme="dark"
+      align="split"
+      layoutPreset="compact"
+    />
   )}
 </div>
 

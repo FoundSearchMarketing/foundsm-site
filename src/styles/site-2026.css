@@ -240,28 +240,6 @@ body.site-2026 main :is(.approach-hero__copy, .ai-hero__copy, .di-hero__copy, .d
     padding-block-start: 0;
   }
 
-  /* A long page title kept the trail to two lines and pushed the H1 down.
-     The trail stays on one line; the current page (the H1 right below)
-     trims with an ellipsis. */
-  body.site-2026 main .webinar-hero .hero-crumbs ol {
-    flex-wrap: nowrap;
-  }
-
-  body.site-2026 main .webinar-hero .hero-crumbs li {
-    flex: none;
-  }
-
-  body.site-2026 main .webinar-hero .hero-crumbs li:last-child {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-  }
-
-  body.site-2026 main .webinar-hero .hero-crumbs [aria-current='page'] {
-    overflow: hidden;
-    min-inline-size: 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 /* Inner hero media frames are white. */
@@ -305,10 +283,6 @@ body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
     min-inline-size: 0;
   }
 
-  body.site-2026 main .webinar-hero .hero-crumbs {
-    max-inline-size: 100%;
-    overflow: hidden;
-  }
 }
 
 @media (max-width: 899px) {
@@ -319,42 +293,50 @@ body.site-2026 main :is(.approach-hero__media, .ai-hero__media) {
 }
 
 @media (max-width: 899px) {
-  /* Same one-line trail as the webinar hero for capability pages whose
-     trail wrapped at 375. The current page (the H1 right below) trims
-     with an ellipsis. */
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs {
+  /* One-line breadcrumb on every inner page at mobile widths. Home stays
+     whole; the other crumbs share the trim and end in an ellipsis. The
+     current page (the H1 right below) takes most of the trim but always
+     keeps a few letters. The trail
+     takes no intrinsic width, so it can never widen its column. Author
+     pages keep their own trail. */
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs {
+    contain: inline-size;
+    inline-size: 100%;
     max-inline-size: 100%;
     overflow: hidden;
   }
 
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs ol {
-    flex-wrap: nowrap;
-    column-gap: 0.4rem;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs ol {
+    flex-wrap: nowrap !important;
+    column-gap: 0.4rem !important;
   }
 
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs li {
-    gap: 0.4rem;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs li {
+    flex: 0 1 auto !important;
+    gap: 0.4rem !important;
+    min-inline-size: 0 !important;
   }
 
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs li {
-    flex: 0 1 auto;
-    min-inline-size: 0;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs li:first-child {
+    flex: none !important;
   }
 
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs li:first-child {
-    flex: none;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs li:last-child {
+    flex: 0 3 auto !important;
+    align-items: center !important;
+    min-inline-size: 4.5rem !important;
   }
 
-  /* Home stays whole. The other crumbs share the trim in proportion, and
-     the current page always keeps a few letters. */
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs li:last-child {
-    min-inline-size: 4.5rem;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs li:only-child,
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs li:first-child:last-child {
+    min-inline-size: 0 !important;
   }
 
-  body.site-2026 main :is(.ct-hero, .adc-hero, .att-hero, .ps-hero, .pc-hero) .hero-crumbs :is(a, [aria-current='page']) {
-    overflow: hidden;
-    min-inline-size: 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  body:not(.author-detail-page):not(.authors-page) main .hero-crumbs :is(a, [aria-current='page']) {
+    overflow: hidden !important;
+    min-inline-size: 0 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
   }
 }

@@ -49,6 +49,15 @@ const practiceTitle = practice?.title || '';
 const practiceSubtitle = practice?.subtitle || '';
 const practiceCards = Array.isArray(practice?.cards) ? practice.cards : [];
 
+const cardGridClass = (section: { columns?: number; cards?: unknown[] } | undefined) => {
+  const count = Array.isArray(section?.cards) ? section.cards.length : 0;
+  let columns = section?.columns === 2 || section?.columns === 3 || section?.columns === 4 ? section.columns : 3;
+  if (count === 4 && columns === 3) columns = 4;
+  if (columns === 4) return 'pmc-cards--four';
+  if (columns === 2) return 'pmc-cards--two';
+  return 'pmc-cards--three';
+};
+
 const closingTitle = asText(closing?.title);
 const closingText = asText(closing?.body);
 const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : null;
@@ -168,7 +177,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
         <div class="pmc-shell">
           <h2 id="pmc-answers-title">{answersTitle}</h2>
           {answersSubtitle && <p class="pmc-sub">{answersSubtitle}</p>}
-          <ul class="pmc-cards pmc-cards--three">
+          <ul class:list={['pmc-cards', cardGridClass(answers)]}>
             {answerCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
               <li>
                 {card.title && <h3>{card.title}</h3>}
@@ -186,7 +195,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
         <div class="pmc-shell">
           <h2 id="pmc-practice-title">{practiceTitle}</h2>
           {practiceSubtitle && <p class="pmc-sub">{practiceSubtitle}</p>}
-          <ul class="pmc-cards pmc-cards--four">
+          <ul class:list={['pmc-cards', cardGridClass(practice)]}>
             {practiceCards.map((card: { title?: string; lead?: string; body?: unknown }) => (
               <li>
                 {card.title && <h3>{card.title}</h3>}
@@ -280,7 +289,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     gap: 0.875rem;
     min-width: 0;
   }
-  .pmc-hero__copy { gap: 1.375rem; }
+  .pmc-hero__copy { gap: 1.375rem; margin-top: 1.375rem; }
   .pmc-hero :global(.hero-crumbs),
   .pmc-hero :global(.home2-eyebrow),
   .pmc-split :global(.home2-eyebrow) { margin-bottom: 0; }
@@ -347,8 +356,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
   .pmc-lead { font-weight: 700; }
 
   @media (min-width: 700px) {
-    .pmc-cards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pmc-cards--two,
     .pmc-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pmc-cards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1100px) {
+    .pmc-cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   @media (min-width: 900px) {

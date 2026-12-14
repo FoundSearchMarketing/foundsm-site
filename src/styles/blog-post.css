@@ -821,3 +821,18 @@ body.blog-post-page.site-2026 .blog-post__stale-notice {
 body.blog-post-page .no-break {
   white-space: nowrap;
 }
+
+/* Desktop-only word tie for blog body headings (see noOrphans.ts). */
+body.blog-post-page .nb-desktop {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  body.blog-post-page .nb-desktop {
+    display: inline;
+  }
+
+  body.blog-post-page .nb-mobile {
+    display: none;
+  }
+}

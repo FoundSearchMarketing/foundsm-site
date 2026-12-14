@@ -715,11 +715,15 @@ const firstPartyBullets = [
   }
 
   .wp-safelist-outro {
-    padding-block: 1.5rem !important;
     background-color: #231f20 !important;
     background-image: none !important;
     color: #fff !important;
     text-align: start;
+  }
+
+  /* The site-2026 band padding is a full section. This closer is the compact strip. */
+  :global(body.site-2026 main) .wp-safelist-outro {
+    padding-block: 1.5rem !important;
   }
 
   .wp-safelist-outro .wp-shell {

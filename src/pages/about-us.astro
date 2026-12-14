@@ -40,7 +40,10 @@ const heroImage = heroMedia?.src;
 const whoImage = whoMedia?.src;
 const approachImage = approachMedia?.src;
 const missionHeadingLines = page.mission.headingLines.length > 0 ? page.mission.headingLines : defaultAboutPageData.mission.headingLines;
-const aboutRichHtml = (blocks: Parameters<typeof richHtml>[0]) => richHtml(blocks).replace(/ - /g, '—');
+const aboutRichHtml = (blocks: Parameters<typeof richHtml>[0]) => richHtml(blocks)
+    .replace(/ - /g, '—')
+    // Word joiners (U+2060, invisible) keep an em dash with the words on both sides, so no line starts with it.
+    .replace(/(\S)—(?=\S)/g, '$1\u2060—\u2060');
 
 const schema = {
   '@context': 'https://schema.org',

@@ -779,9 +779,82 @@ const eventSchema = {
     max-width: 800px;
   }
 
+  /* Breadcrumb 189 / H1 239 at 1440 and 118 / 167 at 375, matching the
+     site's inner pages (PR 650): one-line trail, a 27px crumb line and the
+     gap to the H1 set on the crumb. Long trails shorten the last crumb with
+     an ellipsis instead of wrapping. */
+  .hero {
+    padding-top: 189px;
+  }
+
+  .hero :global(.hero-crumbs) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin: 0 0 23px;
+    overflow: hidden;
+  }
+
+  .hero :global(.hero-crumbs ol) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 27px;
+  }
+
+  .hero :global(.hero-crumbs li) {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.4rem;
+    min-inline-size: 0;
+  }
+
+  .hero :global(.hero-crumbs li:first-child) {
+    flex: none;
+  }
+
+  .hero :global(.hero-crumbs li:last-child) {
+    flex: 0 3 auto;
+    min-inline-size: 4.5rem;
+  }
+
+  .hero :global(.hero-crumbs li + li::before) {
+    content: "/";
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .hero :global(.hero-crumbs :is(a, [aria-current='page'])) {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero :global(.hero-crumbs a) {
+    text-decoration: underline;
+    text-decoration-color: var(--found-green);
+    text-underline-offset: 0.25rem;
+  }
+
+  .hero h1 {
+    margin-top: 0;
+  }
+
+  .hero-grid > :first-child {
+    align-self: start;
+  }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 118px; }
+    .hero :global(.hero-crumbs) { margin-bottom: 22px; }
     .hero h1 { font-size: 38px; }
     .topics-grid { grid-template-columns: 1fr 1fr; }
     .benefits-grid { grid-template-columns: 1fr; }

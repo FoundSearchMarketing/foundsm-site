@@ -538,6 +538,17 @@ const firstPartyBullets = [
     text-align: start;
   }
 
+  /* The quiz widget centers its title inside a padded card. Pull that heading
+     to the shell edge and left-align it. Question headings stay in the card. */
+  .wp-signal-embed :global(.sq-welcome) {
+    text-align: start;
+  }
+
+  .wp-signal-embed :global(.sq-welcome .sq-h1) {
+    margin-inline: calc(-1 * clamp(1.5rem, 4vw, 2.75rem));
+    text-align: start;
+  }
+
   .wp-dark-hero h1 {
     margin: 0;
     color: #fff;

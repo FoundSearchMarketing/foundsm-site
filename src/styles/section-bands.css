@@ -868,3 +868,48 @@ body.site-2026 main .insights-pagination__item--current,
 body.site-2026 main .insights-pagination__item--disabled {
   color: #231f20 !important;
 }
+
+/* Industry pages: the "... that trust Found" logo strip (Megan, Dec 15) is a
+   compact, centered band on every industry page (an approved exception to the
+   no-centered-headings rule, this strip only). Same 48/32px padding as the
+   under-hero callouts. Logos keep their 160px size; each tile is 104px tall
+   and the square logo files' transparent margins overflow it invisibly. The
+   page styles are scoped, so these need !important to win. Band colors stay. */
+body.site-2026 main .s26-band.industry-logos {
+  padding-block: 3rem !important;
+}
+
+body.site-2026 main .industry-logos h2 {
+  margin-bottom: 1.5rem !important;
+  text-align: center !important;
+}
+
+body.site-2026 main .industry-logos ul {
+  justify-content: center !important;
+}
+
+body.site-2026 main .industry-logos li {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 6.5rem !important;
+  overflow: visible;
+}
+
+body.site-2026 main .industry-logos li img {
+  flex: none;
+}
+
+@media (max-width: 699px) {
+  body.site-2026 main .s26-band.industry-logos {
+    padding-block: 2rem !important;
+  }
+
+  body.site-2026 main .industry-logos ul {
+    gap: 1rem !important;
+  }
+
+  body.site-2026 main .industry-logos li {
+    padding-inline: 0 !important;
+  }
+}

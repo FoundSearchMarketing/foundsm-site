@@ -8,11 +8,10 @@ import { approachPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
 import { homeV2Content } from '../lib/homeV2Content';
-import { tieLastWords } from '../lib/noOrphans';
+import { tieLastWords, tieLastWordsHtml } from '../lib/noOrphans';
 import { mergeHomePageData } from '../lib/homePageData';
 import { mergeHomeV2Content } from '../lib/homeV2Data';
 import '../styles/homepage-v2.css';
-import '../styles/progress-card.css';
 
 const assetPath = '/images/pages/our-approach';
 
@@ -51,6 +50,13 @@ const partnershipTabs = page.partnerships.tabs.map((tab) => ({
   ...tab,
   media: imageProps(tab),
 }));
+// Keep the last two words of a short label together so no word sits alone on
+// the last line (markup only; the text is unchanged).
+const tailSplit = (text = '') => {
+  const words = String(text).split(' ');
+  return words.length > 2 ? [`${words.slice(0, -2).join(' ')} `, words.slice(-2).join(' ')] : ['', String(text)];
+};
+const partnershipCount = (index: number) => `${String(index + 1).padStart(2, '0')} / ${String(partnershipTabs.length).padStart(2, '0')}`;
 const linesFor = (value?: string, fallback: string[] = []) => value?.split('\n').filter(Boolean) || fallback;
 const heroHeadingLines = linesFor(page.hero.heading);
 const introHeadingLines = linesFor(page.intro.heading, page.intro.headingLines);
@@ -162,150 +168,104 @@ const schema = {
       layoutPreset="compact"
     />
 
+    {/* Eight Key Advantages: two columns of rows that open in place, one at a
+        time. Every row's copy is in the HTML (details), so it stays crawlable. */}
     <section class="approach-advantages s26-band s26-band--mint" aria-labelledby="approach-advantages-title">
       <div class="approach-shell">
-        <div class="approach-section-header approach-section-header--center">
-          {page.advantages.eyebrow && <p class="approach-eyebrow">{page.advantages.eyebrow}</p>}
-          <h2 id="approach-advantages-title">{tieLastWords(page.advantages.heading, 24)}</h2>
-          <div class="approach-section-header__body" set:html={richHtml(page.advantages.body)} />
+        <div class="approach-advantages__head">
+          <div class="approach-advantages__title">
+            {page.advantages.eyebrow && <p class="approach-advantages__eyebrow">{page.advantages.eyebrow}</p>}
+            <h2 id="approach-advantages-title">{tieLastWords(page.advantages.heading, 24)}</h2>
+          </div>
+          <div class="approach-advantages__intro" set:html={richHtml(page.advantages.body)} />
         </div>
 
-        <div class="approach-advantages__layout" data-approach-accordion>
-          <div class="approach-advantages__list" role="tablist" aria-label="Eight key advantages">
-            {advantages.map((item, index) => {
-              const isOpen = index === 0;
-              const panelId = `approach-advantage-panel-${index + 1}`;
-              const triggerId = `approach-advantage-trigger-${index + 1}`;
-              return (
-                <article class:list={['approach-advantages__item', isOpen && 'is-open']}>
-                  <div class="approach-advantages__rail" aria-hidden="true"><span></span></div>
-                  <h3>
-                    <button
-                      class="approach-advantages__trigger"
-                      id={triggerId}
-                      type="button"
-                      role="tab"
-                      aria-selected={isOpen ? 'true' : 'false'}
-                      aria-expanded={isOpen ? 'true' : 'false'}
-                      aria-controls={panelId}
-                      data-advantage-trigger
-                    >
-                      {tieLastWords(item.title, 24)}
-                    </button>
-                  </h3>
-                </article>
-              );
-            })}
-          </div>
-          <div class="approach-advantages__panels">
-            {advantages.map((item, index) => {
-              const isOpen = index === 0;
-              const panelId = `approach-advantage-panel-${index + 1}`;
-              const triggerId = `approach-advantage-trigger-${index + 1}`;
-              return (
-                <div
-                  class="approach-advantages__panel"
-                  id={panelId}
-                  role="tabpanel"
-                  aria-labelledby={triggerId}
-                  hidden={!isOpen}
-                >
-                  <div class="progress-card progress-card--icon">
-                    <div class="progress-card__copy">
-                      <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(advantages.length).padStart(2, '0')}</span>
-                      <h3>{tieLastWords(item.title, 24)}</h3>
-                      <div class="progress-card__body" set:html={richHtml(item.body)} />
-                    </div>
-                    <div class="progress-card__media">
+        <div class="approach-advantages__list" data-approach-advantages>
+          {advantageColumns.map((column) => (
+            <div class="approach-advantages__col">
+              {column.map((item) => (
+                <details class="approach-advantages__item" name="approach-advantages">
+                  <summary>
+                    <span class="approach-advantages__chip">
                       <img src={item.iconSrc} alt={`${item.title} icon`} width="50" height="50" loading="lazy" decoding="async" />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                    </span>
+                    <span class="approach-advantages__item-title">{tieLastWords(item.title, 24)}</span>
+                    <span class="approach-advantages__toggle" aria-hidden="true"></span>
+                  </summary>
+                  <div class="approach-advantages__body" set:html={tieLastWordsHtml(richHtml(item.body), 30)} />
+                </details>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
+    {/* VIP Access: a logo tab strip, one panel of copy and the call to action
+        beside it. Unselected panels use hidden="until-found", so their copy is
+        in the HTML and find-in-page or a Google jump-to-text link opens them. */}
     <section class="approach-partnerships s26-band s26-band--white" id="partnerships" aria-labelledby="approach-partnerships-title">
       <div class="approach-shell">
-        <div class="approach-section-header approach-section-header--center">
-          {page.partnerships.eyebrow && <p class="approach-eyebrow">{page.partnerships.eyebrow}</p>}
-          <h2 id="approach-partnerships-title" class="approach-partnerships__lede">
-            {(page.partnerships.headingLines || []).map((line, index, all) => (
-              <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
+        <div class="approach-vip" data-approach-vip>
+          <div class="approach-vip__head">
+            {page.partnerships.eyebrow && <p class="approach-vip__eyebrow">{page.partnerships.eyebrow}</p>}
+            <h2 id="approach-partnerships-title">{(page.partnerships.headingLines || []).join(' ')}</h2>
+            <div class="approach-vip__intro" set:html={richHtml(page.partnerships.body)} />
+          </div>
+
+          <div class="approach-vip__tabs" role="tablist" aria-label="Partnership benefits">
+            {partnershipTabs.map((tab, index) => (
+              <button
+                class="approach-vip__tab"
+                id={`approach-partnership-tab-${index + 1}`}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`approach-partnership-panel-${index + 1}`}
+                tabindex={index === 0 ? '0' : '-1'}
+              >
+                {tab.media && (
+                  <span class="approach-vip__logo">
+                    <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="56" height="56" loading="lazy" decoding="async" />
+                  </span>
+                )}
+                <span class="approach-vip__tab-label">{tailSplit(tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.label)[1]}</span></span>
+              </button>
             ))}
-          </h2>
-          <div class="approach-section-header__body" set:html={richHtml(page.partnerships.body)} />
-        </div>
-
-        <div class="approach-partnerships__tabs s26-on-dark" data-approach-tabs>
-          <div class="approach-partnerships__tablist" role="tablist" aria-label="Partnership benefits">
-            {partnershipTabs.map((tab, index) => {
-              const isSelected = index === 0;
-
-              return (
-                <button
-                  class="approach-partnerships__tab"
-                  id={`approach-partnership-tab-${index + 1}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected ? 'true' : 'false'}
-                  aria-controls={`approach-partnership-panel-${index + 1}`}
-                  tabindex={isSelected ? '0' : '-1'}
-                  data-partnership-tab
-                >
-                  <span class="approach-partnerships__tab-rail" aria-hidden="true"><span></span></span>
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
           </div>
 
-          <div class="approach-partnerships__panels">
-            {partnershipTabs.map((tab, index) => {
-              const isSelected = index === 0;
-
-              return (
-                <section
-                  class:list={['approach-partnerships__panel', !tab.media && 'approach-partnerships__panel--without-badge', isSelected && 'is-active']}
-                  id={`approach-partnership-panel-${index + 1}`}
-                  role="tabpanel"
-                  aria-labelledby={`approach-partnership-tab-${index + 1}`}
-                  aria-hidden={!isSelected ? 'true' : undefined}
-                  hidden={!isSelected}
-                  data-partnership-panel
-                >
-                  <div class="progress-card progress-card--on-dark">
-                    <div class="progress-card__copy approach-partnerships__panel-copy">
-                      <span class="progress-card__count">{String(index + 1).padStart(2, '0')} / {String(partnershipTabs.length).padStart(2, '0')}</span>
-                      <h3>{tab.heading || tab.label}</h3>
-                      <div class="progress-card__body" set:html={richHtml(tab.body)} />
-                    </div>
-                    {tab.media && (
-                      <div class="progress-card__media approach-partnerships__badge">
-                        <MediaAsset
-                          src={tab.media.src}
-                          alt={tab.media.alt || tab.label || 'Partnership image'}
-                          loading={isSelected ? 'eager' : 'lazy'}
-                        />
-                      </div>
-                    )}
+          <div class="approach-vip__panel-row">
+            <div class="approach-vip__panels">
+              {partnershipTabs.map((tab, index) => {
+                const panelCopy = (
+                  <div class="approach-vip__panel-inner">
+                    <span class="approach-vip__count">{partnershipCount(index)}</span>
+                    <h3>{tailSplit(tab.heading || tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.heading || tab.label)[1]}</span></h3>
+                    <div class="approach-vip__body" set:html={tieLastWordsHtml(richHtml(tab.body), 30)} />
                   </div>
-                </section>
-              );
-            })}
-          </div>
+                );
+                // Astro renders a dynamic `hidden` as a bare boolean, so the
+                // until-found value is written as a literal attribute.
+                return index === 0 ? (
+                  <section class="approach-vip__panel" id={`approach-partnership-panel-${index + 1}`} role="tabpanel" aria-labelledby={`approach-partnership-tab-${index + 1}`}>
+                    {panelCopy}
+                  </section>
+                ) : (
+                  <section class="approach-vip__panel" id={`approach-partnership-panel-${index + 1}`} role="tabpanel" aria-labelledby={`approach-partnership-tab-${index + 1}`} hidden="until-found">
+                    {panelCopy}
+                  </section>
+                );
+              })}
+            </div>
 
-          <div class="approach-partnerships__cta">
-            <h3>
-              {(page.partnerships.ctaHeadingLines || []).map((line, index, all) => (
-                <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
-              ))}
-            </h3>
-            <span aria-hidden="true"></span>
-            {page.partnerships.cta?.label && page.partnerships.cta?.href && <a class="btn btn--primary btn--lg" href={page.partnerships.cta.href}>{page.partnerships.cta.label}</a>}
+            <div class="approach-vip__cta">
+              <h3>
+                {(page.partnerships.ctaHeadingLines || []).map((line, index, all) => (
+                  <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
+                ))}
+              </h3>
+              {page.partnerships.cta?.label && page.partnerships.cta?.href && <a class="btn btn--primary btn--lg" href={page.partnerships.cta.href}>{page.partnerships.cta.label}</a>}
+            </div>
           </div>
         </div>
       </div>
@@ -317,205 +277,50 @@ const schema = {
   </div>
 
   <script>
-    import { setupAutoRotatingTabs } from '../scripts/autoRotatingTabs';
-    import { createRailProgressFill } from '../scripts/railProgressFill';
-
     (() => {
       const root = document.querySelector('.approach-page');
       if (!root) return;
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const accordion = root.querySelector('[data-approach-accordion]');
-      if (accordion) {
-        const triggers = Array.from(accordion.querySelectorAll('[data-advantage-trigger]'));
-        const panels = Array.from(accordion.querySelectorAll('.approach-advantages__panel'));
-        let resizeFrame = 0;
-
-        const syncAdvantagePanelHeight = () => {
-          const openTrigger = triggers.find((trigger) => trigger.getAttribute('aria-expanded') === 'true');
-          const openPanelId = openTrigger?.getAttribute('aria-controls') || panels[0]?.id;
-
-          panels.forEach((panel) => {
-            panel.hidden = false;
-            panel.style.removeProperty('height');
-            panel.style.removeProperty('overflow');
-            panel.style.removeProperty('opacity');
-          });
-
-          const maxHeight = Math.max(...panels.map((panel) => panel.scrollHeight));
-          if (Number.isFinite(maxHeight) && maxHeight > 0) {
-            accordion.style.setProperty('--approach-advantages-panel-height', `${Math.ceil(maxHeight)}px`);
-          }
-
-          panels.forEach((panel) => {
-            panel.hidden = panel.id !== openPanelId;
-          });
-        };
-
-        const queueAdvantagePanelSync = () => {
-          if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
-          resizeFrame = window.requestAnimationFrame(() => {
-            resizeFrame = 0;
-            syncAdvantagePanelHeight();
-          });
-        };
-
-        const finishPanelTransition = (panel) => {
-          panel.style.removeProperty('opacity');
-        };
-
-        const animatePanel = (panel, shouldOpen) => {
-          if (prefersReducedMotion) {
-            panel.hidden = !shouldOpen;
-            finishPanelTransition(panel);
-            return;
-          }
-
-          if (shouldOpen) {
-            panel.hidden = false;
-            panel.style.opacity = '0';
-            panel.offsetHeight;
-            panel.style.opacity = '1';
-
-            const onOpenEnd = (event) => {
-              if (event.target !== panel || event.propertyName !== 'opacity') return;
-              panel.removeEventListener('transitionend', onOpenEnd);
-              finishPanelTransition(panel);
-            };
-
-            panel.addEventListener('transitionend', onOpenEnd);
-            return;
-          }
-
-          panel.hidden = true;
-          finishPanelTransition(panel);
-        };
-
-        const setAdvantageOpen = (trigger, shouldOpen) => {
-          const item = trigger.closest('.approach-advantages__item');
-          const panelId = trigger.getAttribute('aria-controls');
-          const panel = panelId ? document.getElementById(panelId) : null;
-
-          if (!item || !panel) return;
-          if (trigger.getAttribute('aria-expanded') === String(shouldOpen)) return;
-
-          item.classList.toggle('is-open', shouldOpen);
-          trigger.setAttribute('aria-expanded', String(shouldOpen));
-          animatePanel(panel, shouldOpen);
-        };
-
-        const railProgress = createRailProgressFill({
-          bars: () => Array.from(accordion.querySelectorAll('.approach-advantages__item.is-open .approach-advantages__rail span')),
-          keyframes: [{ height: '0%' }, { height: '100%' }],
-        });
-
-        triggers.forEach((trigger) => {
-          trigger.addEventListener('click', () => {
-            railProgress.cancel();
-            triggers.forEach((otherTrigger) => {
-              setAdvantageOpen(otherTrigger, otherTrigger === trigger);
-            });
-          });
-        });
-
-        syncAdvantagePanelHeight();
-        document.fonts?.ready?.then(syncAdvantagePanelHeight);
-        window.addEventListener('resize', queueAdvantagePanelSync, { passive: true });
-
-        setupAutoRotatingTabs({
-          root: accordion,
-          tabs: triggers,
-          activate: (trigger) => {
-            triggers.forEach((otherTrigger) => {
-              setAdvantageOpen(otherTrigger, otherTrigger === trigger);
-            });
-          },
-          onIntervalStart: railProgress.start,
-          onIntervalPause: railProgress.pause,
-        });
+      // Eight Key Advantages: one row open at a time. details[name] does this
+      // natively; this covers browsers without it.
+      const advantages = root.querySelector('[data-approach-advantages]');
+      if (advantages) {
+        const items = Array.from(advantages.querySelectorAll<HTMLDetailsElement>('details'));
+        items.forEach((item) => item.addEventListener('toggle', () => {
+          if (item.open) items.forEach((other) => { if (other !== item) other.open = false; });
+        }));
       }
 
-      const tabsRoot = root.querySelector('[data-approach-tabs]');
-      if (tabsRoot) {
-        const tabs = Array.from(tabsRoot.querySelectorAll('[data-partnership-tab]'));
-        const panels = Array.from(tabsRoot.querySelectorAll('[data-partnership-panel]'));
-
-        const activateTab = (tab) => {
-          const panelId = tab.getAttribute('aria-controls');
-          const activePanel = panels.find((panel) => panel.classList.contains('is-active'));
-          const nextPanel = panels.find((panel) => panel.id === panelId);
-
-          if (!nextPanel || activePanel === nextPanel) return;
-
-          tabs.forEach((candidate) => {
-            const isSelected = candidate === tab;
-            candidate.setAttribute('aria-selected', String(isSelected));
-            candidate.setAttribute('tabindex', isSelected ? '0' : '-1');
+      // VIP Access: logo tabs. Unselected panels keep hidden="until-found", and
+      // beforematch selects the tab whose panel the browser is about to reveal.
+      const vip = root.querySelector('[data-approach-vip]');
+      if (vip) {
+        const tabs = Array.from(vip.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const panels = Array.from(vip.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+        const select = (index: number, focus = false) => {
+          tabs.forEach((tab, i) => {
+            const on = i === index;
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            if (on) panels[i].removeAttribute('hidden');
+            else panels[i].setAttribute('hidden', 'until-found');
           });
-
-          if (activePanel) {
-            activePanel.classList.remove('is-active');
-            activePanel.setAttribute('aria-hidden', 'true');
-
-            if (prefersReducedMotion) {
-              activePanel.hidden = true;
-            } else {
-              window.setTimeout(() => {
-                if (!activePanel.classList.contains('is-active')) activePanel.hidden = true;
-              }, 320);
-            }
-          }
-
-          nextPanel.hidden = false;
-          nextPanel.removeAttribute('aria-hidden');
-          nextPanel.offsetHeight;
-          nextPanel.classList.add('is-active');
+          if (focus) tabs[index].focus();
         };
-
-        const partnershipRailProgress = createRailProgressFill({
-          bars: () => Array.from(tabsRoot.querySelectorAll('.approach-partnerships__tab[aria-selected="true"] .approach-partnerships__tab-rail span')),
-          keyframes: [{ height: '0%' }, { height: '100%' }],
-        });
-
         tabs.forEach((tab, index) => {
-          tab.addEventListener('click', () => {
-            partnershipRailProgress.cancel();
-            activateTab(tab);
-          });
-
+          tab.addEventListener('click', () => select(index));
           tab.addEventListener('keydown', (event) => {
-            if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
-              return;
-            }
-
+            const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+              : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
+                : event.key === 'Home' ? 0
+                  : event.key === 'End' ? tabs.length - 1
+                    : -1;
+            if (next < 0) return;
             event.preventDefault();
-            let nextIndex = index;
-
-            if (event.key === 'Home') {
-              nextIndex = 0;
-            } else if (event.key === 'End') {
-              nextIndex = tabs.length - 1;
-            } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-              nextIndex = (index - 1 + tabs.length) % tabs.length;
-            } else {
-              nextIndex = (index + 1) % tabs.length;
-            }
-
-            const nextTab = tabs[nextIndex];
-            nextTab.focus();
-            partnershipRailProgress.cancel();
-            activateTab(nextTab);
+            select(next, true);
           });
         });
-
-        setupAutoRotatingTabs({
-          root: tabsRoot,
-          tabs,
-          activate: activateTab,
-          onIntervalStart: partnershipRailProgress.start,
-          onIntervalPause: partnershipRailProgress.pause,
-        });
+        panels.forEach((panel, index) => panel.addEventListener('beforematch', () => select(index)));
       }
     })();
   </script>
@@ -802,266 +607,9 @@ const schema = {
       z-index: 1;
     }
 
-    .approach-advantages__layout {
-      display: grid;
-      grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-      gap: 3rem;
-      align-items: start;
-      margin-block-start: 3rem;
-    }
-
-    .approach-advantages__list {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .approach-advantages__column {
-      display: grid;
-      align-content: start;
-      gap: 1.5625rem;
-    }
-
-    .approach-advantages__item {
-      position: relative;
-      padding: 0.625rem 1.25rem 0.625rem 2.1875rem;
-    }
-
-    .approach-advantages__rail {
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0.3125rem;
-      inline-size: 0.375rem;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(141, 198, 63, 0.45);
-    }
-
-    .approach-advantages__rail span {
-      position: absolute;
-      inset-inline: 0;
-      inset-block-start: 0;
-      block-size: 0;
-      border-radius: inherit;
-      background: #8dc63f;
-      transition: block-size var(--transition-base);
-    }
-
-    .approach-advantages__item.is-open .approach-advantages__rail span {
-      block-size: 100%;
-    }
-
-    .approach-advantages__item h3 {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: var(--approach-control-size);
-      font-weight: 700;
-      line-height: var(--approach-control-line-height);
-      letter-spacing: 0;
-    }
-
-    .approach-advantages__trigger {
-      display: inline-flex;
-      inline-size: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--approach-color-text);
-      font: inherit;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .approach-advantages__trigger:focus-visible,
-    .approach-partnerships__tab:focus-visible {
-      outline: 3px solid var(--color-primary);
-      outline-offset: 0.25rem;
-    }
-
-    .approach-advantages__panel {
-      display: block;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .approach-advantages__panel[hidden] {
-      display: none;
-    }
-
-    .approach-advantages__panel img {
-      inline-size: 3.125rem;
-      block-size: auto;
-    }
-
-    .approach-advantages__panel p {
-      margin: 0;
-      color: var(--approach-color-text);
-      font-size: 1.125rem;
-      font-weight: 400;
-      line-height: 1.5556;
-    }
-
     .approach-partnerships {
       padding-block: 6.25rem 3.125rem;
       background: var(--color-white);
-    }
-
-    .approach-partnerships__lede {
-      font-family: var(--font-heading);
-      font-size: var(--approach-h2-size);
-      font-weight: 900;
-      line-height: var(--approach-h2-line-height);
-      letter-spacing: 0;
-    }
-
-    .approach-partnerships__tabs {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      grid-template-columns: minmax(17rem, calc(100% / 3 - 5rem)) minmax(0, calc((100% / 3) * 2 + 1.875rem));
-      gap: 3.125rem;
-      margin-block-start: 3.75rem;
-      padding: 2rem;
-      border-radius: 2.5rem;
-      overflow: hidden;
-      background: var(--approach-color-text);
-      color: var(--color-white);
-    }
-
-    .approach-partnerships__tabs::before {
-      content: none;
-    }
-
-    .approach-partnerships__tabs > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .approach-partnerships__tablist {
-      display: grid;
-      align-content: start;
-      gap: 1.875rem;
-    }
-
-    .approach-partnerships__tab {
-      position: relative;
-      min-block-size: 4.6875rem;
-      padding: 0 1.25rem 0 1.5625rem;
-      border: 0;
-      background: transparent;
-      color: #8dc63f;
-      font-family: var(--font-body);
-      font-size: var(--approach-control-size);
-      font-weight: 700;
-      line-height: var(--approach-control-line-height);
-      text-align: left;
-      cursor: pointer;
-      opacity: 1;
-    }
-
-    .approach-partnerships__tab-rail {
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      inline-size: 0.375rem;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(141, 198, 63, 0.45);
-    }
-
-    .approach-partnerships__tab-rail span {
-      position: absolute;
-      inset-inline: 0;
-      inset-block-start: 0;
-      block-size: 0;
-      border-radius: inherit;
-      background: #8dc63f;
-      transition: block-size var(--transition-base);
-    }
-
-    .approach-partnerships__tab[aria-selected='true'] .approach-partnerships__tab-rail span {
-      block-size: 100%;
-    }
-
-    .approach-partnerships__panels {
-      display: grid;
-      min-inline-size: 0;
-    }
-
-    .approach-partnerships__panel {
-      grid-area: 1 / 1;
-      display: block;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease-in-out;
-    }
-
-    .approach-partnerships__panel.is-active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .approach-partnerships__panel--without-badge {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .approach-partnerships__panel[hidden] {
-      display: none;
-    }
-
-    .approach-partnerships__panel h3 {
-      margin: 0;
-      color: var(--color-white);
-      font-family: var(--font-body);
-      font-size: var(--approach-h3-size);
-      font-weight: 700;
-      line-height: var(--approach-h3-line-height);
-      letter-spacing: 0;
-    }
-
-    .approach-partnerships__panel p {
-      margin: 1.25rem 0 0;
-      color: var(--color-white);
-      font-size: var(--approach-body-size);
-      font-weight: 400;
-      line-height: var(--approach-body-line-height);
-    }
-
-    .approach-partnerships__badge {
-      display: flex;
-      align-items: flex-start;
-      align-self: start;
-      justify-content: center;
-      block-size: auto;
-      min-block-size: 0;
-      --media-asset-inline-size: 100%;
-      --media-asset-block-size: auto;
-      --media-asset-position: top center;
-      --media-asset-radius: 2.5rem;
-    }
-
-    .approach-partnerships__cta {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3.125rem;
-      margin-block-start: 1rem;
-    }
-
-    .approach-partnerships__cta h3 {
-      margin: 0;
-      color: var(--color-white);
-      font-family: var(--font-body);
-      font-size: var(--approach-callout-size);
-      font-weight: 700;
-      line-height: var(--approach-callout-line-height);
-      letter-spacing: 0;
-    }
-
-    .approach-partnerships__cta > span {
-      inline-size: 1px;
-      block-size: 7.5rem;
-      background: rgba(255, 255, 255, 0.4);
     }
 
     @media (max-width: 1199px) {
@@ -1069,10 +617,6 @@ const schema = {
         padding-inline: 0;
       }
 
-      .approach-partnerships__tabs {
-        gap: 2.1875rem;
-        padding: 2rem;
-      }
     }
 
     @media (max-width: 1024px) {
@@ -1101,8 +645,7 @@ const schema = {
 
       .approach-hero__grid,
       .approach-intro__grid,
-      .approach-callout__grid,
-      .approach-partnerships__tabs {
+      .approach-callout__grid {
         grid-template-columns: 1fr;
       }
 
@@ -1145,38 +688,10 @@ const schema = {
         padding-block: 3.125rem;
       }
 
-      .approach-advantages__layout {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-        margin-block-start: 2rem;
-      }
-
       .approach-partnerships {
         padding-block: 1.5rem;
       }
 
-      .approach-partnerships__tabs {
-        padding: 1.25rem;
-      }
-
-      .approach-partnerships__tablist {
-        gap: 1.25rem;
-      }
-
-      .approach-partnerships__panel {
-        display: block;
-      }
-
-      .approach-partnerships__cta {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 1.25rem;
-        margin-block-start: 2.5rem;
-      }
-
-      .approach-partnerships__cta > span {
-        display: none;
-      }
     }
 
     /* Tablet: the long callout heading ran to seven lines at 768, past where
@@ -1191,22 +706,363 @@ const schema = {
 
     @media (max-width: 640px) {
       .approach-hero__media,
-      .approach-intro__media,
-      .approach-partnerships__tabs,
-      .approach-partnerships__badge {
+      .approach-intro__media {
         border-radius: 1rem;
       }
 
-      .approach-advantages__item {
-        padding-inline-end: 0;
+    }
+
+    /* Eight Key Advantages: heading and intro side by side, then two columns of
+       rows that open in place (layout option B). */
+    .approach-advantages__head {
+      display: grid;
+      gap: 1rem;
+      margin-block-end: 2rem;
+    }
+
+    .approach-advantages__title {
+      display: grid;
+      justify-items: start;
+    }
+
+    .approach-advantages__head h2 {
+      margin: 0;
+      text-align: start;
+    }
+
+    .approach-advantages__intro :global(p) {
+      margin: 0;
+      color: #4a4547;
+    }
+
+    .approach-advantages__intro :global(p + p) {
+      margin-block-start: 0.75rem;
+    }
+
+    .approach-advantages__list,
+    .approach-advantages__col {
+      display: grid;
+      align-content: start;
+      gap: 0.75rem;
+    }
+
+    .approach-advantages__item {
+      border: 1px solid #e3e6e1;
+      border-radius: 0.875rem;
+      background: #fff;
+    }
+
+    .approach-advantages__item[open] {
+      border-color: #8dc63f;
+      box-shadow: inset 0 0 0 1px #8dc63f;
+    }
+
+    .approach-advantages__item summary {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.875rem;
+      color: #231f20;
+      font-weight: 700;
+      line-height: 1.3;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .approach-advantages__item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .approach-advantages__item summary:focus-visible {
+      outline: 2px solid #8dc63f;
+      outline-offset: 2px;
+    }
+
+    /* Card icons: white icon on a brand green chip. */
+    .approach-advantages__chip {
+      display: inline-grid;
+      flex: 0 0 auto;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: 0.65rem;
+      background: #8dc63f;
+    }
+
+    .approach-advantages__chip img {
+      inline-size: 1.65rem;
+      block-size: 1.65rem;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .approach-advantages__item-title {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      text-wrap: balance;
+    }
+
+    .approach-advantages__toggle {
+      position: relative;
+      flex: 0 0 auto;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .approach-advantages__toggle::before,
+    .approach-advantages__toggle::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 50%;
+      block-size: 2px;
+      margin-block-start: -1px;
+      border-radius: 2px;
+      background: #8dc63f;
+    }
+
+    .approach-advantages__toggle::after {
+      transform: rotate(90deg);
+    }
+
+    .approach-advantages__item[open] .approach-advantages__toggle::after {
+      transform: none;
+    }
+
+    .approach-advantages__body {
+      padding: 0 1.25rem 1.125rem calc(1rem + 2.75rem + 0.875rem);
+    }
+
+    .approach-advantages__body :global(p) {
+      margin: 0;
+      color: #231f20;
+    }
+
+    .approach-advantages__body :global(p + p) {
+      margin-block-start: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .approach-advantages__head {
+        grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+        column-gap: 48px;
+        align-items: start;
       }
 
-      .approach-partnerships__badge {
-        min-block-size: 0;
+      .approach-advantages__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .approach-advantages__head {
+        margin-block-end: 1.25rem;
       }
 
-      .approach-partnerships__badge {
-        --media-asset-radius: 1rem;
+      .approach-advantages__list,
+      .approach-advantages__col {
+        gap: 0.5rem;
+      }
+
+      .approach-advantages__item summary {
+        gap: 0.625rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9375rem;
+      }
+
+      .approach-advantages__chip {
+        inline-size: 2rem;
+        block-size: 2rem;
+        border-radius: 0.5rem;
+      }
+
+      .approach-advantages__chip img {
+        inline-size: 1.2rem;
+        block-size: 1.2rem;
+      }
+
+      .approach-advantages__body {
+        padding: 0 0.75rem 0.875rem;
+      }
+    }
+
+    /* VIP Access: logo tab strip, one panel of copy, the call to action beside
+       it (layout option C). On this white band the tiles and the panel carry a
+       light edge so they read as cards. */
+    .approach-vip {
+      color: #231f20;
+    }
+
+    .approach-vip__keep {
+      white-space: nowrap;
+    }
+
+    .approach-vip__head h2 {
+      margin: 0;
+      text-align: start;
+      text-wrap: balance;
+    }
+
+    .approach-vip__intro {
+      max-inline-size: 48rem;
+      margin-block-start: 1rem;
+    }
+
+    .approach-vip__intro :global(p),
+    .approach-vip__body :global(p) {
+      margin: 0;
+    }
+
+    .approach-vip h3 {
+      margin: 0;
+      color: #231f20;
+      font-size: 1.25rem !important;
+      line-height: 1.1 !important;
+      text-wrap: pretty;
+    }
+
+    .approach-vip__tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-block-start: 2rem;
+    }
+
+    .approach-vip__tab {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-inline-size: 0;
+      padding: 0.75rem;
+      border: 2px solid #e3e6e1;
+      border-radius: 1rem;
+      background: #fff;
+      color: #231f20;
+      font: 600 0.9375rem / 1.3 'Poppins', sans-serif;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .approach-vip__tab[aria-selected='true'] {
+      border-color: #8dc63f;
+    }
+
+    .approach-vip__tab:focus-visible {
+      outline: 2px solid #8dc63f;
+      outline-offset: 2px;
+    }
+
+    .approach-vip__tab-label {
+      min-inline-size: 0;
+      text-wrap: pretty;
+    }
+
+    .approach-vip__logo {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      inline-size: 3.5rem;
+      block-size: 3.5rem;
+      box-sizing: border-box;
+      padding: 0.375rem;
+      border-radius: 0.75rem;
+      background: #fff;
+    }
+
+    .approach-vip__logo img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+    }
+
+    .approach-vip__panel-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      margin-block-start: 0.75rem;
+      border: 1px solid #e3e6e1;
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    /* Padding sits on the inner box: a hidden="until-found" panel keeps its own
+       box, so it must have none of its own to take no space. */
+    .approach-vip__panel-inner {
+      padding: 1.75rem;
+    }
+
+    .approach-vip__panel h3 {
+      margin-block: 0.5rem 0.75rem;
+    }
+
+    .approach-vip__count {
+      color: #8dc63f;
+      font: 600 0.75rem / 1.4 'Poppins', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .approach-vip__cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.75rem;
+      border-inline-start: 1px solid #e3e6e1;
+    }
+
+    @media (max-width: 1023px) {
+      .approach-vip__tab {
+        justify-content: center;
+      }
+
+      /* Logos only on the tiles; the label stays for screen readers. */
+      .approach-vip__tab-label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .approach-vip__panel-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .approach-vip__cta {
+        border-inline-start: 0;
+        border-block-start: 1px solid #e3e6e1;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .approach-vip h3 {
+        font-size: 1.0625rem !important;
+      }
+
+      .approach-vip__tabs {
+        gap: 0.5rem;
+        margin-block-start: 1.5rem;
+      }
+
+      .approach-vip__tab {
+        padding: 0.25rem;
+      }
+
+      .approach-vip__logo {
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 1;
+      }
+
+      .approach-vip__panel-inner,
+      .approach-vip__cta {
+        padding: 1.25rem;
       }
     }
 

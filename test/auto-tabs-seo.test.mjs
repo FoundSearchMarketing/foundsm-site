@@ -26,11 +26,6 @@ const migratedAutoTabSections = [
     panelMarker: 'role="tabpanel"',
     bodyMarker: 'set:html={tab.bodyHtml}',
   },
-  {
-    path: 'src/pages/our-approach.astro',
-    panelMarker: 'data-partnership-panel',
-    bodyMarker: 'set:html={richHtml(tab.body)}',
-  },
 ];
 
 test('migrated auto-rotating tab content remains server-rendered', () => {
@@ -48,6 +43,19 @@ test('migrated auto-rotating tabs use progressive-enhancement rotation', () => {
 
     assert.ok(source.includes('setupAutoRotatingTabs'), `${path} should initialize tab auto-rotation`);
   }
+});
+
+// Our Approach no longer auto-rotates: Eight Key Advantages is rows that open
+// in place and VIP Access is logo tabs (layout options B and C). The copy must
+// still be in the HTML before any client JavaScript runs.
+test('our approach advantages and partnership copy is server-rendered', () => {
+  const markup = beforeClientScript(readSource('src/pages/our-approach.astro'));
+
+  assert.ok(markup.includes('<details class="approach-advantages__item"'), 'advantages should render each row as a details element');
+  assert.ok(markup.includes('richHtml(item.body)'), 'advantages should render each row body before client JavaScript');
+  assert.ok(markup.includes('role="tabpanel"'), 'partnership panels should render before client JavaScript');
+  assert.ok(markup.includes('richHtml(tab.body)'), 'partnership panel copy should render before client JavaScript');
+  assert.ok(markup.includes('hidden="until-found"'), 'unselected partnership panels should stay findable');
 });
 
 test('our approach partnership copy remains in static fallback content', () => {

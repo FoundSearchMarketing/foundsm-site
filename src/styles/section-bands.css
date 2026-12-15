@@ -790,6 +790,28 @@ body.site-2026 main .s26-band:is(
   }
 }
 
+/* Under-hero callout column split: one standard for every callout, matching
+   the page-specific statement bands and the inner-hero split. Heading 696 /
+   paragraph 606 with a 48px gap at 900px and up (heading 45 to 741, paragraph
+   789 to 1395 at 1440); stacked with a 14px gap below 900px. Covers the shared
+   statement band (/capabilities/, /ai/, /team/, /results/) and the Paid Search
+   band, which used a 0.9fr / 1.1fr split. */
+body.site-2026 main .s26-band:has(> .statement-band) .statement-band__inner,
+body.site-2026 main .ai-callout .statement-band__inner,
+body.site-2026 main .capability-child__band .capability-child__band-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0.875rem !important;
+}
+
+@media (min-width: 900px) {
+  body.site-2026 main .s26-band:has(> .statement-band) .statement-band__inner,
+  body.site-2026 main .ai-callout .statement-band__inner,
+  body.site-2026 main .capability-child__band .capability-child__band-grid {
+    grid-template-columns: minmax(0, 696fr) minmax(0, 606fr) !important;
+    gap: 48px !important;
+  }
+}
+
 /* A hyphenated compound is never split across lines at its hyphen. */
 .keep-hyphen {
   white-space: nowrap;

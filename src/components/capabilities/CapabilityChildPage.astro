@@ -150,9 +150,6 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
         <p class="capability-child__band-lead">{band.lead}</p>
         <div class="capability-child__band-aside">
           {bandHtml && <div set:html={bandHtml} />}
-          {showRunLink && (
-            <a class="capability-child__pill" href={`#${RUN_ANCHOR}`}>{SEE_WHAT_WE_RUN}</a>
-          )}
         </div>
       </div>
     </section>

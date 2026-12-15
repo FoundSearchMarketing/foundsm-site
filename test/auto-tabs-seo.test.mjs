@@ -26,6 +26,11 @@ const migratedAutoTabSections = [
     panelMarker: 'role="tabpanel"',
     bodyMarker: 'set:html={tab.bodyHtml}',
   },
+  {
+    path: 'src/pages/our-approach.astro',
+    panelMarker: 'role="tabpanel"',
+    bodyMarker: 'richHtml(tab.body)',
+  },
 ];
 
 test('migrated auto-rotating tab content remains server-rendered', () => {
@@ -45,9 +50,9 @@ test('migrated auto-rotating tabs use progressive-enhancement rotation', () => {
   }
 });
 
-// Our Approach no longer auto-rotates: Eight Key Advantages is rows that open
-// in place and VIP Access is logo tabs (layout options B and C). The copy must
-// still be in the HTML before any client JavaScript runs.
+// Our Approach: Eight Key Advantages is rows that open in place (layout option
+// B) and VIP Access is auto-rotating logo tabs (option C). The copy must be in
+// the HTML before any client JavaScript runs.
 test('our approach advantages and partnership copy is server-rendered', () => {
   const markup = beforeClientScript(readSource('src/pages/our-approach.astro'));
 

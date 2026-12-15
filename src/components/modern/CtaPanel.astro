@@ -30,17 +30,27 @@ const classes = ['modern-cta', `modern-cta--${theme}`, `modern-cta--${align}`, `
 const bodyClasses = ['modern-cta__body', bandClass ? `${bandClass}__body` : ''].filter(Boolean).join(' ');
 const buttonVariant = compactCallout || theme !== 'light' ? 'btn--primary' : 'btn--dark';
 const buttonSize = buttonOnly ? ' btn--lg' : '';
+// Hyphenated words (for example "one-hour") stay on one line so a heading or
+// paragraph never breaks at the hyphen. The text itself is unchanged.
+const keepHyphens = (text: string) => text.split(/(\S*\w-\w\S*)/).map((part, index) => ({ part, nobreak: index % 2 === 1 }));
+// Headings also keep their last two words together when they are short enough
+// to share a phone-width line, so a heading never ends on one lone word.
+const headingParts = (text: string) => {
+  const tail = text.match(/\S+\s+\S+$/)?.[0];
+  if (!tail || tail.length > 17 || /\w-\w/.test(tail)) return keepHyphens(text);
+  return [...keepHyphens(text.slice(0, text.length - tail.length)), { part: tail, nobreak: true }];
+};
 ---
 
 <section class={classes} aria-label={title ?? ctaLabel ?? 'Call to action'}>
   <div class="modern-cta__inner">
     <div class="modern-cta__copy">
-      {title && <h2>{title}</h2>}
+      {title && <h2>{headingParts(title).map(({ part, nobreak }) => nobreak ? <span class="modern-cta__nobreak">{part}</span> : part)}</h2>}
       {bodyHtml ? (
         <div class={bodyClasses} set:html={bodyHtml} />
       ) : paragraphs.length > 0 && (
         <div class={bodyClasses}>
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs.map((paragraph) => <p>{keepHyphens(paragraph).map(({ part, nobreak }) => nobreak ? <span class="modern-cta__nobreak">{part}</span> : part)}</p>)}
         </div>
       )}
     </div>
@@ -171,6 +181,19 @@ const buttonSize = buttonOnly ? ' btn--lg' : '';
   }
 
   .modern-cta__button {
+    white-space: nowrap;
+  }
+
+  /* No lone last word and no break at a hyphen in callout copy. */
+  .modern-cta h2 {
+    text-wrap: balance;
+  }
+
+  .modern-cta__body :global(p) {
+    text-wrap: pretty;
+  }
+
+  .modern-cta__nobreak {
     white-space: nowrap;
   }
 

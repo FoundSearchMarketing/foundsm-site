@@ -130,24 +130,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
       <section class="ct-research s26-band s26-band--mint" aria-labelledby="ct-research-title">
         <div class="ct-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="ct-research__head">
-                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-                <h2 id="ct-research-title">{researchTitle}</h2>
-              </div>
-              {researchBody && <div class="ct-copy ct-research__intro" set:html={researchBody} />}
-              <ul class="ct-research__list">
-                {researchItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{item.title}</h3>}
-                    {richHtml(item.body) && <div class="ct-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <figure class="s26-text-media__media">
               <img src="/images/pages/section-media/call-tracking-phone.webp" alt="Person holding a smartphone below a search bar" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="ct-research__head">
+              {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+              <h2 id="ct-research-title">{researchTitle}</h2>
+            </div>
+            {researchBody && <div class="ct-copy ct-research__intro" set:html={researchBody} />}
+            <ul class="ct-research__list">
+              {researchItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div class="ct-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

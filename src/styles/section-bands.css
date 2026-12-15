@@ -915,22 +915,29 @@ body.site-2026 main .industry-logos li img {
   }
 }
 
-/* Text column + right-side image (696/606 split, 48px gap; stacked with 24px gap below 900px).
-   Image stays short (606x341) so the copy sets the section height. */
-.s26-text-media {
-  display: grid;
-  align-items: start;
-  gap: 24px;
+/* Body text + media (Megan, Dec 15): the image floats right with its top level with the
+   section H2 (not the eyebrow), and the heading, intro and list wrap beside it, then run
+   full width once past it. Below 900px the image stacks under the text with a 24px gap.
+   Image stays 606x341 at 1440 and shorter than the copy. */
+:root {
+  /* Eyebrow line box (13px x 1.4) plus the standard 14px eyebrow gap. */
+  --s26-eyebrow-offset: calc(0.8125rem * 1.4 + 0.875rem);
 }
-.s26-text-media__main { min-width: 0; }
-.s26-text-media__media {
-  width: 100%;
-  margin: 0;
+.s26-text-media {
+  display: flex;
+  flex-direction: column;
+}
+.s26-text-media > * { min-width: 0; }
+.s26-text-media > .s26-text-media__media {
+  order: 99;
+  box-sizing: border-box;
+  width: 100% !important;
+  margin: 24px 0 0 !important;
   aspect-ratio: 606 / 341;
   overflow: hidden;
   border-radius: 16px;
 }
-.s26-text-media__media img {
+.s26-text-media__media:not(.s26-text-media__media--frame) img {
   display: block;
   width: 100%;
   height: 100%;
@@ -939,8 +946,55 @@ body.site-2026 main .industry-logos li img {
 }
 @media (min-width: 900px) {
   .s26-text-media {
-    grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
-    gap: 48px;
+    display: flow-root;
+  }
+  .s26-text-media > .s26-text-media__media {
+    float: right;
+    width: calc((100% - 48px) * 606 / 1302) !important;
+    margin: 0 0 24px 48px !important;
+  }
+  .s26-text-media:has(.home2-eyebrow) > .s26-text-media__media {
+    margin-top: var(--s26-eyebrow-offset) !important;
+  }
+  /* Let the copy and list wrap round the image, then use the full width under it. */
+  .s26-text-media > :not(.s26-text-media__media),
+  .s26-text-media > :is(ul, ol) > li > * {
+    max-width: none !important;
+  }
+  .s26-text-media > :is(ul, ol) {
+    display: block !important;
+  }
+  .s26-text-media > :is(ul, ol) > li {
+    display: block !important;
+  }
+  .s26-text-media > :is(ul, ol) > li + li {
+    margin-top: 1.25rem !important;
+  }
+  .s26-text-media > :is(ul, ol) > li > * + * {
+    margin-top: 0.5rem !important;
+  }
+  /* Set by text-media-wrap.ts: a list item that would start in the last ~200px of the image clears it. */
+  .s26-text-media > :is(ul, ol) > li.s26-text-media__clear {
+    clear: right;
+  }
+
+  /* Other body text + image splits: the media top lines up with the H2, not the eyebrow. Hero media is not touched. */
+  section:has([class*="eyebrow"]) :is(
+    .about-team__image,
+    .about-approach .about-split__media,
+    .capabilities-ai__image,
+    .aa-research__media,
+    .da-why__media,
+    .emr-split__media,
+    .epm-split__media,
+    .ers-split__media,
+    .split-feature__media,
+    .pmc-split__media,
+    .approach-intro__media,
+    .tls-split__media,
+    .wp-first-party-media
+  ) {
+    margin-top: var(--s26-eyebrow-offset) !important;
   }
 }
 

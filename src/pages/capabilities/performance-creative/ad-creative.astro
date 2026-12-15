@@ -127,24 +127,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
       <section class="adc-research s26-band s26-band--mint" aria-labelledby="adc-research-title">
         <div class="adc-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="adc-research__head">
-                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-                <h2 id="adc-research-title">{researchTitle}</h2>
-              </div>
-              {researchBody && <div class="adc-copy adc-research__intro" set:html={researchBody} />}
-              <ul class="adc-research__list">
-                {researchItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{item.title}</h3>}
-                    {richHtml(item.body) && <div class="adc-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <figure class="s26-text-media__media">
               <img src="/images/pages/section-media/ad-creative-laptop.webp" alt="Hands typing on a laptop with glowing interface graphics" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="adc-research__head">
+              {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+              <h2 id="adc-research-title">{researchTitle}</h2>
+            </div>
+            {researchBody && <div class="adc-copy adc-research__intro" set:html={researchBody} />}
+            <ul class="adc-research__list">
+              {researchItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div class="adc-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

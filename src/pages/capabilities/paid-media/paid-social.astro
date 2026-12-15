@@ -173,24 +173,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
       <section class="ps-place s26-band s26-band--ink" aria-labelledby="ps-place-title">
         <div class="ps-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="ps-place__head">
-                {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
-                <h2 id="ps-place-title">{placementTitle}</h2>
-              </div>
-              {placementBody && <div class="ps-copy ps-place__intro" set:html={placementBody} />}
-              <ul class="ps-place__list">
-                {placementItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{item.title}</h3>}
-                    {richHtml(item.body) && <div class="ps-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <figure class="s26-text-media__media">
-              <img src="/images/pages/section-media/paid-social-phone.webp" alt="Hands holding a smartphone with social media icons in front of a laptop" width="606" height="341" loading="lazy" decoding="async" />
+              <img src="/images/pages/section-media/paid-social-laptop.webp" alt="Laptop on a wooden desk showing a Facebook page next to a camera and a glass" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="ps-place__head">
+              {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
+              <h2 id="ps-place-title">{placementTitle}</h2>
+            </div>
+            {placementBody && <div class="ps-copy ps-place__intro" set:html={placementBody} />}
+            <ul class="ps-place__list">
+              {placementItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div class="ps-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -216,20 +214,18 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
 
     {partnerTitle && (
       <section class="ps-partners s26-band s26-band--mint" aria-labelledby="ps-partners-title">
-        <div class="ps-shell ps-partners__grid">
-          <div>
-            <div class="ps-partners__head">
-              {partnerEyebrow && <p class="home2-eyebrow">{partnerEyebrow}</p>}
-              <h2 id="ps-partners-title">{partnerTitle}</h2>
-            </div>
-            {partnerBody && <div class="ps-copy" set:html={partnerBody} />}
-          </div>
+        <div class="ps-shell s26-text-media">
           {partnerImage && (
-            <div class="ps-partners__badge">
+            <div class="ps-partners__badge s26-text-media__media s26-text-media__media--frame">
               {/* Same Meta Business Partner art, cropped to the logo so it reads at the media size. */}
               <img src="/images/pages/capabilities/partner-meta-business.png" alt={partnerAlt} width="411" height="169" loading="lazy" decoding="async" />
             </div>
           )}
+          <div class="ps-partners__head">
+            {partnerEyebrow && <p class="home2-eyebrow">{partnerEyebrow}</p>}
+            <h2 id="ps-partners-title">{partnerTitle}</h2>
+          </div>
+          {partnerBody && <div class="ps-copy" set:html={partnerBody} />}
         </div>
       </section>
     )}

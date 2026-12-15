@@ -30,9 +30,9 @@ const schema = {
   <section class="newsletter-page s26-band s26-band--mint" aria-labelledby="newsletter-title">
     <div class="newsletter-shell">
       <HeroBreadcrumbs />
-      <h1 id="newsletter-title">{heading}</h1>
       <div class="newsletter-grid">
         <div class="newsletter-copy">
+          <h1 id="newsletter-title">{heading}</h1>
           <p>{intro}</p>
         </div>
         <aside class="newsletter-form" aria-label="Newsletter signup form">
@@ -66,15 +66,17 @@ const schema = {
     gap: 1.5rem;
   }
 
+  /* The heading and intro share the left column; the form card sits in the
+     right column with its top level with the H1, like inner-hero media. */
   .newsletter-copy {
     display: grid;
     justify-items: start;
-    gap: 1.25rem;
+    gap: 1.5rem;
     min-width: 0;
   }
 
   .newsletter-page h1 {
-    margin: 0 0 1.75rem;
+    margin: 0;
     text-align: start;
   }
 
@@ -88,9 +90,40 @@ const schema = {
 
   .newsletter-form {
     min-width: 0;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
     border-radius: 1rem;
     background: #fff;
+  }
+
+  /* A short form: from 600px the fields sit two to a row (first name and
+     email, then job title beside the button), one column on phones, with
+     tight label and row spacing. ActiveCampaign's injected rules use the
+     form id, so the layout overrides need !important. */
+  .newsletter-form :global(._form-content) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem 1rem !important;
+    align-items: end;
+  }
+
+  .newsletter-form :global(._form_element),
+  .newsletter-form :global(._button-wrapper) {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .newsletter-form :global(._form-label) {
+    margin: 0 0 0.375rem !important;
+  }
+
+  .newsletter-form :global(._clear-element) {
+    display: none !important;
+  }
+
+  @media (min-width: 600px) {
+    .newsletter-form :global(._form-content) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .newsletter-form :global(._form),
@@ -118,10 +151,29 @@ const schema = {
     font-weight: 600;
   }
 
-  .newsletter-consent {
-    margin: 1rem 0 0;
+  /* The site's primary button: caps, full width of its cell, as tall as the
+     inputs (44px) so it lines up with the job title field. */
+  .newsletter-form :global(._submit) {
+    display: block !important;
+    width: 100% !important;
+    min-block-size: 2.75rem;
+    margin: 0 !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em;
+    line-height: 1.2 !important;
+    text-transform: uppercase;
+  }
+
+  /* Fine print under the form, not body copy. */
+  .newsletter-form .newsletter-consent {
+    margin: 0.875rem 0 0;
     padding: 0;
-    font-size: 0.9375rem;
+    color: #4a4547;
+    font-size: 0.8125rem !important;
+    line-height: 1.5 !important;
   }
 
   @media (min-width: 900px) {

@@ -158,16 +158,6 @@ const schema = {
       </div>
     </section>
 
-    {/* Site-standard compact callout (same component as Tools, Safelist and Events). */}
-    <CtaPanel
-      title={(page.callout.heading || '').replace(/ (?=-)/g, ' ') || undefined}
-      ctaLabel={page.callout.cta?.label}
-      ctaHref={page.callout.cta?.href}
-      theme="dark"
-      align="split"
-      layoutPreset="compact"
-    />
-
     {/* Eight Key Advantages: two columns of rows that open in place, one at a
         time. Every row's copy is in the HTML (details), so it stays crawlable. */}
     <section class="approach-advantages s26-band s26-band--mint" aria-labelledby="approach-advantages-title">
@@ -270,6 +260,17 @@ const schema = {
         </div>
       </div>
     </section>
+
+    {/* Site-standard compact callout (same component as Tools, Safelist and Events),
+        right above the talk form. */}
+    <CtaPanel
+      title={(page.callout.heading || '').replace(/ (?=-)/g, ' ') || undefined}
+      ctaLabel={page.callout.cta?.label}
+      ctaHref={page.callout.cta?.href}
+      theme="dark"
+      align="split"
+      layoutPreset="compact"
+    />
 
     <div class="s26-band s26-band--white">
       <HomeTalk talk={talk} />

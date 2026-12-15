@@ -312,6 +312,8 @@ const stripDuplicateTitle = (title: string, body: string) => {
     margin-block-end: 1.5rem;
   }
 
+  /* Option A (Megan, r21): bordered cards in a 3/2/1 column grid, icon chip
+     inline with the card heading. Matches /mockups/your-data-layouts/ option A. */
   .di-intelligence {
     background: transparent;
     color: #231f20;
@@ -324,80 +326,75 @@ const stripDuplicateTitle = (title: string, body: string) => {
   }
 
   .di-intelligence__header {
-    display: grid;
-    justify-items: start;
-    gap: 1.05rem;
-    padding-block: 1.25rem 0;
+    display: block;
     text-align: start;
+  }
+
+  .di-intelligence__header .di-eyebrow {
+    margin: 0 0 14px;
   }
 
   .di-intelligence__header h2 {
     margin: 0;
     color: #231f20;
-    font-size: 3.75rem;
-    line-height: 1.083;
+    font-size: 2.75rem;
+    line-height: 1.05;
   }
 
-  .di-intelligence__header p {
-    margin: 0;
+  .di-intelligence__header > p {
+    margin: 0.5rem 0 0;
     color: #231f20;
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   .di-intelligence__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.875rem;
-    padding: 3.125rem 0 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
   }
 
   .di-intelligence-card {
-    display: grid;
-    align-items: start;
-    align-content: start;
-    gap: 0.75rem;
-    min-height: 0;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid rgba(141, 198, 63, 0.7);
+    border-radius: 1rem;
+    background: #fff;
   }
 
   .di-intelligence-card__tile {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.75rem;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
     text-align: start;
   }
 
   .di-intelligence-card__tile img {
     flex: 0 0 auto;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0.3rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.45rem;
     box-sizing: border-box;
     object-fit: contain;
     background: #8dc63f;
-    border-radius: 0.55rem;
+    border-radius: 0.7rem;
   }
 
   .di-intelligence-card__tile h3 {
     flex: 1 1 auto;
-    max-width: none;
     min-width: 0;
     margin: 0;
     color: #231f20;
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: 1.5rem;
+    line-height: 1.1;
   }
 
   .di-intelligence-card__body {
     color: #231f20;
-    font-size: 1.125rem;
-    line-height: 1.778;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   .di-intelligence-card__body :global(p) {
@@ -573,6 +570,12 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
 
     .di-intelligence__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .di-intelligence__grid {
       grid-template-columns: 1fr;
     }
   }
@@ -621,40 +624,9 @@ const stripDuplicateTitle = (title: string, body: string) => {
       padding-block: 3.125rem;
     }
 
-    .di-intelligence__header {
-      padding: 0;
-    }
-
     .di-intelligence__header h2 {
-      font-size: 2.125rem;
-      line-height: 1.235;
-    }
-
-    .di-intelligence__grid {
-      gap: 0;
-      padding: 3.125rem 0 0;
-    }
-
-    .di-intelligence-card {
-      display: block;
-      min-height: 0;
-      margin-bottom: 3.75rem;
-    }
-
-    .di-intelligence-card__tile {
-      min-height: 0;
-      margin-bottom: 0;
-    }
-
-    .di-intelligence-card__tile h3 {
-      max-width: none;
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-
-    .di-intelligence-card__body {
-      font-size: 1.125rem;
-      line-height: 1.667;
+      font-size: 2rem;
+      line-height: 1.05;
     }
 
     .di-logo-marquee {

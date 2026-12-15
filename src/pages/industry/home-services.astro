@@ -252,6 +252,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
 
   .hs-hero__text {
     max-width: 40rem;
+    text-wrap: pretty;
     color: #4a4547;
     font-size: var(--s26-text-lead);
     line-height: 1.6;
@@ -454,14 +455,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
   }
 
   @media (min-width: 900px) {
-    .hs-hero__line {
-      display: block;
-    }
-
-    .hs-hero__line + .hs-hero__line::before {
-      content: none;
-    }
-
     .hs-problems__line {
       display: block;
     }

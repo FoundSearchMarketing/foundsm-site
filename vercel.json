@@ -2151,6 +2151,16 @@
       "source": "/capabilities/data-analytics/privacy-governance/",
       "destination": "/capabilities/data-activation/privacy-governance/",
       "permanent": true
+    },
+    {
+      "source": "/insights/modernize-your-data-architecture",
+      "destination": "/insights/modernize-your-data-architecture-webinar/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/modernize-your-data-architecture/",
+      "destination": "/insights/modernize-your-data-architecture-webinar/",
+      "permanent": true
     }
   ]
 }

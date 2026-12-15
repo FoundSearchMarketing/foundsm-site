@@ -153,21 +153,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/healthcare
 
     <section class="hc-approach s26-band s26-band--white" aria-labelledby="hc-approach-title">
       <div class="hc-shell">
-        <div class="hc-approach__head">
-          {approachEyebrow && <p class="home2-eyebrow">{approachEyebrow}</p>}
-          <h2 id="hc-approach-title">
-            {approachLines.map((line: string, index: number) => <span class="hc-break">{index > 0 ? ` ${line}` : line}</span>)}
-          </h2>
+        <div class="s26-text-media">
+          <div class="s26-text-media__main">
+            <div class="hc-approach__head">
+              {approachEyebrow && <p class="home2-eyebrow">{approachEyebrow}</p>}
+              <h2 id="hc-approach-title">
+                {approachLines.map((line: string, index: number) => <span class="hc-break">{index > 0 ? ` ${line}` : line}</span>)}
+              </h2>
+            </div>
+            {approachBody && <div class="hc-approach__intro" set:html={approachBody} />}
+            <ul class="hc-approach__list">
+              {approachItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure class="s26-text-media__media">
+            <img src="/images/pages/section-media/healthcare-privacy-phone.webp" alt="Smartphone showing a padlock over a map of the United States" width="606" height="341" loading="lazy" decoding="async" />
+          </figure>
         </div>
-        {approachBody && <div class="hc-approach__intro" set:html={approachBody} />}
-        <ul class="hc-approach__list">
-          {approachItems.map((item: { title?: string; body?: unknown }) => (
-            <li>
-              {item.title && <h3>{item.title}</h3>}
-              {richHtml(item.body) && <div set:html={richHtml(item.body)} />}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 

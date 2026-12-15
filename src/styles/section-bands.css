@@ -315,6 +315,14 @@ body.site-2026 main .modern-cta.s26-callout h2 {
   line-height: 1.05 !important;
 }
 
+/* At phone width the display tracking pushed a last long word ("trustworthy?")
+   onto its own line. Zero tracking lets balance keep two words on that line. */
+@media (max-width: 760px) {
+  body.site-2026 main .modern-cta.s26-callout h2 {
+    letter-spacing: 0 !important;
+  }
+}
+
 /* A green form cannot follow a green section. That section becomes black. */
 :is(
   .s26-band--mint:has(+ .s26-band > .home2-talk),

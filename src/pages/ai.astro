@@ -298,6 +298,12 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
+  /* Standard under-hero callout padding: 86px at 1440, 52px at 375, the same
+     as the s26-band wrapper on the other callouts. */
+  .ai-callout :global(.statement-band) {
+    padding-block: clamp(3.25rem, 6vw, 5.5rem);
+  }
+
   /* Desktop: the green button sits inline at the right of the body copy, as on
      /capabilities/. Phones keep it stacked under the text. */
   @media (min-width: 1100px) {

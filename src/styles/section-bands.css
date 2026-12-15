@@ -198,7 +198,6 @@ body.site-2026 main .s26-band {
 
 /* Statement bands and closing callouts are compact strips, not full sections. */
 body.site-2026 main .s26-band:is(
-  :has(> .statement-band),
   :has(> .modern-cta),
   :has(> .cta-banner),
   .approach-callout,

@@ -883,4 +883,60 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       row-gap: 24px;
     }
   }
+
+  /* How We Work: the band crops the wheel. On desktop the wheel runs to the
+     band's top and bottom edges, sized so each edge cuts 9% off it where the
+     column is wide enough (the wheel's lettering sits between 11% and 84%
+     of its height), so the copy,
+     not the wheel, sets the band height. Stacked, the band's top edge cuts
+     9% off it. The negative margins match the band padding set on
+     .s26-band in section-bands.css. */
+  .pc-work__media {
+    --hww-band-pad: clamp(3.25rem, 6vw, 5.5rem);
+  }
+
+  @media (min-width: 1025px) {
+    .pc-work__media {
+      container: hww-wheel / size;
+      position: relative;
+      align-self: stretch;
+      justify-self: stretch;
+      width: auto;
+      max-inline-size: none;
+      margin-block: calc(-1 * var(--hww-band-pad));
+      overflow: hidden;
+    }
+
+    .pc-work__media :global(img) {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: min(100cqw, 100cqh / 0.82);
+      height: auto;
+      aspect-ratio: 1;
+      max-inline-size: none;
+      max-block-size: none;
+      translate: 0 -50%;
+    }
+  }
+
+  /* Too narrow for a 9% cut at both edges (about 1025-1200px): fit the wheel
+     to the band edge to edge instead of shaving a sliver off it. */
+  @container hww-wheel (aspect-ratio < 1.2195) {
+    .pc-work__media :global(img) {
+      width: min(100cqw, 100cqh);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .pc-work__media {
+      margin-block-start: calc(-1 * var(--hww-band-pad));
+      overflow: hidden;
+    }
+
+    .pc-work__media :global(img) {
+      margin-block-start: calc(-0.09 * 15rem);
+    }
+  }
+
 </style>

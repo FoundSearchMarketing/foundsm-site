@@ -770,7 +770,7 @@ body.site-2026 main .s26-band:is(
   .am-statement, .aa-statement, .ct-statement, .fpd-statement, .pgov-statement, .sst-statement,
   .att-statement, .aud-statement, .dsc-statement, .rpt-statement, .ci-statement, .ps-statement,
   .pg-statement, .adc-statement, .cro-statement, .lpd-statement, .hc-statement, .he-statement,
-  .life-statement, .bld-statement, .ev-statement, .capability-child__band, .capabilities-callout,
+  .life-statement, .bld-statement, .ev-statement, .tls-statement, .capability-child__band, .capabilities-callout,
   :has(> .statement-band)
 ) {
   padding-block: var(--under-hero-callout-pad) !important;
@@ -783,7 +783,7 @@ body.site-2026 main .s26-band:is(
   .am-statement, .aa-statement, .ct-statement, .fpd-statement, .pgov-statement, .sst-statement,
   .att-statement, .aud-statement, .dsc-statement, .rpt-statement, .ci-statement, .ps-statement,
   .pg-statement, .adc-statement, .cro-statement, .lpd-statement, .hc-statement, .he-statement,
-  .life-statement, .bld-statement, .ev-statement, .capability-child__band, .capabilities-callout,
+  .life-statement, .bld-statement, .ev-statement, .tls-statement, .capability-child__band, .capabilities-callout,
   :has(> .statement-band)
   ) :is([class*="-statement__grid"], .statement-band__inner, .capability-child__band-grid) {
     align-items: center !important;

@@ -169,7 +169,7 @@ const firstPartyBullets = [
 )}
 
 {variant === 'privacy' && (
-  <section class="wp-title-page wp-privacy-page s26-band s26-band--mint" aria-labelledby="privacy-title">
+  <section class="wp-title-page wp-privacy-page s26-band s26-band--white" aria-labelledby="privacy-title">
     <div class="wp-shell">
       <HeroBreadcrumbs />
       <h1 id="privacy-title">Privacy Policy</h1>
@@ -541,8 +541,10 @@ const firstPartyBullets = [
   }
 
   /* OneTrust paints the policy in a small serif face inside a white card, and
-     offsets the section menu. Keep the notice text, and render it in the site
-     body type on the green band with the menu in the content column. */
+     puts its section menu in a left column. Keep the notice text, render it in
+     the site body type on the white page, and set the section menu above the
+     policy as a wrapped list of links so the headings and body start at the
+     site's left edge (45px at 1440, 16px at 375). */
   .wp-privacy-notice :global(.otnotice),
   .wp-privacy-notice :global(.otnotice-content),
   .wp-privacy-notice :global(.otnotice-sections),
@@ -562,26 +564,79 @@ const firstPartyBullets = [
   }
 
   .wp-privacy-notice :global(.otnotice-content) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: start;
+    display: block !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  .wp-privacy-notice :global(.otnotice-menu),
-  .wp-privacy-notice :global(#otnotice-menu),
-  .wp-privacy-notice :global(.otnotice-menu-mobile-container) {
+  /* Section menu: one wrapped row of links above the policy, at every width. */
+  .wp-privacy-notice :global(.otnotice-menu) {
     position: static !important;
     inset: auto !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.625rem;
     width: auto !important;
     max-width: none !important;
+    margin: 0 0 3rem !important;
+    padding: 0 0 2.5rem !important;
+    float: none !important;
+    list-style: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(35, 31, 32, 0.12) !important;
+    box-shadow: none !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-menu li) {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    float: none !important;
-    background: transparent !important;
+    border: 0 !important;
+    list-style: none !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-menu a) {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(35, 31, 32, 0.18);
+    border-radius: 999px;
+    color: #231f20 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 500;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .wp-privacy-notice :global(.otnotice-menu a:hover),
+  .wp-privacy-notice :global(.otnotice-menu a:focus-visible) {
+    border-color: #8dc63f;
+    background: rgba(141, 198, 63, 0.12);
+  }
+
+  @media (max-width: 767px) {
+    .wp-privacy-notice :global(.otnotice-menu) {
+      gap: 0.5rem;
+      margin-block-end: 2.5rem !important;
+      padding-block-end: 2rem !important;
+    }
+
+    .wp-privacy-notice :global(.otnotice-menu a) {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8125rem !important;
+    }
+  }
+
+  /* The menu above covers every width, so OneTrust's own collapsed mobile
+     dropdown would only repeat it. */
+  .wp-privacy-notice :global(.otnotice-menu-mobile),
+  .wp-privacy-notice :global(.otnotice-menu-mobile-container) {
+    display: none !important;
   }
 
   .wp-privacy-notice :global(.otnotice-sections) {
@@ -590,10 +645,20 @@ const firstPartyBullets = [
     width: auto !important;
   }
 
-  @media (max-width: 767px) {
-    .wp-privacy-notice :global(.otnotice-content) {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* OneTrust indents each heading and body 40px for a decorative pictogram.
+     Drop the indent (and the pictogram) so the policy starts at the site edge. */
+  .wp-privacy-notice :global(.otnotice-section-header),
+  .wp-privacy-notice :global(.otnotice-section-content) {
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-icon) {
+    display: none !important;
+  }
+
+  .wp-privacy-notice :global(.otnotice-section) {
+    scroll-margin-top: 6rem;
   }
 
   .wp-dark-hero {

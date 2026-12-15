@@ -145,7 +145,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
   )}
 
   {band?.lead && (
-    <section class={`capability-child__band s26-band s26-band--${toneFor('band')}`} aria-label={band.lead}>
+    <section class={`capability-child__band s26-band s26-band--${toneFor('band') === 'mint' ? 'ink' : toneFor('band')}`} aria-label={band.lead}>
       <div class="home2-shell capability-child__band-grid">
         <p class="capability-child__band-lead">{band.lead}</p>
         <div class="capability-child__band-aside">

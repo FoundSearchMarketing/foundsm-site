@@ -298,6 +298,20 @@ const schema = {
     inline-size: min(84.375rem, 100%);
   }
 
+  /* Desktop: the green button sits inline at the right of the body copy, as on
+     /capabilities/. Phones keep it stacked under the text. */
+  @media (min-width: 1100px) {
+    .ai-callout :global(.statement-band__inner) {
+      align-items: center;
+    }
+
+    .ai-callout :global(.statement-band__aside) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 2rem;
+    }
+  }
+
   /* Balance the heading so "to." never sits alone on its own line. */
   .ai-callout :global(.statement-band__lead) {
     text-wrap: balance;

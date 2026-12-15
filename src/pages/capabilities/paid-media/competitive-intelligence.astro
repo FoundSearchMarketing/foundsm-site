@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import { cardIconSrc } from '../../../lib/cardIconWeight';
 import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -105,6 +106,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {watchTitle && (
       <section class="ci-watch s26-band s26-band--white" aria-labelledby="ci-watch-title">
         <div class="ci-shell">
+          {eyebrowFor('ci-watch-title') && <p class="home2-eyebrow">{eyebrowFor('ci-watch-title')}</p>}
           <h2 id="ci-watch-title">{watchTitle}</h2>
           <ul class="ci-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (

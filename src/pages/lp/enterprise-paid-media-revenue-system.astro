@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
@@ -141,6 +142,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
         <div class="ers-shell">
           <div class="ers-tabs__layout" data-ers-tabs>
             <div class="ers-tabs__nav">
+              {eyebrowFor('ers-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('ers-tabs-title')}</p>}
               <h2 id="ers-tabs-title">{tabsTitle}</h2>
               {tabsSubtitle && <p class="ers-sub">{tie(tabsSubtitle)}</p>}
               <div role="tablist" aria-label={tabsTitle}>
@@ -196,6 +198,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     {answersTitle && (
       <section class="ers-list s26-band s26-band--white" aria-labelledby="ers-answers-title">
         <div class="ers-shell">
+          {eyebrowFor('ers-answers-title') && <p class="home2-eyebrow">{eyebrowFor('ers-answers-title')}</p>}
           <h2 id="ers-answers-title">{answersTitle}</h2>
           {answersSubtitle && <p class="ers-sub">{tie(answersSubtitle)}</p>}
           <ul class="ers-cards ers-cards--three">
@@ -214,6 +217,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-paid-
     {practiceTitle && (
       <section class="ers-list s26-band s26-band--mint" aria-labelledby="ers-practice-title">
         <div class="ers-shell">
+          {eyebrowFor('ers-practice-title') && <p class="home2-eyebrow">{eyebrowFor('ers-practice-title')}</p>}
           <h2 id="ers-practice-title">{practiceTitle}</h2>
           {practiceSubtitle && <p class="ers-sub">{tie(practiceSubtitle)}</p>}
           <ul class="ers-cards ers-cards--four">

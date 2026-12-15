@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -118,6 +119,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {tabsTitle && (
       <section class="ps-tabs s26-band s26-band--white" aria-labelledby="ps-tabs-title">
         <div class="ps-shell">
+          {eyebrowFor('ps-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('ps-tabs-title')}</p>}
           <h2 id="ps-tabs-title">{tabsTitle}</h2>
           {tabsSubtitle && <p class="ps-tabs__sub">{tabsSubtitle}</p>}
           <div class="ps-tabs__layout" data-ps-tabs>
@@ -197,6 +199,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {creativeTitle && (
       <section class="ps-creative s26-band s26-band--white" aria-labelledby="ps-creative-title">
         <div class="ps-shell">
+          {eyebrowFor('ps-creative-title') && <p class="home2-eyebrow">{eyebrowFor('ps-creative-title')}</p>}
           <h2 id="ps-creative-title">{creativeTitle}</h2>
           <ul class="ps-creative__grid">
             {creativeCards.map((card: { title?: string; lead?: string; body?: unknown }) => (

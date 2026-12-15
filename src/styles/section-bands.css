@@ -942,3 +942,20 @@ body.site-2026 main .industry-logos li img {
     gap: 48px;
   }
 }
+
+/* LP tab sections: the eyebrow sits in the tab nav grid, which already gaps
+   14px on phones and becomes display: contents with a fixed panel row from 900px. */
+body.site-2026 main :is(.emr-tabs__nav, .epm-tabs__nav, .ers-tabs__nav, .pmc-tabs__nav) > p.home2-eyebrow {
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 900px) {
+  body.site-2026 main :is(.emr-tabs__nav, .epm-tabs__nav, .ers-tabs__nav, .pmc-tabs__nav) > p.home2-eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 0.875rem !important;
+  }
+
+  body.site-2026 main :is(.emr-tabs__layout, .epm-tabs__layout, .ers-tabs__layout, .pmc-tabs__layout):has(p.home2-eyebrow) :is(.emr-tabs__panels, .epm-tabs__panels, .ers-tabs__panels, .pmc-tabs__panels) {
+    grid-row: 4 !important;
+  }
+}

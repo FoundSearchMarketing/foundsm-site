@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -115,6 +116,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     {libraryTitle && (
       <section class="tls-list s26-band s26-band--white" aria-labelledby="tls-library-title">
         <div class="tls-shell">
+          {eyebrowFor('tls-library-title') && <p class="home2-eyebrow">{eyebrowFor('tls-library-title')}</p>}
           <h2 id="tls-library-title">{libraryTitle}</h2>
           {librarySubtitle && <p class="tls-sub">{librarySubtitle}</p>}
           <ul class="tls-cards tls-cards--library">
@@ -141,6 +143,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     {freeTitle && (
       <section class="tls-list s26-band s26-band--mint" aria-labelledby="tls-free-title">
         <div class="tls-shell">
+          {eyebrowFor('tls-free-title') && <p class="home2-eyebrow">{eyebrowFor('tls-free-title')}</p>}
           <h2 id="tls-free-title">{freeTitle}</h2>
           {freeSubtitle && <p class="tls-sub">{freeSubtitle}</p>}
           <ul class="tls-cards tls-cards--free">

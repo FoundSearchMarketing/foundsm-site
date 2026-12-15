@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
@@ -118,6 +119,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
     {watchTitle && (
       <section class:list={['aa-watch s26-band s26-band--white', { 'aa-watch--three': watch?.columns === 3 }]} aria-labelledby="aa-watch-title">
         <div class="aa-shell">
+          {eyebrowFor('aa-watch-title') && <p class="home2-eyebrow">{eyebrowFor('aa-watch-title')}</p>}
           <h2 id="aa-watch-title">{watchTitle}</h2>
           <ul class="aa-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (
@@ -138,6 +140,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
     {shippedTitle && (
       <section class="aa-watch s26-band s26-band--mint" aria-labelledby="aa-shipped-title">
         <div class="aa-shell">
+          {eyebrowFor('aa-shipped-title') && <p class="home2-eyebrow">{eyebrowFor('aa-shipped-title')}</p>}
           <h2 id="aa-shipped-title">{shippedTitle}</h2>
           <ul class="aa-watch__grid">
             {shippedCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (

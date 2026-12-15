@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
@@ -99,6 +100,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
 
     <section class="hs-problems s26-band s26-band--mint" aria-labelledby="hs-problems-title">
       <div class="hs-shell">
+        {eyebrowFor('hs-problems-title') && <p class="home2-eyebrow">{eyebrowFor('hs-problems-title')}</p>}
         <h2 id="hs-problems-title">
           {problemLines.map((line: string) => <span class="hs-problems__line">{line}</span>)}
         </h2>
@@ -159,6 +161,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
 
     <section class="hs-proof s26-band s26-band--mint" aria-labelledby="hs-proof-title">
       <div class="hs-shell">
+        {eyebrowFor('hs-proof-title') && <p class="home2-eyebrow">{eyebrowFor('hs-proof-title')}</p>}
         <h2 id="hs-proof-title">{proofTitle}</h2>
         <ul class="hs-proof__grid">
           {metrics.map((metric: { prefix?: string; value?: string; suffix?: string; label?: string }) => (

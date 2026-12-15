@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../lib/sectionEyebrows';
 import { tieLastWords } from '../lib/noOrphans';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro'
@@ -109,6 +110,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
 
     <section class="life-values s26-band s26-band--white" aria-labelledby="life-values-title">
       <div class="life-shell">
+        {eyebrowFor('life-values-title') && <p class="home2-eyebrow">{eyebrowFor('life-values-title')}</p>}
         <h2 id="life-values-title">{valuesTitle}</h2>
         {values?.subtitle && <p class="life-sub">{values.subtitle}</p>}
         <ul class="life-values__grid">
@@ -153,6 +155,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
 
     <section class="life-traditions s26-band s26-band--white" aria-labelledby="life-traditions-title">
       <div class="life-shell">
+        {eyebrowFor('life-traditions-title') && <p class="home2-eyebrow">{eyebrowFor('life-traditions-title')}</p>}
         <h2 id="life-traditions-title">{traditionsTitle}</h2>
         {traditions?.subtitle && <p class="life-sub">{traditions.subtitle}</p>}
         <ul class="life-values__grid">
@@ -172,6 +175,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
 
     <section class="life-photos s26-band s26-band--mint" aria-labelledby="life-photos-title">
       <div class="life-shell">
+        {eyebrowFor('life-photos-title') && <p class="home2-eyebrow">{eyebrowFor('life-photos-title')}</p>}
         <h2 id="life-photos-title">{tieLastWords(instagramTitle)}</h2>
         {instagram?.subtitle && <p class="life-sub">{instagram.subtitle}</p>}
         <ul class="life-photos__grid">

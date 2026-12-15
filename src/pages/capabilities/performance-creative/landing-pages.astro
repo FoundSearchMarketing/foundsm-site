@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -104,6 +105,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/perfor
     {watchTitle && (
       <section class="lpd-watch s26-band s26-band--white" aria-labelledby="lpd-watch-title">
         <div class="lpd-shell">
+          {eyebrowFor('lpd-watch-title') && <p class="home2-eyebrow">{eyebrowFor('lpd-watch-title')}</p>}
           <h2 id="lpd-watch-title">{watchTitle}</h2>
           <ul class="lpd-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (

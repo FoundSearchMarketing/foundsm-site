@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
@@ -151,6 +152,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
         <div class="pmc-shell">
           <div class="pmc-tabs__layout" data-pmc-tabs>
             <div class="pmc-tabs__nav">
+              {eyebrowFor('pmc-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('pmc-tabs-title')}</p>}
               <h2 id="pmc-tabs-title">{tabsTitle}</h2>
               {tabsSubtitle && <p class="pmc-sub">{tie(tabsSubtitle)}</p>}
               <div role="tablist" aria-label={tabsTitle}>
@@ -206,6 +208,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     {answersTitle && (
       <section class="pmc-list s26-band s26-band--white" aria-labelledby="pmc-answers-title">
         <div class="pmc-shell">
+          {eyebrowFor('pmc-answers-title') && <p class="home2-eyebrow">{eyebrowFor('pmc-answers-title')}</p>}
           <h2 id="pmc-answers-title">{answersTitle}</h2>
           {answersSubtitle && <p class="pmc-sub">{tie(answersSubtitle)}</p>}
           <ul class:list={['pmc-cards', cardGridClass(answers)]}>
@@ -224,6 +227,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/paid-media-pipel
     {practiceTitle && (
       <section class="pmc-list s26-band s26-band--mint" aria-labelledby="pmc-practice-title">
         <div class="pmc-shell">
+          {eyebrowFor('pmc-practice-title') && <p class="home2-eyebrow">{eyebrowFor('pmc-practice-title')}</p>}
           <h2 id="pmc-practice-title">{practiceTitle}</h2>
           {practiceSubtitle && <p class="pmc-sub">{tie(practiceSubtitle)}</p>}
           <ul class:list={['pmc-cards', cardGridClass(practice)]}>

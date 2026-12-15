@@ -8,7 +8,6 @@ export const CAPABILITY_CHILD_PATHS = ['capabilities/paid-media/paid-search'] as
 
 export const SEE_WHAT_WE_RUN = 'See what we run';
 export const RELATED_HEADING = 'Related capabilities';
-export const PRACTICE_OVERVIEW = 'Practice overview';
 export const EXPLORE_LABEL = 'Explore';
 export const TALK_EYEBROW = 'Talk with us';
 export const RUN_ANCHOR = 'what-we-run';
@@ -22,6 +21,8 @@ export type CapabilityPractice = {
   label: string;
   href: string;
   description: string;
+  /** Card art for the practice card in the related band. Site art only, no staff photos. */
+  image?: string;
   children: CapabilityLink[];
 };
 
@@ -30,6 +31,7 @@ export const capabilityPractices: CapabilityPractice[] = [
     label: 'Paid Media',
     href: '/capabilities/paid-media/',
     description: 'Search, social, display, and programmatic engineered as one system.',
+    image: '/images/pages/paid-media/tab-art-platform.webp',
     children: [
       { label: 'Paid Search', href: '/capabilities/paid-media/paid-search/' },
       { label: 'Paid Social', href: '/capabilities/paid-media/paid-social/' },
@@ -115,10 +117,10 @@ export type CapabilitySiblingCard = {
 
 export type CapabilityParentCard = {
   kind: 'parent';
-  kicker: string;
   label: string;
   href: string;
   description: string;
+  image?: string;
   linkLabel: string;
 };
 
@@ -170,10 +172,10 @@ function siblingCard(link: CapabilityLink): CapabilitySiblingCard {
 function parentCard(practice: CapabilityPractice): CapabilityParentCard {
   return {
     kind: 'parent',
-    kicker: PRACTICE_OVERVIEW,
     label: practice.label,
     href: practice.href,
     description: practice.description,
+    image: practice.image,
     linkLabel: `All of ${practice.label}`,
   };
 }

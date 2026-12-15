@@ -13,6 +13,7 @@ interface Props {
 const { page } = Astro.props;
 
 const heroImage = imageProps(page.hero, 'eager');
+const splitImage = imageProps(page.split);
 const analyticsImage = imageProps(page.secondarySplit);
 const primaryCards = cardsFor(page.primaryCards?.cards);
 const analyticsCards = cardsFor(page.secondaryCards?.cards);
@@ -66,6 +67,18 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   <section class="di-work s26-band s26-band--mint" aria-labelledby="di-work-heading">
     <div class="di-work__inner">
+      {splitImage && (
+        <div class="di-work__media">
+          <MediaAsset
+            src="/images/pages/capabilities/performance-media-ecosystem.webp"
+            alt={splitImage.alt || page.split?.heading || 'Data intelligence workflow image'}
+            width="500"
+            height="500"
+            loading="lazy"
+          />
+        </div>
+      )}
+
       <div class="di-work__copy">
         <p class="di-eyebrow">Data Intelligence</p>
         <h2 id="di-work-heading">{page.split?.heading}</h2>
@@ -252,13 +265,34 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   .di-work__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
     align-items: start;
     gap: clamp(2rem, 4vw, 3rem);
     width: var(--s26-shell);
     min-height: 0;
     margin-inline: auto;
     padding-inline: 0;
+  }
+
+  .di-work__media {
+    display: grid;
+    justify-self: start;
+    place-items: start;
+    align-self: start;
+    width: max-content;
+    max-inline-size: 100%;
+    --media-asset-fit: contain;
+    --media-asset-inline-size: auto;
+  }
+
+  .di-work__media :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-block-size: 31.25rem;
+    max-inline-size: min(31.25rem, 100%);
+    object-fit: contain;
+    object-position: left center;
   }
 
   /* Matches Paid Media's How We Work: eyebrow, heading and copy stack as
@@ -576,6 +610,12 @@ const stripDuplicateTitle = (title: string, body: string) => {
       padding-inline: 0;
     }
 
+    .di-work__media {
+      padding: 0;
+      --media-asset-inline-size: 100%;
+    }
+
+
     .di-work h2,
     .di-analytics h2 {
       font-size: 2.375rem;
@@ -661,6 +701,10 @@ const stripDuplicateTitle = (title: string, body: string) => {
       gap: 2rem;
     }
 
+    .di-work__media :global(img) {
+      max-block-size: 15rem;
+      max-inline-size: 15rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -680,32 +724,64 @@ const stripDuplicateTitle = (title: string, body: string) => {
     }
   }
 
-  /* How We Work without the ecosystem wheel, which predates Data Activation
-     (Megan, 2026-12-15). Like the Higher Education header: eyebrow and heading
-     on the left, the copy on the right (696/606, 48px gap), its top level with
-     the heading. Tablets and phones stack them. */
+  /* How We Work: the band crops the wheel. On desktop the wheel runs to the
+     band's top and bottom edges, sized so each edge cuts 9% off it where the
+     column is wide enough (the wheel's lettering sits between 11% and 84%
+     of its height), so the copy,
+     not the wheel, sets the band height. Stacked, the band's top edge cuts
+     9% off it. The negative margins match the band padding set on
+     .s26-band in section-bands.css. */
+  .di-work__media {
+    --hww-band-pad: clamp(3.25rem, 6vw, 5.5rem);
+  }
+
   @media (min-width: 1025px) {
-    .di-work__copy {
-      display: grid;
-      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
-      column-gap: 48px;
-      align-items: start;
+    .di-work__media {
+      container: hww-wheel / size;
+      position: relative;
+      align-self: stretch;
+      justify-self: stretch;
+      width: auto;
+      max-inline-size: none;
+      margin-block: calc(-1 * var(--hww-band-pad));
+      overflow: hidden;
     }
 
-    .di-work__copy > .di-eyebrow {
-      grid-column: 1;
-      grid-row: 1;
+    .di-work__media :global(img) {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: min(100cqw, 100cqh / 0.82);
+      height: auto;
+      aspect-ratio: 1;
+      max-inline-size: none;
+      max-block-size: none;
+      translate: 0 -50%;
+    }
+  }
+
+  /* Too narrow for a 9% cut at both edges (about 1025-1200px): fit the wheel
+     to the band edge to edge instead of shaving a sliver off it. */
+  @container hww-wheel (aspect-ratio < 1.2195) {
+    .di-work__media :global(img) {
+      width: min(100cqw, 100cqh);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .di-work__media {
+      margin-block-start: calc(-1 * var(--hww-band-pad));
+      overflow: hidden;
     }
 
-    .di-work h2 {
-      grid-column: 1;
-      grid-row: 2;
-      margin-block-end: 0;
+    .di-work__media :global(img) {
+      margin-block-start: calc(-0.09 * 31.25rem);
     }
+  }
 
-    .di-work__body {
-      grid-column: 2;
-      grid-row: 2;
+  @media (max-width: 640px) {
+    .di-work__media :global(img) {
+      margin-block-start: calc(-0.09 * 15rem);
     }
   }
 </style>

@@ -18,6 +18,13 @@ const talk = mergeHomeV2Content(mergeHomePageData(homeDoc)).talk;
 const title = page.seoTitle || defaultCapabilityDetailPages.performanceCreative.seoTitle;
 const description = page.seoDescription || defaultCapabilityDetailPages.performanceCreative.seoDescription;
 const canonical = page.canonicalUrl || defaultCapabilityDetailPages.performanceCreative.canonicalUrl;
+const ecosystemImage = {
+  src: '/images/pages/capabilities/performance-media-ecosystem.webp',
+  alt: 'Performance creative ecosystem diagram',
+  width: 500,
+  height: 500,
+  loading: 'lazy' as const,
+};
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -47,6 +54,7 @@ const proofCards = cardsFor(page.primaryCards?.cards);
       title: page.split?.heading || '',
       body: richText(page.split?.body),
       bodyHtml: richHtml(page.split?.body),
+      image: ecosystemImage,
     }}
     tabs={creativeTabs}
     secondary={{

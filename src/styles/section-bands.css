@@ -940,6 +940,8 @@ body.site-2026 main .industry-logos li img {
   .s26-text-media {
     grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
     gap: 48px;
+  }
+}
 
 /* LP tab sections: the eyebrow sits in the tab nav grid, which already gaps
    14px on phones and becomes display: contents with a fixed panel row from 900px. */

@@ -170,19 +170,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {placementTitle && (
       <section class="ps-place s26-band s26-band--ink" aria-labelledby="ps-place-title">
         <div class="ps-shell">
-          <div class="ps-place__head">
-            {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
-            <h2 id="ps-place-title">{placementTitle}</h2>
+          <div class="s26-text-media">
+            <div class="s26-text-media__main">
+              <div class="ps-place__head">
+                {placementEyebrow && <p class="home2-eyebrow">{placementEyebrow}</p>}
+                <h2 id="ps-place-title">{placementTitle}</h2>
+              </div>
+              {placementBody && <div class="ps-copy ps-place__intro" set:html={placementBody} />}
+              <ul class="ps-place__list">
+                {placementItems.map((item: { title?: string; body?: unknown }) => (
+                  <li>
+                    {item.title && <h3>{item.title}</h3>}
+                    {richHtml(item.body) && <div class="ps-copy" set:html={richHtml(item.body)} />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure class="s26-text-media__media">
+              <img src="/images/pages/section-media/paid-social-phone.webp" alt="Hands holding a smartphone with social media icons in front of a laptop" width="606" height="341" loading="lazy" decoding="async" />
+            </figure>
           </div>
-          {placementBody && <div class="ps-copy ps-place__intro" set:html={placementBody} />}
-          <ul class="ps-place__list">
-            {placementItems.map((item: { title?: string; body?: unknown }) => (
-              <li>
-                {item.title && <h3>{item.title}</h3>}
-                {richHtml(item.body) && <div class="ps-copy" set:html={richHtml(item.body)} />}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )}

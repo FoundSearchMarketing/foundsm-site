@@ -128,19 +128,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {researchTitle && (
       <section class="sst-research s26-band s26-band--mint" aria-labelledby="sst-research-title">
         <div class="sst-shell">
-          <div class="sst-research__head">
-            {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-            <h2 id="sst-research-title">{researchTitle}</h2>
+          <div class="s26-text-media">
+            <div class="s26-text-media__main">
+              <div class="sst-research__head">
+                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+                <h2 id="sst-research-title">{researchTitle}</h2>
+              </div>
+              {researchBody && <div class="sst-copy sst-research__intro" set:html={researchBody} />}
+              <ul class="sst-research__list">
+                {researchItems.map((item: { title?: string; body?: unknown }) => (
+                  <li>
+                    {item.title && <h3>{tieLastWords(item.title, 32)}</h3>}
+                    {richHtml(item.body) && <div class="sst-copy" set:html={richHtml(item.body)} />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure class="s26-text-media__media">
+              <img src="/images/pages/section-media/server-side-tracking-code.webp" alt="Lines of code on a computer screen" width="606" height="341" loading="lazy" decoding="async" />
+            </figure>
           </div>
-          {researchBody && <div class="sst-copy sst-research__intro" set:html={researchBody} />}
-          <ul class="sst-research__list">
-            {researchItems.map((item: { title?: string; body?: unknown }) => (
-              <li>
-                {item.title && <h3>{tieLastWords(item.title, 32)}</h3>}
-                {richHtml(item.body) && <div class="sst-copy" set:html={richHtml(item.body)} />}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )}

@@ -133,19 +133,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {controlsTitle && (
       <section class="pg-controls s26-band s26-band--ink" aria-labelledby="pg-controls-title">
         <div class="pg-shell">
-          <div class="pg-controls__head">
-            {controlsEyebrow && <p class="home2-eyebrow">{controlsEyebrow}</p>}
-            <h2 id="pg-controls-title">{controlsTitle}</h2>
+          <div class="s26-text-media">
+            <div class="s26-text-media__main">
+              <div class="pg-controls__head">
+                {controlsEyebrow && <p class="home2-eyebrow">{controlsEyebrow}</p>}
+                <h2 id="pg-controls-title">{controlsTitle}</h2>
+              </div>
+              {controlsBody && <div class="pg-copy pg-controls__intro" set:html={controlsBody} />}
+              <ul class="pg-controls__list">
+                {controlsItems.map((item: { title?: string; body?: unknown }) => (
+                  <li>
+                    {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
+                    {richHtml(item.body) && <div class="pg-copy" set:html={richHtml(item.body)} />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure class="s26-text-media__media">
+              <img src="/images/pages/section-media/programmatic-devices.webp" alt="Illustration of a desktop, laptop, tablet and phone showing charts" width="606" height="341" loading="lazy" decoding="async" />
+            </figure>
           </div>
-          {controlsBody && <div class="pg-copy pg-controls__intro" set:html={controlsBody} />}
-          <ul class="pg-controls__list">
-            {controlsItems.map((item: { title?: string; body?: unknown }) => (
-              <li>
-                {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
-                {richHtml(item.body) && <div class="pg-copy" set:html={richHtml(item.body)} />}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )}

@@ -129,19 +129,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {researchTitle && (
       <section class="att-research s26-band s26-band--mint" aria-labelledby="att-research-title">
         <div class="att-shell">
-          <div class="att-research__head">
-            {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-            <h2 id="att-research-title">{researchTitle}</h2>
+          <div class="s26-text-media">
+            <div class="s26-text-media__main">
+              <div class="att-research__head">
+                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+                <h2 id="att-research-title">{researchTitle}</h2>
+              </div>
+              {researchBody && <div class="att-copy att-research__intro" set:html={researchBody} />}
+              <ul class="att-research__list">
+                {researchItems.map((item: { title?: string; body?: unknown }) => (
+                  <li>
+                    {item.title && <h3>{item.title}</h3>}
+                    {richHtml(item.body) && <div class="att-copy" set:html={richHtml(item.body)} />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure class="s26-text-media__media">
+              <img src="/images/pages/section-media/attribution-revenue-chart.webp" alt="Line chart comparing revenue and leads over time" width="606" height="341" loading="lazy" decoding="async" />
+            </figure>
           </div>
-          {researchBody && <div class="att-copy att-research__intro" set:html={researchBody} />}
-          <ul class="att-research__list">
-            {researchItems.map((item: { title?: string; body?: unknown }) => (
-              <li>
-                {item.title && <h3>{item.title}</h3>}
-                {richHtml(item.body) && <div class="att-copy" set:html={richHtml(item.body)} />}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )}

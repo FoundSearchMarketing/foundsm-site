@@ -53,6 +53,14 @@ const closingCta = closing?.cta?.label && closing?.cta?.href ? closing.cta : nul
 
 const talk = homeV2Content.talk;
 
+// Decorative art beside the How we work intro (Sanity accordionBlock has no image field).
+const researchArt = 'https://cdn.sanity.io/images/vzneqxsx/staging/e5c404d7af091ee59d99c3e2e577ce1b2fc5591c-1200x675.webp?w=1212&auto=format';
+// Keep the step title text as is ("1. Audit the signal"); only the leading number is styled.
+const stepSplit = (value: string) => {
+  const match = value.match(/^(\d+\.)\s+([\s\S]+)$/);
+  return match ? { n: match[1], rest: match[2] } : null;
+};
+
 const title = page?.seoTitle || 'AI & Automation | Found Search Marketing';
 const description = page?.seoDescription || 'Found builds AI systems on data we engineered first. Agents that monitor accounts, models that score content, and workflows that turn days of analysis into minutes.';
 const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-automation/';
@@ -108,15 +116,15 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
     )}
 
     {watchTitle && (
-      <section class="aa-watch s26-band s26-band--white" aria-labelledby="aa-watch-title">
+      <section class:list={['aa-watch s26-band s26-band--white', { 'aa-watch--three': watch?.columns === 3 }]} aria-labelledby="aa-watch-title">
         <div class="aa-shell">
           <h2 id="aa-watch-title">{watchTitle}</h2>
           <ul class="aa-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (
               <li>
                 <div class="aa-watch__head">
-                  {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
-                  {card.title && <h3>{tieLastWords(card.title)}</h3>}
+                  {typeof card.icon === 'string' && card.icon && <span class="aa-chip"><img src={card.icon} alt={card.imageAlt || ""} width="48" height="48" /></span>}
+                  {card.title && <h3>{typeof card.icon === 'string' && card.icon ? card.title : tieLastWords(card.title)}</h3>}
                 </div>
                 {card.lead && <p class="aa-lead">{card.lead}</p>}
                 {richHtml(card.body) && <div class="aa-copy" set:html={richHtml(card.body)} />}
@@ -135,8 +143,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
             {shippedCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (
               <li>
                 <div class="aa-watch__head">
-                  {typeof card.icon === 'string' && card.icon && <img src={card.icon} alt={card.imageAlt || ''} width="48" height="48" />}
-                  {card.title && <h3>{tieLastWords(card.title)}</h3>}
+                  {typeof card.icon === 'string' && card.icon && <span class="aa-chip"><img src={card.icon} alt={card.imageAlt || ""} width="48" height="48" /></span>}
+                  {card.title && <h3>{typeof card.icon === 'string' && card.icon ? card.title : tieLastWords(card.title)}</h3>}
                 </div>
                 {card.lead && <p class="aa-lead">{card.lead}</p>}
                 {richHtml(card.body) && <div class="aa-copy" set:html={richHtml(card.body)} />}
@@ -150,18 +158,26 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
     {researchTitle && (
       <section class="aa-research s26-band s26-band--white" aria-labelledby="aa-research-title">
         <div class="aa-shell">
-          <div class="aa-research__head">
-            {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-            <h2 id="aa-research-title">{researchTitle}</h2>
+          <div class="aa-research__top">
+            <div class="aa-research__copy">
+              <div class="aa-research__head">
+                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+                <h2 id="aa-research-title">{researchTitle}</h2>
+              </div>
+              {researchBody && <div class="aa-copy aa-research__intro" set:html={researchBody} />}
+            </div>
+            <div class="aa-research__media"><img src={researchArt} alt="" width="1200" height="675" loading="lazy" decoding="async" /></div>
           </div>
-          {researchBody && <div class="aa-copy aa-research__intro" set:html={researchBody} />}
           <ul class="aa-research__list">
-            {researchItems.map((item: { title?: string; body?: unknown }) => (
-              <li>
-                {item.title && <h3>{item.title}</h3>}
-                {richHtml(item.body) && <div class="aa-copy" set:html={richHtml(item.body)} />}
-              </li>
-            ))}
+            {researchItems.map((item: { title?: string; body?: unknown }) => {
+              const parts = item.title ? stepSplit(item.title) : null;
+              return (
+                <li>
+                  {item.title && (parts ? <h3><span class="aa-step__n">{parts.n}</span> {parts.rest}</h3> : <h3>{item.title}</h3>)}
+                  {richHtml(item.body) && <div class="aa-copy" set:html={richHtml(item.body)} />}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -226,20 +242,32 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
   .aa-watch__head img { width: 2.5rem; height: 2.5rem; flex: none; object-fit: contain; }
   .aa-lead { font-weight: 700; }
   .aa-research__head { margin-bottom: 1.25rem; }
+  .aa-research__top { display: grid; gap: 1.5rem; align-items: start; margin-bottom: 2.5rem; }
+  .aa-research__copy { display: grid; min-width: 0; }
+  .aa-research__intro { max-width: 46rem; }
+  .aa-research__media { aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; background: #fff; }
+  .aa-research__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .aa-research__list { gap: 2.5rem; }
+  .aa-research__list li { display: grid; align-content: start; gap: 0.75rem; min-width: 0; padding-top: 1.375rem; border-top: 1px solid #231f20; }
+  /* Same numbered-stage treatment as the homepage loop. */
+  .aa-step__n { display: block; margin-bottom: 0.75rem; color: #8dc63f; font-family: var(--font-heading); font-weight: 900; font-stretch: 82%; font-variation-settings: 'wdth' 82; font-size: 3rem; line-height: 1; }
+  /* Card icon standard: white icon on a brand-green chip, inline with the heading. */
+  .aa-chip { display: inline-grid; flex: none; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 0.7rem; background: #8dc63f; }
+  .aa-watch__head .aa-chip img { inline-size: 2rem; block-size: 2rem; object-fit: contain; filter: brightness(0) invert(1); }
   .aa-research__head :global(.home2-eyebrow) { margin-bottom: 0 !important; }
-  .aa-research__intro { max-width: 46rem; margin-bottom: 1.75rem; }
-  .aa-research__list li {
-    display: grid;
-    gap: 0.5rem;
-    min-width: 0;
-    padding-left: 1rem;
-    border-left: 0.375rem solid #8dc63f;
-  }
   .aa-close__copy { max-width: 46rem; }
   :global(.aa-page .home2-talk .home2-eyebrow:empty) { display: none; }
 
+  @media (min-width: 600px) {
+    .aa-research__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   @media (min-width: 700px) {
     .aa-watch__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .aa-research__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   @media (min-width: 900px) {
@@ -250,6 +278,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
       gap: 48px;
     }
     .aa-hero__media { aspect-ratio: 606 / 341; }
+    .aa-watch--three .aa-watch__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .aa-research__top { grid-template-columns: minmax(0, 696fr) minmax(0, 606fr); gap: 48px; }
+    .aa-research__media { aspect-ratio: 606 / 341; }
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }

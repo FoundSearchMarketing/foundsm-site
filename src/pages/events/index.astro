@@ -43,13 +43,13 @@ const groupedEvents = groupEventsByDate(
 );
 const upcomingCards = groupedEvents.upcoming;
 const pastCards = groupedEvents.past;
-/* Band order: white hero, black statement, white Coming up (always shown; it
-   holds the mailing list line when no event is still ahead), green past,
-   white learning, black closing callout. */
+/* Band order: white hero, black statement, green Coming up (always shown; it
+   holds the mailing list line when no event is still ahead), white past,
+   green learning, black closing callout. */
 const showUpcoming = Boolean(upcomingTitle);
 const hasUpcoming = upcomingCards.length > 0;
-const pastBand = showUpcoming ? 's26-band--mint' : 's26-band--white';
-const learningBand = showUpcoming ? 's26-band--white' : 's26-band--mint';
+const pastBand = 's26-band--white';
+const learningBand = 's26-band--mint';
 
 const learningTitle = learning?.title || '';
 const learningSubtitle = learning?.subtitle || '';
@@ -112,7 +112,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     )}
 
     {showUpcoming && (
-      <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-upcoming-title">
+      <section class="ev-list s26-band s26-band--mint" aria-labelledby="ev-upcoming-title">
         <div class="ev-shell">
           <h2 id="ev-upcoming-title">{upcomingTitle}</h2>
           {upcomingSubtitle && <p class="ev-sub">{upcomingSubtitle}</p>}

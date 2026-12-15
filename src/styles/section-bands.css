@@ -741,6 +741,29 @@ body.site-2026 main .approach-partnerships__panel-copy p {
   margin-top: 1.25rem !important;
 }
 
+/* Under-hero callout padding: one standard, 48px top and bottom at 1440 and 32px
+   at 375. Every under-hero callout band uses it. The 4 pipeline LP bands keep their
+   compact 24px strip. */
+:root {
+  --under-hero-callout-pad: 3rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --under-hero-callout-pad: 2rem;
+  }
+}
+
+body.site-2026 main .s26-band:is(
+  .am-statement, .aa-statement, .ct-statement, .fpd-statement, .pgov-statement, .sst-statement,
+  .att-statement, .aud-statement, .dsc-statement, .rpt-statement, .ci-statement, .ps-statement,
+  .pg-statement, .adc-statement, .cro-statement, .lpd-statement, .hc-statement, .he-statement,
+  .life-statement, .bld-statement, .ev-statement, .capability-child__band, .capabilities-callout,
+  :has(> .statement-band)
+) {
+  padding-block: var(--under-hero-callout-pad) !important;
+}
+
 /* A hyphenated compound is never split across lines at its hyphen. */
 .keep-hyphen {
   white-space: nowrap;

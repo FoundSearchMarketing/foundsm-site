@@ -5,6 +5,7 @@ import CtaPanel from '../../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
+import { keepHyphenatedHtml } from '../../../lib/noOrphans';
 import { homeV2Content } from '../../../lib/homeV2Content';
 import '../../../styles/homepage-v2.css';
 import '../../../styles/progress-card.css';
@@ -34,7 +35,7 @@ const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
 const statementLead = statement?.lead || '';
 const statementLines = linesOf(statementLead);
-const statementBody = richHtml(statement?.body);
+const statementBody = keepHyphenatedHtml(richHtml(statement?.body));
 
 const tabsTitle = tabsBlock?.title || '';
 const tabsSubtitle = tabsBlock?.subtitle || '';

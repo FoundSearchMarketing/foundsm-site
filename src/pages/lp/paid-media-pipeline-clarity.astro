@@ -5,6 +5,7 @@ import MediaAsset from '../../components/MediaAsset.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
 import HomeTalk from '../../components/home/HomeTalk.astro';
 import { richHtml as renderRich, richText } from '../../lib/fixedPageRender';
+import { keepHyphenatedHtml } from '../../lib/noOrphans';
 import { tieLastWords, tieLastWordsHtml } from '../../lib/noOrphans';
 import { homeV2Content } from '../../lib/homeV2Content';
 import draft from '../../../docs/ai-page-builder/foundsm-paid-media-pipeline-clarity.landing-page-draft.json';
@@ -36,7 +37,7 @@ const heroIntro = richHtml(hero?.intro);
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
 const statementLead = statement?.lead || '';
-const statementBody = richHtml(statement?.body);
+const statementBody = keepHyphenatedHtml(richHtml(statement?.body));
 
 const splitTitle = split?.title || '';
 const splitEyebrow = split?.eyebrow || '';

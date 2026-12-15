@@ -131,24 +131,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/life-at-found/';
     <section class="life-day s26-band s26-band--ink" aria-labelledby="life-day-title">
       <div class="life-shell">
         <div class="s26-text-media">
-          <div class="s26-text-media__main">
-            <div class="life-day__head">
-              {dayEyebrow && <p class="home2-eyebrow">{dayEyebrow}</p>}
-              <h2 id="life-day-title">{dayTitle}</h2>
-            </div>
-            {dayBody && <div class="life-copy life-day__intro" set:html={dayBody} />}
-            <ul class="life-day__list">
-              {dayItems.map((item: { title?: string; body?: unknown }) => (
-                <li>
-                  {item.title && <h3>{item.title}</h3>}
-                  {richHtml(item.body) && <div class="life-copy" set:html={richHtml(item.body)} />}
-                </li>
-              ))}
-            </ul>
-          </div>
           <figure class="s26-text-media__media">
             <img src="/images/pages/section-media/life-at-found-office-sign.webp" alt="Found event sign on an easel in the office hallway" width="606" height="341" loading="lazy" decoding="async" />
           </figure>
+          <div class="life-day__head">
+            {dayEyebrow && <p class="home2-eyebrow">{dayEyebrow}</p>}
+            <h2 id="life-day-title">{dayTitle}</h2>
+          </div>
+          {dayBody && <div class="life-copy life-day__intro" set:html={dayBody} />}
+          <ul class="life-day__list">
+            {dayItems.map((item: { title?: string; body?: unknown }) => (
+              <li>
+                {item.title && <h3>{item.title}</h3>}
+                {richHtml(item.body) && <div class="life-copy" set:html={richHtml(item.body)} />}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

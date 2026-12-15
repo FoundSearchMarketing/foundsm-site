@@ -137,24 +137,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     <section class="hs-approach s26-band s26-band--ink" aria-labelledby="hs-approach-title">
       <div class="hs-shell">
         <div class="s26-text-media">
-          <div class="s26-text-media__main">
-            <div class="hs-approach__head">
-              {approachEyebrow && <p class="home2-eyebrow">{approachEyebrow}</p>}
-              <h2 id="hs-approach-title">{approachTitle}</h2>
-            </div>
-            {approachBody && <div class="hs-approach__intro" set:html={approachBody} />}
-            <ul class="hs-approach__list">
-              {approachItems.map((item: { title?: string; body?: unknown }) => (
-                <li>
-                  {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
-                  {richHtml(item.body) && <div set:html={richHtml(item.body)} />}
-                </li>
-              ))}
-            </ul>
-          </div>
           <figure class="s26-text-media__media">
             <img src="/images/pages/section-media/home-services-local-map.webp" alt="Hand touching a smartphone on a map with red location pins" width="606" height="341" loading="lazy" decoding="async" />
           </figure>
+          <div class="hs-approach__head">
+            {approachEyebrow && <p class="home2-eyebrow">{approachEyebrow}</p>}
+            <h2 id="hs-approach-title">{approachTitle}</h2>
+          </div>
+          {approachBody && <div class="hs-approach__intro" set:html={approachBody} />}
+          <ul class="hs-approach__list">
+            {approachItems.map((item: { title?: string; body?: unknown }) => (
+              <li>
+                {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
+                {richHtml(item.body) && <div set:html={richHtml(item.body)} />}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

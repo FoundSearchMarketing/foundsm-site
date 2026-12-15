@@ -136,24 +136,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
       <section class="pg-controls s26-band s26-band--ink" aria-labelledby="pg-controls-title">
         <div class="pg-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="pg-controls__head">
-                {controlsEyebrow && <p class="home2-eyebrow">{controlsEyebrow}</p>}
-                <h2 id="pg-controls-title">{controlsTitle}</h2>
-              </div>
-              {controlsBody && <div class="pg-copy pg-controls__intro" set:html={controlsBody} />}
-              <ul class="pg-controls__list">
-                {controlsItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
-                    {richHtml(item.body) && <div class="pg-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <figure class="s26-text-media__media">
-              <img src="/images/pages/section-media/programmatic-devices.webp" alt="Illustration of a desktop, laptop, tablet and phone showing charts" width="606" height="341" loading="lazy" decoding="async" />
+              <img src="/images/pages/section-media/programmatic-laptop.webp" alt="Hands typing on a laptop keyboard" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="pg-controls__head">
+              {controlsEyebrow && <p class="home2-eyebrow">{controlsEyebrow}</p>}
+              <h2 id="pg-controls-title">{controlsTitle}</h2>
+            </div>
+            {controlsBody && <div class="pg-copy pg-controls__intro" set:html={controlsBody} />}
+            <ul class="pg-controls__list">
+              {controlsItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{tieLastWords(item.title, 30)}</h3>}
+                  {richHtml(item.body) && <div class="pg-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -161,20 +159,18 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
 
     {partnerTitle && (
       <section class="pg-partners s26-band s26-band--mint" aria-labelledby="pg-partners-title">
-        <div class="pg-shell pg-partners__grid">
-          <div>
-            <div class="pg-partners__head">
-              {partnerEyebrow && <p class="home2-eyebrow">{partnerEyebrow}</p>}
-              <h2 id="pg-partners-title">{partnerTitle}</h2>
-            </div>
-            {partnerBody && <div class="pg-copy" set:html={partnerBody} />}
-          </div>
+        <div class="pg-shell s26-text-media">
           {partnerImage && (
-            <div class="pg-partners__badge">
+            <div class="pg-partners__badge s26-text-media__media s26-text-media__media--frame">
               {/* Same GMP Certified and Google Partner badge art, reframed so the badges fill the media. */}
               <img src="/images/pages/capabilities/partner-gmp-google.png" alt={partnerAlt} width="600" height="426" loading="lazy" decoding="async" />
             </div>
           )}
+          <div class="pg-partners__head">
+            {partnerEyebrow && <p class="home2-eyebrow">{partnerEyebrow}</p>}
+            <h2 id="pg-partners-title">{partnerTitle}</h2>
+          </div>
+          {partnerBody && <div class="pg-copy" set:html={partnerBody} />}
         </div>
       </section>
     )}

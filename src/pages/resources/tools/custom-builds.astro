@@ -121,24 +121,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/cus
       <section class="bld-steps s26-band s26-band--mint" aria-labelledby="bld-steps-title">
         <div class="bld-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="bld-steps__head">
-                {stepsEyebrow && <p class="home2-eyebrow">{stepsEyebrow}</p>}
-                <h2 id="bld-steps-title">{stepsTitle}</h2>
-              </div>
-              {stepsBody && <div class="bld-copy bld-steps__intro" set:html={stepsBody} />}
-              <ol class="bld-steps__list">
-                {stepItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{tieLastWords(item.title, 24)}</h3>}
-                    {richHtml(item.body) && <div class="bld-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ol>
-            </div>
             <figure class="s26-text-media__media">
               <img src="/images/pages/section-media/custom-builds-laptop.webp" alt="Laptop displaying a FoundSM custom reporting tool" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="bld-steps__head">
+              {stepsEyebrow && <p class="home2-eyebrow">{stepsEyebrow}</p>}
+              <h2 id="bld-steps-title">{stepsTitle}</h2>
+            </div>
+            {stepsBody && <div class="bld-copy bld-steps__intro" set:html={stepsBody} />}
+            <ol class="bld-steps__list">
+              {stepItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{tieLastWords(item.title, 24)}</h3>}
+                  {richHtml(item.body) && <div class="bld-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

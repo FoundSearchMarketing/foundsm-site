@@ -126,24 +126,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
       <section class="am-research s26-band s26-band--mint" aria-labelledby="am-research-title">
         <div class="am-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="am-research__head">
-                {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
-                <h2 id="am-research-title">{researchTitle}</h2>
-              </div>
-              {researchBody && <div class="am-copy am-research__intro" set:html={researchBody} />}
-              <ul class="am-research__list">
-                {researchItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{item.title}</h3>}
-                    {richHtml(item.body) && <div class="am-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <figure class="s26-text-media__media">
-              <img src="/images/pages/section-media/ad-account-migration-laptop.webp" alt="Laptop screen showing a loading progress bar" width="606" height="341" loading="lazy" decoding="async" />
+              <img src="/images/pages/section-media/ad-account-migration-dashboards.webp" alt="Person at a desk with dashboards on a monitor, laptop and tablet, overlooking a city" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="am-research__head">
+              {researchEyebrow && <p class="home2-eyebrow">{researchEyebrow}</p>}
+              <h2 id="am-research-title">{researchTitle}</h2>
+            </div>
+            {researchBody && <div class="am-copy am-research__intro" set:html={researchBody} />}
+            <ul class="am-research__list">
+              {researchItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div class="am-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

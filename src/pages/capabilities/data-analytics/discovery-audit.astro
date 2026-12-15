@@ -117,24 +117,22 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
       <section class="dsc-steps s26-band s26-band--mint" aria-labelledby="dsc-steps-title">
         <div class="dsc-shell">
           <div class="s26-text-media">
-            <div class="s26-text-media__main">
-              <div class="dsc-steps__head">
-                {stepsEyebrow && <p class="home2-eyebrow">{stepsEyebrow}</p>}
-                <h2 id="dsc-steps-title">{stepsTitle}</h2>
-              </div>
-              {stepsBody && <div class="dsc-copy dsc-steps__intro" set:html={stepsBody} />}
-              <ol class="dsc-steps__list">
-                {stepItems.map((item: { title?: string; body?: unknown }) => (
-                  <li>
-                    {item.title && <h3>{item.title}</h3>}
-                    {richHtml(item.body) && <div class="dsc-copy" set:html={richHtml(item.body)} />}
-                  </li>
-                ))}
-              </ol>
-            </div>
             <figure class="s26-text-media__media">
               <img src="/images/pages/section-media/discovery-audit-analytics-desk.webp" alt="Desktop monitor showing an analytics dashboard on an office desk" width="606" height="341" loading="lazy" decoding="async" />
             </figure>
+            <div class="dsc-steps__head">
+              {stepsEyebrow && <p class="home2-eyebrow">{stepsEyebrow}</p>}
+              <h2 id="dsc-steps-title">{stepsTitle}</h2>
+            </div>
+            {stepsBody && <div class="dsc-copy dsc-steps__intro" set:html={stepsBody} />}
+            <ol class="dsc-steps__list">
+              {stepItems.map((item: { title?: string; body?: unknown }) => (
+                <li>
+                  {item.title && <h3>{item.title}</h3>}
+                  {richHtml(item.body) && <div class="dsc-copy" set:html={richHtml(item.body)} />}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

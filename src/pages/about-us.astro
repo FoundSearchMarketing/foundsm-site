@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
-import HomeTalk from '../components/home/HomeTalk.astro';
 import { aboutPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultAboutPageData, mergeAboutPageData } from '../lib/fixedPageData';
 import { imageProps, richHtml, srcFor } from '../lib/fixedPageRender';
@@ -329,10 +328,6 @@ const schema = {
       </div>
     </section>
   </article>
-
-  <div class="s26-band s26-band--mint">
-    <HomeTalk talk={talk} />
-  </div>
 
   <script>
     import { setupAutoRotatingTabs } from '../scripts/autoRotatingTabs';

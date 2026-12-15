@@ -216,7 +216,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
           </div>
           {partnerImage && (
             <div class="ps-partners__badge">
-              <img src={partnerImage} alt={partnerAlt} width="293" height="285" />
+              {/* Same Meta Business Partner art, cropped to the logo so it reads at the media size. */}
+              <img src="/images/pages/capabilities/partner-meta-business.png" alt={partnerAlt} width="411" height="169" loading="lazy" decoding="async" />
             </div>
           )}
         </div>
@@ -379,8 +380,10 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     background: #fff;
   }
   .ps-lead { font-weight: 700; }
-  .ps-partners__badge { width: min(100%, 16rem); }
-  .ps-partners__badge img { display: block; width: 100%; height: auto; }
+  /* Partner media follows the 696/606 media standard: full width, white frame, 16px radius. */
+  .ps-partners__grid { row-gap: 1.5rem; }
+  .ps-partners__badge { display: grid; place-items: center; box-sizing: border-box; width: 100%; aspect-ratio: 343 / 193; padding: 1.5rem; border-radius: 1rem; background: #fff; }
+  .ps-partners__badge img { display: block; width: min(100%, 13.75rem); height: auto; }
   .ps-close__copy { max-width: 46rem; }
   :global(.ps-page .home2-talk .home2-eyebrow:empty) { display: none; }
 
@@ -403,7 +406,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
       align-items: start;
     }
     .ps-hero__media { aspect-ratio: 606 / 341; }
-    .ps-partners__badge { justify-self: end; }
+    .ps-partners__badge { justify-self: stretch; aspect-ratio: 606 / 341; padding: 2.5rem; }
+    .ps-partners__badge img { width: min(100%, 21.25rem); }
   }
   .hero-art,
   [class$="hero__media"] { background: #fff; }

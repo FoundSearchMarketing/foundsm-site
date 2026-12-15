@@ -195,6 +195,13 @@ body.site-2026 main .capability-child__band-lead {
   color: #231f20;
 }
 
+/* .home2 a { color: inherit } would turn the label white on the black band. */
+.capability-child__band .capability-child__pill,
+.capability-child__band .capability-child__pill:hover,
+.capability-child__band .capability-child__pill:focus-visible {
+  color: #231f20;
+}
+
 /* What we run. Partnerships follows with no top padding, so the two share this gap. */
 .capability-child__run {
   scroll-margin-top: 5.5rem;

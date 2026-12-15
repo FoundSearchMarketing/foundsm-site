@@ -299,8 +299,8 @@ body.site-2026 main .capability-child__band-lead {
 
 .pH__split {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(1.5rem, 3vw, 2.75rem);
+  grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+  gap: 48px;
   align-items: start;
 }
 
@@ -333,7 +333,7 @@ body.site-2026 main .capability-child__band-lead {
 
 .pH__rail li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 7.25rem;
+  grid-template-columns: minmax(0, 1fr) 9rem;
   gap: 1.25rem;
   align-items: center;
   padding: 1.375rem 0.125rem;
@@ -385,7 +385,7 @@ body.site-2026 main .capability-child__band-lead {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: 7.25rem;
+  width: 9rem;
   aspect-ratio: 1;
   padding: 0.45rem;
   overflow: hidden;
@@ -646,7 +646,7 @@ body.site-2026 main .capability-child__band-lead {
   }
 
   .pH__rail li {
-    grid-template-columns: minmax(0, 1fr) 5.25rem;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
     gap: 0.875rem;
     padding: 1.125rem 0;
   }
@@ -669,7 +669,7 @@ body.site-2026 main .capability-child__band-lead {
   }
 
   .pH__badge {
-    width: 5.25rem;
+    width: 6.5rem;
   }
 }
 /* Card icon standard: white icon on a brand-green chip, inline with the heading. */

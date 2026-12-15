@@ -59,6 +59,8 @@ export const SECTION_EYEBROWS: Record<string, string> = {
   "webinar-body-title": "ABOUT THE WEBINAR",
   "webinar-takeaways-title": "TAKEAWAYS",
   "webinar-topics-title": "THE SESSION",
+  /* Sanity card grid on /lp/found-ai-meetup/ (deployed staging schema has no eyebrow field on cardGridBlock yet). */
+  "card-grid:Event details": "BEFORE YOU RSVP",
 };
 
 export function eyebrowFor(key: string): string {

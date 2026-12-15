@@ -151,12 +151,15 @@
 body.site-2026 main .capability-child__band-lead {
   margin: 0;
   color: #fff !important;
-  font-family: 'Poppins', sans-serif !important;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+  font-family: var(--font-heading) !important;
+  font-size: var(--s26-size-h2) !important;
+  font-weight: 900 !important;
+  font-stretch: 82%;
+  font-variation-settings: 'wdth' 82;
+  line-height: 1.05 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: uppercase !important;
+  text-wrap: balance;
 }
 
 .capability-child__band-aside {

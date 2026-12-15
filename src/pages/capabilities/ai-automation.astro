@@ -3,7 +3,6 @@ import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../components/modern/CtaPanel.astro';
-import HomeTalk from '../../components/home/HomeTalk.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { richHtml, richText } from '../../lib/fixedPageRender';
 import { tieLastWordsHtml } from '../../lib/noOrphans';
@@ -180,9 +179,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ai-aut
       />
     )}
 
-    <div class="s26-band s26-band--mint">
-      <HomeTalk talk={talk} />
-    </div>
   </div>
 </BaseLayout>
 

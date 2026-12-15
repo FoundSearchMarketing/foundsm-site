@@ -323,6 +323,18 @@ body.site-2026 main .modern-cta.s26-callout h2 {
   }
 }
 
+/* A band that only wraps the compact callout is the callout's black field,
+   so a page that ends on the callout (no talk form after it) stays black. */
+.s26-band--mint:has(> .modern-cta.s26-callout:only-child) {
+  background-color: var(--section-ink) !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+.s26-band--mint:has(> .modern-cta.s26-callout:only-child)::before {
+  content: none !important;
+}
+
 /* A green form cannot follow a green section. That section becomes black. */
 :is(
   .s26-band--mint:has(+ .s26-band > .home2-talk),

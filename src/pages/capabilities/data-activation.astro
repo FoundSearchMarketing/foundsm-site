@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DataActivationPage from '../../components/DataActivationPage.astro';
-import HomeTalk from '../../components/home/HomeTalk.astro';
 import { capabilityDetailPageQuery, homePageQuery, sanityClient } from '../../lib/sanity';
 import { defaultCapabilityDetailPages, mergeCapabilityDetailPageData } from '../../lib/fixedPageData';
 import { mergeHomePageData } from '../../lib/homePageData';
@@ -33,7 +32,4 @@ const schema = {
 
 <BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema}>
   <DataActivationPage page={page} />
-  <div class="s26-band s26-band--mint">
-    <HomeTalk talk={talk} />
-  </div>
 </BaseLayout>

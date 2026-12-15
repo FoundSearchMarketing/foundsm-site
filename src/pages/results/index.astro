@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LandingSections from '../../components/LandingSections.astro';
-import HomeTalk from '../../components/home/HomeTalk.astro';
 import { homePageQuery, landingPageBySlugQuery, sanityClient } from '../../lib/sanity';
 import { mergeHomePageData } from '../../lib/homePageData';
 import { mergeHomeV2Content } from '../../lib/homeV2Data';
@@ -39,9 +38,6 @@ const seoDescription = page?.seoDescription || '';
   hideFooter={page?.hideFooter}
 >
   <LandingSections sections={sections} path="/results/" />
-  <div class="s26-band s26-band--white">
-    <HomeTalk talk={talk} />
-  </div>
 </BaseLayout>
 
 <style>

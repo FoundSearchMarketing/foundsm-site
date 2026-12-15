@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MediaAsset from '../components/MediaAsset.astro';
 import HeroBreadcrumbs from '../components/HeroBreadcrumbs.astro';
-import HomeTalk from '../components/home/HomeTalk.astro';
 import CtaPanel from '../components/modern/CtaPanel.astro';
 import { approachPageQuery, homePageQuery, sanityClient } from '../lib/sanity';
 import { defaultApproachPageData, mergeApproachPageData } from '../lib/morePageData';
@@ -270,9 +269,6 @@ const schema = {
       layoutPreset="compact"
     />
 
-    <div class="s26-band s26-band--white">
-      <HomeTalk talk={talk} />
-    </div>
   </div>
 
   <script>

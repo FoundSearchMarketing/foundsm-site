@@ -381,7 +381,7 @@ export const defaultCapabilityDetailPages: Record<string, CapabilityDetailPageDa
       block("Found solves this by bringing together first-party data and insights from across your organization into one centralized, actionable system. This unified data feeds directly into ad platforms, powering advanced targeting, better lead quality, and more efficient scaling."),
       block("Through Found's proven process, we pull valuable data from every corner of your business to fuel smarter automation, reduce waste, and create a foundation for continuous, AI-powered growth."),
     ] },
-    cta: { title: "Let's Unlock Your Data's Potential", body: [block("In a world where everyone uses AI and data, it's too risky to fly blind. Clean, connected data fueling your systems and paid media is the only path to smarter growth. That's what we deliver.")], cta: { label: "Let's Chat Data", href: '/dataconnect/' } },
+    cta: { title: "Let's Unlock Your Data's Potential", body: [block("In a world where everyone uses AI and data, it's too risky to fly blind. Clean, connected data fueling your systems and paid media is the only path to smarter growth. That's what we deliver.")], cta: { label: "Let's Chat Data", href: '/contact-us/' } },
   },
   dataIntelligence: {
     seoTitle: 'Data & Analytics | Found Search Marketing',

@@ -35,6 +35,7 @@ const tabsTitle = tabsBlock?.title || 'Three enrollment problems that look the s
 const tabsLines = (tabsTitle.includes(' are not') ? tabsTitle.split(/(?=are not)/) : [tabsTitle])
   .map((item: string) => item.trim())
   .filter(Boolean);
+const tabsIntro = typeof tabsBlock?.subtitle === 'string' ? tabsBlock.subtitle.trim() : '';
 const tabs = (Array.isArray(tabsBlock?.tabs) ? tabsBlock.tabs : []).filter((tab: { title?: string }) => tab?.title);
 
 const logoHeading = logos?.heading || logos?.title || 'Institutions that trust Found';
@@ -116,6 +117,7 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
           <h2 id="he-tabs-title">
             {tabsLines.map((item: string, index: number) => <span class="he-line">{line(item, index)}</span>)}
           </h2>
+          {tabsIntro && <p class="he-tabs__intro">{tabsIntro}</p>}
           <div role="tablist" aria-label={tabsTitle}>
             {tabs.map((tab: { title: string }, index: number) => {
               const selected = index === 0;
@@ -356,6 +358,17 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
   .he-logos h2,
   .he-cards h2 {
     margin-bottom: 1.75rem;
+  }
+
+  /* Section intro: body text at the top of the tabs section, styled like the
+     section's body copy. */
+  .he-tabs__intro {
+    max-width: 40rem;
+    margin: -1rem 0 1.75rem;
+    color: #4a4547;
+    font-size: var(--s26-text-body);
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 
   .he-tabs__layout {

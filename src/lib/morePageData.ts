@@ -306,7 +306,7 @@ export const defaultTeamPageData: TeamPageData = {
   },
   statement: {
     lead: 'While many chase the next shiny idea, we stay focused, unapologetically ourselves.',
-    body: [block('Our clients have access to the people behind their brand. Unlike traditional agencies, Found is built to foster cross-functional expertise. Our integrated team structure breaks down silos and acts as a catalyst for client-focused strategy, deep analysis, and results-driven execution.')],
+    body: [block("Our clients have access to the people behind their brand. Unlike traditional agencies, Found's integrated team structure breaks down silos and acts as a catalyst for client-focused strategy, deep analysis, and results-driven execution.")],
   },
   leadership: {
     eyebrow: 'Setting Direction',

@@ -24,6 +24,10 @@ const heroTitle = hero?.title || '';
 const heroIntro = richHtml(hero?.intro);
 const heroImage = typeof hero?.image === 'string' ? hero.image : '';
 const heroAlt = hero?.imageAlt || '';
+// Megan (Dec 15): show the whole hero picture. The box takes the image's own aspect ratio
+// (read from the Sanity asset name, e.g. -1120x1120.webp) instead of cropping it to 606x341.
+const heroDims = heroImage.match(/-(\d+)x(\d+)\.[a-z]+(?:\?|$)/i);
+const heroImgHeight = heroDims ? Math.round((606 * Number(heroDims[2])) / Number(heroDims[1])) : 341;
 const heroCta = hero?.cta?.label && hero?.cta?.href ? hero.cta : null;
 
 const statementLead = statement?.lead || '';
@@ -78,7 +82,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/cus
           </div>
           {heroImage && (
             <div class="bld-hero__media">
-              <img src={heroImage} alt={heroAlt} width="606" height="341" />
+              <img src={heroImage} alt={heroAlt} width="606" height={heroImgHeight} />
             </div>
           )}
         </div>
@@ -174,8 +178,9 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/cus
   .bld-hero__text,
   .bld-sub,
   .bld-statement .bld-copy { max-width: 46rem; color: #4a4547; }
-  .bld-hero__media { width: 100%; aspect-ratio: 343 / 193; overflow: hidden; border-radius: 1rem; }
-  .bld-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Whole picture, no crop: the media box follows the image's own aspect ratio. */
+  .bld-hero__media { width: 100%; overflow: hidden; border-radius: 1rem; }
+  .bld-hero__media img { display: block; width: 100%; height: auto; }
   .bld-statement,
   .bld-list,
   .bld-steps { padding-block: var(--s26-section); }
@@ -227,7 +232,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/cus
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }
-    .bld-hero__media { aspect-ratio: 606 / 341; }
   }
 
   /* Tablet (700-1099): three build cards across were too narrow for the long

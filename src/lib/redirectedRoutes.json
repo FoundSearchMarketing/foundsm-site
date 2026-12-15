@@ -73,5 +73,15 @@
     "source": "/whitepapers/",
     "destination": "/whitepapers/first-party-data/",
     "permanent": true
+  },
+  {
+    "source": "/insights/modernize-your-data-architecture",
+    "destination": "/insights/modernize-your-data-architecture-webinar/",
+    "permanent": true
+  },
+  {
+    "source": "/insights/modernize-your-data-architecture/",
+    "destination": "/insights/modernize-your-data-architecture-webinar/",
+    "permanent": true
   }
 ]

@@ -734,13 +734,18 @@ body.site-2026 main .approach-partnerships__panel-copy p {
   margin-top: 1.25rem !important;
 }
 
+/* Statement lead: the same uppercase Archivo display heading as every other
+   under-hero callout (44px at 1440, 32px at 375). */
 body.site-2026 main .statement-band__lead {
-  font-family: 'Poppins', sans-serif !important;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
+  font-family: var(--font-heading) !important;
+  font-size: var(--s26-size-h2) !important;
+  font-weight: 900 !important;
+  font-stretch: 82%;
+  font-variation-settings: 'wdth' 82;
+  line-height: 1.05 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: uppercase !important;
+  text-wrap: balance;
 }
 
 body.site-2026 main .di-intelligence-card__tile h3 {

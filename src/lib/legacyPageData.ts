@@ -701,7 +701,7 @@ function buildDefaultLegacyPageData(definition: LegacyPageDefinition): LegacyPag
         heading: 'Activating First-Party Data for Revenue.',
         subheading: "Let's talk about bringing your first-party data directly to the ad platforms where growth happens.",
       },
-      body: [block(summary)],
+      body: [block("We're ready to learn about your business goals and find solutions that drive impact and profitable revenue. Whether it's smarter paid media, creative that converts, or clarity in your data, we're ready to sit on the same side of the table.")],
       form: {
         hubspotFormId: '77ee07f7-2567-46d2-9255-ff9e410fdf6a',
         acFormId: '8',

@@ -38,7 +38,6 @@ interface Props {
     title: string;
     body: string;
     bodyHtml?: string;
-    image?: ImageProps;
   };
   tabs: TabItem[];
   secondary: {
@@ -92,14 +91,8 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
 <section class="pc-work s26-band s26-band--mint" data-s26-pattern="paid" aria-labelledby={`${idPrefix}-work-heading`}>
   <div class="pc-work__inner">
-    {split.image && (
-      <figure class="pc-work__media">
-        <MediaAsset src={split.image.src} alt={split.image.alt || split.title || 'Performance creative workflow image'} width={split.image.width} height={split.image.height} loading="lazy" />
-      </figure>
-    )}
-
     <div class="pc-work__copy">
-      <div>
+      <div class="pc-work__head">
         <p class="pc-eyebrow">Performance Creative</p>
         <h2 id={`${idPrefix}-work-heading`}>{split.title}</h2>
       </div>
@@ -373,32 +366,12 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 
   .pc-work__inner {
     display: grid;
-    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: clamp(2rem, 4vw, 3rem);
     min-block-size: 0;
     inline-size: var(--s26-shell);
     margin-inline: auto;
-  }
-
-  .pc-work__media {
-    display: grid;
-    justify-self: start;
-    place-items: start;
-    width: max-content;
-    max-inline-size: 100%;
-    --media-asset-fit: contain;
-    --media-asset-inline-size: auto;
-  }
-
-  .pc-work__media :global(img) {
-    display: block;
-    width: auto;
-    height: auto;
-    max-block-size: 31.25rem;
-    max-inline-size: min(31.25rem, 100%);
-    object-fit: contain;
-    object-position: left center;
   }
 
   .pc-work__copy {
@@ -710,15 +683,6 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
       min-block-size: auto;
     }
 
-    .pc-work__media {
-      order: 1;
-    }
-
-    .pc-work__media :global(img) {
-      max-block-size: 15rem;
-      max-inline-size: 15rem;
-    }
-
     .pc-work__copy {
       order: 2;
     }
@@ -884,59 +848,35 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
     }
   }
 
-  /* How We Work: the band crops the wheel. On desktop the wheel runs to the
-     band's top and bottom edges, sized so each edge cuts 9% off it where the
-     column is wide enough (the wheel's lettering sits between 11% and 84%
-     of its height), so the copy,
-     not the wheel, sets the band height. Stacked, the band's top edge cuts
-     9% off it. The negative margins match the band padding set on
-     .s26-band in section-bands.css. */
-  .pc-work__media {
-    --hww-band-pad: clamp(3.25rem, 6vw, 5.5rem);
-  }
-
+  /* How We Work without the ecosystem wheel, which predates Data Activation
+     (Megan, 2026-12-15). Like the Higher Education header: eyebrow and heading
+     on the left, the copy on the right (696/606, 48px gap), its top level with
+     the heading. Tablets and phones stack them. */
   @media (min-width: 1025px) {
-    .pc-work__media {
-      container: hww-wheel / size;
-      position: relative;
-      align-self: stretch;
-      justify-self: stretch;
-      width: auto;
-      max-inline-size: none;
-      margin-block: calc(-1 * var(--hww-band-pad));
-      overflow: hidden;
+    .pc-work__copy {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      column-gap: 48px;
+      row-gap: 0;
+      align-items: start;
     }
 
-    .pc-work__media :global(img) {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: min(100cqw, 100cqh / 0.82);
-      height: auto;
-      aspect-ratio: 1;
-      max-inline-size: none;
-      max-block-size: none;
-      translate: 0 -50%;
+    .pc-work__head {
+      display: contents;
     }
-  }
 
-  /* Too narrow for a 9% cut at both edges (about 1025-1200px): fit the wheel
-     to the band edge to edge instead of shaving a sliver off it. */
-  @container hww-wheel (aspect-ratio < 1.2195) {
-    .pc-work__media :global(img) {
-      width: min(100cqw, 100cqh);
+    .pc-work__head > .pc-eyebrow {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .pc-work h2 {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .pc-work__copy > .pc-copy {
+      grid-column: 2;
+      grid-row: 2;
     }
   }
-
-  @media (max-width: 1024px) {
-    .pc-work__media {
-      margin-block-start: calc(-1 * var(--hww-band-pad));
-      overflow: hidden;
-    }
-
-    .pc-work__media :global(img) {
-      margin-block-start: calc(-0.09 * 15rem);
-    }
-  }
-
 </style>

@@ -27,7 +27,7 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} robots={page.robots} schema={schema} bodyClass="site-2026">
-  <section class="newsletter-page s26-band s26-band--mint" aria-labelledby="newsletter-title">
+  <section class="newsletter-page s26-band s26-band--white" aria-labelledby="newsletter-title">
     <div class="newsletter-shell">
       <HeroBreadcrumbs />
       <div class="newsletter-grid">
@@ -88,11 +88,13 @@ const schema = {
     line-height: 1.6;
   }
 
+  /* Like the contact page: a white band with the form on a pale green card,
+     white fields inside it. */
   .newsletter-form {
     min-width: 0;
     padding: clamp(1.25rem, 2.5vw, 1.75rem);
     border-radius: 1rem;
-    background: #fff;
+    background: var(--section-green, #eef1ec);
   }
 
   /* A short form: from 600px the fields sit two to a row (first name and
@@ -137,6 +139,7 @@ const schema = {
   .newsletter-form :global(select) {
     border: 1px solid #c9cec4 !important;
     border-radius: 0.625rem !important;
+    background: #fff !important;
     box-shadow: none !important;
   }
 

@@ -335,10 +335,11 @@ body.site-2026 main .modern-cta.s26-callout h2 {
   content: none !important;
 }
 
-/* A green form cannot follow a green section. That section becomes black. */
+/* A green form cannot follow a green section. That section becomes black.
+   A white (paper) form can, so it is left out. */
 :is(
-  .s26-band--mint:has(+ .s26-band > .home2-talk),
-  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+  .s26-band--mint:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk),
+  .s26-page:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk) > .s26-band--mint:last-child
 ) {
   background-color: var(--section-ink) !important;
   background-image: none !important;
@@ -346,22 +347,22 @@ body.site-2026 main .modern-cta.s26-callout h2 {
 }
 
 :is(
-  .s26-band--mint:has(+ .s26-band > .home2-talk),
-  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+  .s26-band--mint:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk),
+  .s26-page:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk) > .s26-band--mint:last-child
 )::before {
   content: none !important;
 }
 
 :is(
-  .s26-band--mint:has(+ .s26-band > .home2-talk),
-  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+  .s26-band--mint:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk),
+  .s26-page:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk) > .s26-band--mint:last-child
 ) :is(h1, h2, h3, h4, p, li):not([class*='eyebrow']) {
   color: #fff !important;
 }
 
 :is(
-  .s26-band--mint:has(+ .s26-band > .home2-talk),
-  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+  .s26-band--mint:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk),
+  .s26-page:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk) > .s26-band--mint:last-child
 ) :is(
   .modern-card,
   .proof-card--metric,
@@ -372,8 +373,8 @@ body.site-2026 main .modern-cta.s26-callout h2 {
 }
 
 :is(
-  .s26-band--mint:has(+ .s26-band > .home2-talk),
-  .s26-page:has(+ .s26-band > .home2-talk) > .s26-band--mint:last-child
+  .s26-band--mint:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk),
+  .s26-page:has(+ .s26-band:not(.s26-talk--paper) > .home2-talk) > .s26-band--mint:last-child
 ) :is(a.btn--dark, .btn--dark, a.btn--primary, .btn--primary) {
   background: #8dc63f !important;
   color: #231f20 !important;

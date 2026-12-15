@@ -13,8 +13,7 @@
   outline-offset: 3px;
 }
 
-.capability-child__band :focus-visible,
-.capability-child .cap-sib--parent :focus-visible {
+.capability-child__band :focus-visible {
   outline-color: var(--h2-green);
 }
 
@@ -471,81 +470,6 @@ body.site-2026 main .capability-child__band-lead {
 }
 
 /* Related capabilities. */
-.capability-child__relhead {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.capability-child__relhead .home2-head {
-  max-width: none;
-}
-
-.capability-child__related-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-}
-
-.cap-sib {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-  padding: 1.625rem;
-  background: #fff;
-  border: 1px solid var(--h2-line);
-  border-radius: var(--h2-radius);
-}
-
-.cap-sib h3 {
-  font-size: 1.3125rem;
-}
-
-.cap-sib h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.cap-sib h3 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.cap-sib p:not(.cap-sib__kicker) {
-  flex: 1;
-  margin: 0;
-  color: var(--h2-muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.cap-sib__kicker {
-  margin: 0;
-  color: var(--eyebrow);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.cap-sib--parent {
-  background: var(--h2-ink);
-  border-color: var(--h2-ink);
-}
-
-.capability-child .cap-sib--parent h3,
-.capability-child .cap-sib--parent p:not(.cap-sib__kicker) {
-  color: #fff;
-}
-
-.cap-sib--parent p.cap-sib__kicker {
-  color: var(--eyebrow);
-}
-
 .capability-child .more-2026 {
   align-self: flex-start;
   margin-top: auto;
@@ -554,20 +478,27 @@ body.site-2026 main .capability-child__band-lead {
 /* Light cards on a black band keep their own type. The band rule sets every
    heading and paragraph white, which hid the partner rail and the related
    cards. The parent card's kicker stays eyebrow green. */
-.capability-child .s26-band--ink .pH__rail .pH__label,
-.capability-child .s26-band--ink .cap-sib:not(.cap-sib--parent) h3 {
+.capability-child .s26-band--ink .pH__rail .pH__label {
   color: var(--h2-ink) !important;
 }
 
-.capability-child .s26-band--ink .pH__rail .pH__note,
-.capability-child .s26-band--ink .cap-sib:not(.cap-sib--parent) p:not(.cap-sib__kicker) {
+.capability-child .s26-band--ink .pH__rail .pH__note {
   color: var(--h2-muted) !important;
 }
 
-.capability-child .s26-band .cap-sib--parent .cap-sib__kicker {
-  color: var(--eyebrow) !important;
-  /* 12px flex gap + 2px = the 14px eyebrow-to-heading standard. */
-  margin-block-end: 0.125rem !important;
+/* Related capabilities: the homepage Practices cards (homepage-v2.css).
+   Card copy keeps the homepage muted gray; the band rule would set it ink.
+   On a black band the white cards keep their own dark type. */
+.capability-child .capability-child__related .home2-card__title {
+  color: var(--h2-ink) !important;
+}
+
+.capability-child .capability-child__related .home2-card__text {
+  color: var(--h2-muted) !important;
+}
+
+.capability-child .capability-child__related .home2-card .home2-more {
+  color: var(--h2-deep);
 }
 
 @media (max-width: 1024px) {
@@ -585,24 +516,14 @@ body.site-2026 main .capability-child__band-lead {
     gap: 1.5rem;
   }
 
-  .capability-child__related-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .wwr-head {
     align-items: start;
   }
 }
 
 @media (max-width: 700px) {
-  .capability-child__leaks,
-  .capability-child__related-grid {
+  .capability-child__leaks {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .capability-child__relhead {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .capability-child__band-lead {

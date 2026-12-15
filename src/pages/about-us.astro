@@ -128,37 +128,9 @@ const schema = {
     </section>
 
     <section class="about-who s26-band s26-band--mint" aria-labelledby="about-who-heading">
-      <div class="about-shell about-who__intro fade-in-up">
-        {page.who.eyebrow && <p class="about-eyebrow">{page.who.eyebrow}</p>}
-        <h2 id="about-who-heading">{page.who.heading}</h2>
-      </div>
-
-      <div class:list={['about-shell about-who__grid', { 'about-who__grid--text-only': !whoImage }]}>
-        <div class="about-who__copy fade-in-up">
-          <div set:html={aboutRichHtml(page.who.body)} />
-
-          {page.who.subheading && <h3>{page.who.subheading}</h3>}
-          <div class="credential-grid">
-            {credentials.map((credential) => (
-              <article class="credential-card">
-                <div class="credential-card__media">
-                  {credential.imageSrc && (
-                    <img
-                      src={credential.imageSrc}
-                      sizes="(max-width: 767px) 5rem, 6rem"
-                      alt={credential.alt || credential.text || 'Found credential'}
-                      loading="lazy"
-                    />
-                  )}
-                </div>
-                <p>{credential.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
+      <div class="about-shell about-who__body s26-text-media fade-in-up">
         {whoMedia && (
-          <div class="about-who__media fade-in-up">
+          <figure class="s26-text-media__media">
             <MediaAsset
               src={whoMedia.src}
               alt={whoMedia.alt || page.who.heading || 'Found team image'}
@@ -166,8 +138,30 @@ const schema = {
               height="1266"
               loading="lazy"
             />
-          </div>
+          </figure>
         )}
+        {page.who.eyebrow && <p class="about-eyebrow">{page.who.eyebrow}</p>}
+        <h2 id="about-who-heading">{page.who.heading}</h2>
+        <div class="about-who__text" set:html={aboutRichHtml(page.who.body)} />
+
+        {page.who.subheading && <h3>{page.who.subheading}</h3>}
+        <div class="credential-grid">
+          {credentials.map((credential) => (
+            <article class="credential-card">
+              <div class="credential-card__media">
+                {credential.imageSrc && (
+                  <img
+                    src={credential.imageSrc}
+                    sizes="(max-width: 767px) 5rem, 6rem"
+                    alt={credential.alt || credential.text || 'Found credential'}
+                    loading="lazy"
+                  />
+                )}
+              </div>
+              <p>{credential.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -571,7 +565,7 @@ const schema = {
       position: relative;
     }
 
-    .about-who__intro {
+    .about-who__body > h2 {
       margin-bottom: 2.625rem;
       text-align: start;
     }
@@ -586,7 +580,7 @@ const schema = {
       max-width: 52rem;
     }
 
-    .about-who__copy h3 {
+    .about-who__body > h3 {
       margin-top: 1.4rem;
       text-transform: none;
     }
@@ -1243,7 +1237,7 @@ const schema = {
         overflow: hidden;
       }
 
-      .about-who__intro {
+      .about-who__body > h2 {
         margin-bottom: 1.75rem;
       }
 
@@ -1259,7 +1253,7 @@ const schema = {
         margin-bottom: 0;
       }
 
-      .about-who__copy h3 {
+      .about-who__body > h3 {
         margin-top: 1.5rem;
       }
 

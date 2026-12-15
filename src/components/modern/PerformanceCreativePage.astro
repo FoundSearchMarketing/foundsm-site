@@ -179,38 +179,31 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
 )}
 
 <section class="pc-experience s26-band s26-band--ink" data-s26-pattern="paid" aria-labelledby={`${idPrefix}-experience-heading`}>
-  <div class="pc-experience__inner">
+  <div class="pc-experience__inner s26-text-media">
+    {secondary.image && (
+      <figure class="s26-text-media__media">
+        <MediaAsset src={secondary.image.src} alt={secondary.image.alt || secondary.title || 'Performance creative experience image'} width={secondary.image.width} height={secondary.image.height} loading="lazy" />
+      </figure>
+    )}
     <p class="pc-eyebrow">Landing Pages</p>
     <h2 id={`${idPrefix}-experience-heading`}>{secondary.title}</h2>
-
-    <div class="pc-experience__grid">
-      {secondary.image && (
-        <figure class="pc-experience__media">
-          <MediaAsset src={secondary.image.src} alt={secondary.image.alt || secondary.title || 'Performance creative experience image'} width={secondary.image.width} height={secondary.image.height} loading="lazy" />
-        </figure>
-      )}
-
-      <div class="pc-experience__copy">
-        {secondary.bodyHtml ? (
-          <div class="pc-copy pc-copy--light" set:html={secondary.bodyHtml} />
-        ) : (
-          <div class="pc-copy pc-copy--light">
-            {secondaryParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        )}
-
-        <div class="pc-experience__proof-list">
-          {cards.map((card) => (
-            <article class="pc-experience__proof">
-              {card.bodyHtml ? (
-                <p><strong>{cardTitle(card.title)}</strong> <span set:html={stripOuterParagraph(card.bodyHtml)} /></p>
-              ) : (
-                <p><strong>{cardTitle(card.title)}</strong> {card.body}</p>
-              )}
-            </article>
-          ))}
-        </div>
+    {secondary.bodyHtml ? (
+      <div class="pc-copy pc-copy--light pc-experience__intro" set:html={secondary.bodyHtml} />
+    ) : (
+      <div class="pc-copy pc-copy--light pc-experience__intro">
+        {secondaryParagraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
+    )}
+    <div class="pc-experience__proof-list s26-text-media__list">
+      {cards.map((card) => (
+        <article class="pc-experience__proof">
+          {card.bodyHtml ? (
+            <p><strong>{cardTitle(card.title)}</strong> <span set:html={stripOuterParagraph(card.bodyHtml)} /></p>
+          ) : (
+            <p><strong>{cardTitle(card.title)}</strong> {card.body}</p>
+          )}
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -628,6 +621,16 @@ const stripOuterParagraph = (value: string) => value.replace(/^<p>/, '').replace
   .pc-experience__proof-list {
     display: grid;
     gap: 1.25rem;
+    --s26-list-gap: 1.25rem;
+  }
+
+  /* Heading sits in the text column; the image floats beside it (shared .s26-text-media). */
+  .pc-experience h2 {
+    margin-block-end: 1.875rem;
+  }
+
+  .pc-experience__intro {
+    margin-block-end: 1.25rem;
   }
 
   .pc-experience__proof {

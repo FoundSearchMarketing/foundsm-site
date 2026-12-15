@@ -776,6 +776,20 @@ body.site-2026 main .s26-band:is(
   padding-block: var(--under-hero-callout-pad) !important;
 }
 
+/* Under-hero callouts: the paragraph sits vertically centred against the heading
+   at 641px and up. Phones keep the stacked layout. */
+@media (min-width: 641px) {
+  body.site-2026 main .s26-band:is(
+  .am-statement, .aa-statement, .ct-statement, .fpd-statement, .pgov-statement, .sst-statement,
+  .att-statement, .aud-statement, .dsc-statement, .rpt-statement, .ci-statement, .ps-statement,
+  .pg-statement, .adc-statement, .cro-statement, .lpd-statement, .hc-statement, .he-statement,
+  .life-statement, .bld-statement, .ev-statement, .capability-child__band, .capabilities-callout,
+  :has(> .statement-band)
+  ) :is([class*="-statement__grid"], .statement-band__inner, .capability-child__band-grid) {
+    align-items: center !important;
+  }
+}
+
 /* A hyphenated compound is never split across lines at its hyphen. */
 .keep-hyphen {
   white-space: nowrap;

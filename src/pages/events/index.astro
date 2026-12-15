@@ -8,6 +8,11 @@ import { richHtml, richText } from '../../lib/fixedPageRender';
 import { homeV2Content } from '../../lib/homeV2Content';
 import '../../styles/homepage-v2.css';
 
+/* Coming up, when no event is still ahead: one line and a button to the
+   newsletter signup. Edit the copy here. */
+const UPCOMING_EMPTY_TEXT = 'Nothing on the calendar right now. Join our mailing list and you will be the first to hear when our next event is announced.';
+const UPCOMING_EMPTY_CTA = { label: 'Join the Mailing List', href: '/newsletter/' };
+
 const page = await sanityClient.fetch(landingPageBySlugQuery, { slug: 'events' }).catch(() => null);
 const sections = Array.isArray(page?.sections) ? page.sections : [];
 const grids = sections.filter((section: { _type?: string }) => section._type === 'cardGridBlock');
@@ -38,11 +43,13 @@ const groupedEvents = groupEventsByDate(
 );
 const upcomingCards = groupedEvents.upcoming;
 const pastCards = groupedEvents.past;
-/* Band order: white hero, black statement, white upcoming (only while events are
-   still ahead), then past and learning alternate white/green so no two touch. */
-const hasUpcoming = Boolean(upcomingTitle && upcomingCards.length > 0);
-const pastBand = hasUpcoming ? 's26-band--mint' : 's26-band--white';
-const learningBand = hasUpcoming ? 's26-band--white' : 's26-band--mint';
+/* Band order: white hero, black statement, white Coming up (always shown; it
+   holds the mailing list line when no event is still ahead), green past,
+   white learning, black closing callout. */
+const showUpcoming = Boolean(upcomingTitle);
+const hasUpcoming = upcomingCards.length > 0;
+const pastBand = showUpcoming ? 's26-band--mint' : 's26-band--white';
+const learningBand = showUpcoming ? 's26-band--white' : 's26-band--mint';
 
 const learningTitle = learning?.title || '';
 const learningSubtitle = learning?.subtitle || '';
@@ -104,21 +111,28 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
       </section>
     )}
 
-    {hasUpcoming && (
+    {showUpcoming && (
       <section class="ev-list s26-band s26-band--white" aria-labelledby="ev-upcoming-title">
         <div class="ev-shell">
           <h2 id="ev-upcoming-title">{upcomingTitle}</h2>
           {upcomingSubtitle && <p class="ev-sub">{upcomingSubtitle}</p>}
-          <ul class="ev-cards ev-cards--upcoming">
-            {upcomingCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
-              <li>
-                {card.meta && <p class="ev-meta">{card.meta}</p>}
-                {card.title && <h3>{card.title}</h3>}
-                {card.lead && <p class="ev-lead">{card.lead}</p>}
-                {richHtml(card.body) && <div class="ev-copy" set:html={richHtml(card.body)} />}
-              </li>
-            ))}
-          </ul>
+          {hasUpcoming ? (
+            <ul class="ev-cards ev-cards--upcoming">
+              {upcomingCards.map((card: { title?: string; lead?: string; meta?: string; body?: unknown }) => (
+                <li>
+                  {card.meta && <p class="ev-meta">{card.meta}</p>}
+                  {card.title && <h3>{card.title}</h3>}
+                  {card.lead && <p class="ev-lead">{card.lead}</p>}
+                  {richHtml(card.body) && <div class="ev-copy" set:html={richHtml(card.body)} />}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="ev-empty">
+              <p>{UPCOMING_EMPTY_TEXT}</p>
+              <a class="btn btn--primary" href={UPCOMING_EMPTY_CTA.href}>{UPCOMING_EMPTY_CTA.label}</a>
+            </div>
+          )}
         </div>
       </section>
     )}
@@ -235,6 +249,13 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     text-transform: uppercase;
   }
   .ev-lead { font-weight: 700; }
+  .ev-empty {
+    display: grid;
+    justify-items: start;
+    gap: 1.375rem;
+    max-width: 46rem;
+  }
+  .ev-empty p { margin: 0; color: #231f20; text-wrap: pretty; }
   .ev-page :global(.s26-band--ink) .ev-copy,
   .ev-page :global(.s26-band--ink) .ev-copy :is(p, a, span) { color: #fff; }
 

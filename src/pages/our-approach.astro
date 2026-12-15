@@ -236,7 +236,7 @@ const schema = {
                     </div>
                     {tab.media && (
                       <div class="approach-vip__panel-logo">
-                        <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} loading="lazy" decoding="async" />
+                        <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="128" height="128" loading="lazy" decoding="async" />
                       </div>
                     )}
                   </div>
@@ -1007,12 +1007,12 @@ const schema = {
       border-inline-start: 1px solid #e3e6e1;
     }
 
+    /* A fixed box, so the lazy-loaded logo never shifts the page. */
     .approach-vip__panel-logo img {
       display: block;
-      inline-size: auto;
-      block-size: auto;
-      max-inline-size: min(100%, 13rem);
-      max-block-size: 8rem;
+      inline-size: 8rem;
+      block-size: 8rem;
+      max-inline-size: 100%;
       object-fit: contain;
     }
 
@@ -1079,7 +1079,8 @@ const schema = {
       }
 
       .approach-vip__panel-logo img {
-        max-block-size: 5rem;
+        inline-size: 5rem;
+        block-size: 5rem;
       }
     }
 

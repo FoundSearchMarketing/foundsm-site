@@ -4,6 +4,7 @@ import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
 import { landingPageBySlugQuery, sanityClient } from '../../../lib/sanity';
 import { richHtml, richText } from '../../../lib/fixedPageRender';
+import { keepHyphenatedHtml } from '../../../lib/noOrphans';
 import { homeV2Content } from '../../../lib/homeV2Content';
 import '../../../styles/homepage-v2.css';
 
@@ -40,7 +41,7 @@ const exploreText = asText(explore?.body);
 const exploreCta = explore?.cta?.label && explore?.cta?.href ? explore.cta : null;
 
 const statementLead = statement?.lead || '';
-const statementBody = richHtml(statement?.body);
+const statementBody = keepHyphenatedHtml(richHtml(statement?.body));
 
 const freeTitle = freeTools?.title || '';
 const freeSubtitle = freeTools?.subtitle || '';
@@ -100,8 +101,20 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
       </div>
     </section>
 
+    {statementLead && (
+      <section class="tls-statement s26-band s26-band--ink" aria-labelledby="tls-statement-title">
+        <div class="tls-shell tls-statement__grid">
+          <h2 id="tls-statement-title">{statementLead}</h2>
+          <div class="tls-statement__copy">
+            {statementBody && <div class="tls-copy" set:html={statementBody} />}
+            <a class="btn btn--primary" href="/contact-us/">Let's Talk</a>
+          </div>
+        </div>
+      </section>
+    )}
+
     {libraryTitle && (
-      <section class="tls-list s26-band s26-band--mint" aria-labelledby="tls-library-title">
+      <section class="tls-list s26-band s26-band--white" aria-labelledby="tls-library-title">
         <div class="tls-shell">
           <h2 id="tls-library-title">{libraryTitle}</h2>
           {librarySubtitle && <p class="tls-sub">{librarySubtitle}</p>}
@@ -124,18 +137,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
           )}
         </div>
       </section>
-    )}
-
-    {statementLead && (
-      <CtaPanel
-        title={statementLead}
-        bodyHtml={statementBody || undefined}
-        ctaLabel="Let's Talk"
-        ctaHref="/contact-us/"
-        theme="dark"
-        align="split"
-        layoutPreset="compact"
-      />
     )}
 
     {freeTitle && (
@@ -211,11 +212,12 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     gap: 0.875rem;
     min-width: 0;
   }
+  /* Under-hero callout: the same split as every other under-hero callout. */
   .tls-statement__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.875rem;
     min-width: 0;
   }
   .tls-statement__grid .btn {
@@ -282,7 +284,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
     background: #fff;
     color: #231f20;
   }
-  .s26-band--mint .tls-meta {
+  .tls-list .tls-meta {
     color: #8dc63f !important;
     margin-bottom: calc(14px - 0.5rem);
     font-size: 0.8125rem !important;
@@ -304,7 +306,6 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
   @media (max-width: 899px) {
     .tls-hero__grid--split,
     .tls-split__grid--media { gap: 1.5rem; }
-    .tls-statement__grid { grid-template-columns: 1fr; gap: 1.25rem; }
   }
 
   @media (min-width: 700px) {
@@ -314,7 +315,8 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/resources/tools/';
 
   @media (min-width: 900px) {
     .tls-hero__grid--split,
-    .tls-split__grid--media {
+    .tls-split__grid--media,
+    .tls-statement__grid {
       grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
       gap: 48px;
     }

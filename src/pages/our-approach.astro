@@ -239,6 +239,7 @@ const schema = {
                   </span>
                 )}
                 <span class="approach-vip__tab-label">{tailSplit(tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.label)[1]}</span></span>
+                <span class="approach-vip__tab-progress" aria-hidden="true"></span>
               </button>
             ))}
           </div>
@@ -298,6 +299,9 @@ const schema = {
   </div>
 
   <script>
+    import { setupAutoRotatingTabs } from '../scripts/autoRotatingTabs';
+    import { createRailProgressFill } from '../scripts/railProgressFill';
+
     (() => {
       const root = document.querySelector('.approach-page');
       if (!root) return;
@@ -312,8 +316,10 @@ const schema = {
         }));
       }
 
-      // VIP Access: logo tabs. Unselected panels keep hidden="until-found", and
-      // beforematch selects the tab whose panel the browser is about to reveal.
+      // VIP Access: logo tabs that advance on their own, like the site's other
+      // progress tabs (every 5 seconds; a click or arrow key stops it on that
+      // partner). Unselected panels keep hidden="until-found", and beforematch
+      // selects (and stops on) the tab whose panel the browser reveals.
       const vip = root.querySelector('[data-approach-vip]');
       if (vip) {
         const tabs = Array.from(vip.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -328,8 +334,16 @@ const schema = {
           });
           if (focus) tabs[index].focus();
         };
+        const progress = createRailProgressFill({
+          bars: () => Array.from(vip.querySelectorAll('.approach-vip__tab[aria-selected="true"] .approach-vip__tab-progress')),
+          keyframes: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          pseudoElement: '::before',
+        });
         tabs.forEach((tab, index) => {
-          tab.addEventListener('click', () => select(index));
+          tab.addEventListener('click', () => {
+            progress.cancel();
+            select(index);
+          });
           tab.addEventListener('keydown', (event) => {
             const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
               : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
@@ -338,10 +352,20 @@ const schema = {
                     : -1;
             if (next < 0) return;
             event.preventDefault();
+            progress.cancel();
             select(next, true);
           });
         });
-        panels.forEach((panel, index) => panel.addEventListener('beforematch', () => select(index)));
+        // A click stops the rotation, so a find-in-page or jump-to-text match
+        // keeps the reader on the partner they were sent to.
+        panels.forEach((panel, index) => panel.addEventListener('beforematch', () => tabs[index].click()));
+        setupAutoRotatingTabs({
+          root: vip,
+          tabs,
+          activate: (tab) => select(tabs.indexOf(tab)),
+          onIntervalStart: progress.start,
+          onIntervalPause: progress.pause,
+        });
       }
     })();
   </script>
@@ -968,6 +992,38 @@ const schema = {
 
     .approach-vip__tab[aria-selected='true'] {
       border-color: #8dc63f;
+    }
+
+    /* Read-timer under the selected tile, in the gap above the panel: it fills
+       while the tabs advance on their own and stays full once someone picks a
+       partner. */
+    .approach-vip__tab {
+      position: relative;
+    }
+
+    .approach-vip__tab-progress {
+      position: absolute;
+      inset-inline: 0.75rem;
+      inset-block-end: calc(-0.375rem - 4px);
+      block-size: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(141, 198, 63, 0.45);
+      visibility: hidden;
+    }
+
+    .approach-vip__tab[aria-selected='true'] .approach-vip__tab-progress {
+      visibility: visible;
+    }
+
+    .approach-vip__tab-progress::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: #8dc63f;
+      transform: scaleX(1);
+      transform-origin: left;
     }
 
     .approach-vip__tab:focus-visible {

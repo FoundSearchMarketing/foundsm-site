@@ -1,6 +1,7 @@
 ---
 import { resolveSeo, type JsonLd } from '../lib/seo';
 import { enableThirdPartyScripts } from '../lib/thirdPartyScripts';
+import { forceNoindex, NON_PRODUCTION_ROBOTS } from '../lib/robotsPolicy';
 
 interface Props {
   title?: string;
@@ -47,7 +48,7 @@ const {
 <title>{seo.title}</title>
 
 {seo.description && <meta name="description" content={seo.description} />}
-<meta name="robots" content={seo.robots} />
+<meta name="robots" content={forceNoindex ? NON_PRODUCTION_ROBOTS : seo.robots} />
 
 <link rel="canonical" href={seo.canonical} />
 <link rel="icon" href="/favicon.ico" sizes="any" />

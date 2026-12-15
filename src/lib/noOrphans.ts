@@ -52,3 +52,19 @@ export function tieLastWordsHeadingsHtml(
     return open + tied + close;
   });
 }
+
+/**
+ * Keeps a hyphenated compound ("call-to-revenue", "first-party") whole so a
+ * line can never break after its hyphen. Text is unchanged: each compound in
+ * the text nodes of rendered HTML is wrapped in a .keep-hyphen span
+ * (white-space: nowrap). Tags and attributes are left alone.
+ */
+const COMPOUND = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu;
+
+export function keepHyphenatedHtml(html: string): string {
+  if (typeof html !== 'string' || !html) return html;
+  return html
+    .split(/(<[^>]*>)/)
+    .map((part) => (part.startsWith('<') ? part : part.replace(COMPOUND, (word) => `<span class="keep-hyphen">${word}</span>`)))
+    .join('');
+}

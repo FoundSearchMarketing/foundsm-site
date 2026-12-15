@@ -741,6 +741,11 @@ body.site-2026 main .approach-partnerships__panel-copy p {
   margin-top: 1.25rem !important;
 }
 
+/* A hyphenated compound is never split across lines at its hyphen. */
+.keep-hyphen {
+  white-space: nowrap;
+}
+
 /* Statement lead: the same uppercase Archivo display heading as every other
    under-hero callout (44px at 1440, 32px at 375). */
 body.site-2026 main .statement-band__lead {

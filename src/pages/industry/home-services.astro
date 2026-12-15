@@ -150,7 +150,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
       </div>
     </section>
 
-    <section class="hs-proof s26-band s26-band--white" aria-labelledby="hs-proof-title">
+    <section class="hs-proof s26-band s26-band--mint" aria-labelledby="hs-proof-title">
       <div class="hs-shell">
         <h2 id="hs-proof-title">{proofTitle}</h2>
         <ul class="hs-proof__grid">
@@ -386,26 +386,38 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     gap: 1.25rem;
   }
 
+  /* Proof stats, option B: white cards on the solid homepage green band. */
+  .hs-proof__grid li {
+    padding: 1.75rem 1.5rem 1.625rem;
+    border: 1px solid #e3e6e1;
+    border-top: 6px solid #8dc63f;
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(35, 31, 32, 0.06);
+  }
+
   .hs-proof__value {
     margin: 0;
     color: #231f20;
-    font-family: 'Archivo', sans-serif;
-    font-size: 1.75rem !important;
-    font-weight: 900;
+    font-family: 'Archivo', sans-serif !important;
+    font-size: 3.25rem !important;
+    font-weight: 900 !important;
     font-stretch: 82%;
     font-variation-settings: 'wdth' 82;
     letter-spacing: 0.005em;
-    line-height: 1 !important;
+    line-height: 0.95 !important;
     text-transform: uppercase;
   }
 
   .hs-proof__grid li p:last-child {
-    margin-top: 0.25rem;
+    margin-top: 0.875rem;
+    color: #231f20;
     font-size: 0.8125rem !important;
     font-weight: 600;
     letter-spacing: 0.12em;
     line-height: 1.4 !important;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 
   .hs-proof__value strong {
@@ -424,6 +436,10 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/industry/home-servi
     .hs-problems__grid,
     .hs-proof__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hs-proof__value {
+      font-size: 4rem !important;
     }
   }
 

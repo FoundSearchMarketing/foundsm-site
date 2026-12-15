@@ -124,36 +124,30 @@ const stripDuplicateTitle = (title: string, body: string) => {
   </section>
 
   <section class="di-analytics s26-band s26-band--mint" aria-labelledby="di-analytics-heading">
-    <div class="di-analytics__inner">
+    <div class="di-analytics__inner s26-text-media">
+      {analyticsImage && (
+        <figure class="s26-text-media__media">
+          <MediaAsset
+            src={analyticsImage.src}
+            alt={analyticsImage.alt || page.secondarySplit?.heading || 'Data analytics image'}
+            width={analyticsImage.width}
+            height={analyticsImage.height}
+            loading="lazy"
+          />
+        </figure>
+      )}
       <p class="di-eyebrow">Beyond Dashboards</p>
       <h2 id="di-analytics-heading">{page.secondarySplit?.heading}</h2>
-
-      <div class="di-analytics__content">
-        <div class="di-analytics__copy">
-          <div class="di-analytics__intro" set:html={richHtml(page.secondarySplit?.body)} />
-          <div class="di-analytics__list">
-            {analyticsCards.map((card) => {
-              const continuation = stripDuplicateTitle(card.title, card.body);
-              return (
-                <p>
-                  <strong>{card.title}</strong>{continuation ? ` ${continuation}` : ''}
-                </p>
-              );
-            })}
-          </div>
-        </div>
-
-        {analyticsImage && (
-          <div class="di-analytics__media">
-            <MediaAsset
-              src={analyticsImage.src}
-              alt={analyticsImage.alt || page.secondarySplit?.heading || 'Data analytics image'}
-              width={analyticsImage.width}
-              height={analyticsImage.height}
-              loading="lazy"
-            />
-          </div>
-        )}
+      <div class="di-analytics__intro" set:html={richHtml(page.secondarySplit?.body)} />
+      <div class="di-analytics__list s26-text-media__list">
+        {analyticsCards.map((card) => {
+          const continuation = stripDuplicateTitle(card.title, card.body);
+          return (
+            <p>
+              <strong>{card.title}</strong>{continuation ? ` ${continuation}` : ''}
+            </p>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -467,6 +461,15 @@ const stripDuplicateTitle = (title: string, body: string) => {
 
   .di-analytics__intro {
     margin-bottom: 1.25rem;
+  }
+
+  /* Heading sits in the text column; the image floats beside it (shared .s26-text-media). */
+  .di-analytics h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .di-analytics__list {
+    --s26-list-gap: 1rem;
   }
 
   .di-analytics__list {

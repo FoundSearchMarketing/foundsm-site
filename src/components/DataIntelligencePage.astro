@@ -341,8 +341,9 @@ const stripDuplicateTitle = (title: string, body: string) => {
     line-height: 1.05;
   }
 
+  /* 14px: the site's subtitle spacing under a section heading (homepage sections). */
   .di-intelligence__header > p {
-    margin: 0.5rem 0 0;
+    margin: 0.875rem 0 0;
     color: #231f20;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -391,7 +392,9 @@ const stripDuplicateTitle = (title: string, body: string) => {
     line-height: 1.1;
   }
 
+  /* 10px: matches the homepage card title-to-body gap (.home2-card__body). */
   .di-intelligence-card__body {
+    margin-block-start: 0.625rem;
     color: #231f20;
     font-size: 1.0625rem;
     line-height: 1.6;

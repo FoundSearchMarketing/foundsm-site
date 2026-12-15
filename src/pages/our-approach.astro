@@ -56,6 +56,26 @@ const tailSplit = (text = '') => {
   return words.length > 2 ? [`${words.slice(0, -2).join(' ')} `, words.slice(-2).join(' ')] : ['', String(text)];
 };
 const partnershipCount = (index: number) => `${String(index + 1).padStart(2, '0')} / ${String(partnershipTabs.length).padStart(2, '0')}`;
+// The partner logo files are square canvases with a lot of empty space around
+// the mark (the Microsoft badge fills a third of its file, OneTrust a sixth).
+// These are the visible marks as fractions of each file, measured from the
+// files and keyed by Sanity asset id (derived from the file's contents, so the
+// same in every dataset), so the panel can show the mark itself at full size.
+// A logo that is not listed keeps the plain square box.
+const logoMarks: Record<string, { x: number; y: number; w: number; h: number; aspect: number }> = {
+  d18db23f9d4ca25e2357d18888aeb0996cc9be9f: { x: 0.1195, y: 0.1158, w: 0.7509, h: 0.7684, aspect: 1.005 }, // Google Marketing Platform
+  '417073c3e4c1e0d0ce67f89eaf2bc49369a20185': { x: 0.039, y: 0.32, w: 0.9221, h: 0.36, aspect: 2.63 }, // Microsoft Advertising
+  '9529644588aa9f912dc3e53a82c7f3bf63bcd8f2': { x: 0.1365, y: 0.1158, w: 0.7338, h: 0.7684, aspect: 0.982 }, // Google Partner
+  c45c7449c299bda9611125612cbb1bdeeec58291: { x: 0.1126, y: 0.3509, w: 0.7782, h: 0.3368, aspect: 2.375 }, // Meta Business Partner
+  '25f9e1932c2f05778d9f74cbd642bd51425ac87a': { x: 0.0519, y: 0.4062, w: 0.8985, h: 0.1898, aspect: 4.733 }, // OneTrust
+};
+const logoMarkStyle = (src?: string) => {
+  const id = src?.match(/\/([0-9a-f]{40})-\d+x\d+\.\w+/)?.[1];
+  const mark = id ? logoMarks[id] : undefined;
+  return mark
+    ? `--mark-aspect: ${mark.aspect}; --mark-w: ${(1 / mark.w).toFixed(4)}; --mark-h: ${(1 / mark.h).toFixed(4)}; --mark-x: ${(mark.x / mark.w).toFixed(4)}; --mark-y: ${(mark.y / mark.h).toFixed(4)}`
+    : undefined;
+};
 const linesFor = (value?: string, fallback: string[] = []) => value?.split('\n').filter(Boolean) || fallback;
 const heroHeadingLines = linesFor(page.hero.heading);
 const introHeadingLines = linesFor(page.intro.heading, page.intro.headingLines);
@@ -235,7 +255,13 @@ const schema = {
                     </div>
                     {tab.media && (
                       <div class="approach-vip__panel-logo">
-                        <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="128" height="128" loading="lazy" decoding="async" />
+                        {logoMarkStyle(tab.media.src) ? (
+                          <span class="approach-vip__mark" style={logoMarkStyle(tab.media.src)}>
+                            <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="128" height="128" loading="lazy" decoding="async" />
+                          </span>
+                        ) : (
+                          <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="128" height="128" loading="lazy" decoding="async" />
+                        )}
                       </div>
                     )}
                   </div>
@@ -1003,8 +1029,29 @@ const schema = {
       border-inline-start: 1px solid #e3e6e1;
     }
 
-    /* A fixed box, so the lazy-loaded logo never shifts the page. */
-    .approach-vip__panel-logo img {
+    /* The visible mark, trimmed from its file's empty canvas and scaled to the
+       column: up to 18rem wide or 9.5rem tall. The box is sized before the
+       lazy-loaded image arrives, so the page never shifts. */
+    .approach-vip__mark {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: var(--mark-aspect);
+      inline-size: min(100%, 18rem, calc(9.5rem * var(--mark-aspect)));
+    }
+
+    .approach-vip__mark img {
+      position: absolute;
+      inset-inline-start: calc(-100% * var(--mark-x));
+      inset-block-start: calc(-100% * var(--mark-y));
+      inline-size: calc(100% * var(--mark-w));
+      block-size: calc(100% * var(--mark-h));
+      max-inline-size: none;
+      max-block-size: none;
+    }
+
+    /* A logo without a measured mark keeps a fixed square box. */
+    .approach-vip__panel-logo > img {
       display: block;
       inline-size: 8rem;
       block-size: 8rem;
@@ -1074,7 +1121,11 @@ const schema = {
         padding: 1.25rem;
       }
 
-      .approach-vip__panel-logo img {
+      .approach-vip__mark {
+        inline-size: min(100%, 15rem, calc(5.5rem * var(--mark-aspect)));
+      }
+
+      .approach-vip__panel-logo > img {
         inline-size: 5rem;
         block-size: 5rem;
       }

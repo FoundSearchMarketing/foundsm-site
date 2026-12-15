@@ -216,7 +216,7 @@ const schema = {
               >
                 {tab.media && (
                   <span class="approach-vip__logo">
-                    <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} width="56" height="56" loading="lazy" decoding="async" />
+                    <img src={tab.media.src} alt="" width="56" height="56" loading="lazy" decoding="async" />
                   </span>
                 )}
                 <span class="approach-vip__tab-label">{tailSplit(tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.label)[1]}</span></span>
@@ -228,10 +228,17 @@ const schema = {
             <div class="approach-vip__panels">
               {partnershipTabs.map((tab, index) => {
                 const panelCopy = (
-                  <div class="approach-vip__panel-inner">
-                    <span class="approach-vip__count">{partnershipCount(index)}</span>
-                    <h3>{tailSplit(tab.heading || tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.heading || tab.label)[1]}</span></h3>
-                    <div class="approach-vip__body" set:html={tieLastWordsHtml(richHtml(tab.body), 30)} />
+                  <div class:list={['approach-vip__panel-inner', { 'approach-vip__panel-inner--solo': !tab.media }]}>
+                    <div class="approach-vip__panel-copy">
+                      <span class="approach-vip__count">{partnershipCount(index)}</span>
+                      <h3>{tailSplit(tab.heading || tab.label)[0]}<span class="approach-vip__keep">{tailSplit(tab.heading || tab.label)[1]}</span></h3>
+                      <div class="approach-vip__body" set:html={tieLastWordsHtml(richHtml(tab.body), 30)} />
+                    </div>
+                    {tab.media && (
+                      <div class="approach-vip__panel-logo">
+                        <img src={tab.media.src} alt={tab.media.alt || tab.label || 'Partnership image'} loading="lazy" decoding="async" />
+                      </div>
+                    )}
                   </div>
                 );
                 // Astro renders a dynamic `hidden` as a bare boolean, so the
@@ -246,15 +253,6 @@ const schema = {
                   </section>
                 );
               })}
-            </div>
-
-            <div class="approach-vip__cta">
-              <h3>
-                {(page.partnerships.ctaHeadingLines || []).map((line, index, all) => (
-                  <Fragment>{index > 0 && <br />}{index === all.length - 1 ? tieLastWords(line, 24) : line}</Fragment>
-                ))}
-              </h3>
-              {page.partnerships.cta?.label && page.partnerships.cta?.href && <a class="btn btn--primary btn--lg" href={page.partnerships.cta.href}>{page.partnerships.cta.label}</a>}
             </div>
           </div>
         </div>
@@ -980,18 +978,42 @@ const schema = {
     }
 
     .approach-vip__panel-row {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       margin-block-start: 0.75rem;
       border: 1px solid #e3e6e1;
       border-radius: 1rem;
       background: #fff;
     }
 
-    /* Padding sits on the inner box: a hidden="until-found" panel keeps its own
-       box, so it must have none of its own to take no space. */
+    /* A hidden="until-found" panel keeps its own box, so the panel itself has
+       no padding; the copy and the logo cell inside it carry the spacing.
+       The selected partner's logo sits in the right column. */
     .approach-vip__panel-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .approach-vip__panel-inner--solo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .approach-vip__panel-copy {
       padding: 1.75rem;
+    }
+
+    .approach-vip__panel-logo {
+      display: grid;
+      place-items: center;
+      padding: 1.75rem;
+      border-inline-start: 1px solid #e3e6e1;
+    }
+
+    .approach-vip__panel-logo img {
+      display: block;
+      inline-size: auto;
+      block-size: auto;
+      max-inline-size: min(100%, 13rem);
+      max-block-size: 8rem;
+      object-fit: contain;
     }
 
     .approach-vip__panel h3 {
@@ -1002,16 +1024,6 @@ const schema = {
       color: #8dc63f;
       font: 600 0.75rem / 1.4 'Poppins', sans-serif;
       letter-spacing: 0.08em;
-    }
-
-    .approach-vip__cta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1rem;
-      padding: 1.75rem;
-      border-inline-start: 1px solid #e3e6e1;
     }
 
     @media (max-width: 1023px) {
@@ -1031,11 +1043,11 @@ const schema = {
     }
 
     @media (max-width: 899px) {
-      .approach-vip__panel-row {
+      .approach-vip__panel-inner {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .approach-vip__cta {
+      .approach-vip__panel-logo {
         border-inline-start: 0;
         border-block-start: 1px solid #e3e6e1;
       }
@@ -1061,9 +1073,13 @@ const schema = {
         aspect-ratio: 1;
       }
 
-      .approach-vip__panel-inner,
-      .approach-vip__cta {
+      .approach-vip__panel-copy,
+      .approach-vip__panel-logo {
         padding: 1.25rem;
+      }
+
+      .approach-vip__panel-logo img {
+        max-block-size: 5rem;
       }
     }
 

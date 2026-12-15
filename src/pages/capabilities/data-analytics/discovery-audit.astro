@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro';
 import CtaPanel from '../../../components/modern/CtaPanel.astro';
@@ -96,6 +97,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {findingsTitle && (
       <section class="dsc-list s26-band s26-band--white" aria-labelledby="dsc-findings-title">
         <div class="dsc-shell">
+          {eyebrowFor('dsc-findings-title') && <p class="home2-eyebrow">{eyebrowFor('dsc-findings-title')}</p>}
           <h2 id="dsc-findings-title">{findingsTitle}</h2>
           {findingsSubtitle && <p class="dsc-sub">{findingsSubtitle}</p>}
           <ul class="dsc-cards">

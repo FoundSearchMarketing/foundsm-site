@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { tieLastWords } from '../../lib/noOrphans';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
@@ -110,7 +111,10 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
     <section class="he-tabs s26-band s26-band--white" aria-labelledby="he-tabs-title">
       <div class="he-shell">
         <div class="he-tabs__head">
-          <h2 id="he-tabs-title">{tieLastWords(tabsTitle, 24)}</h2>
+          <div>
+            {eyebrowFor('he-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('he-tabs-title')}</p>}
+            <h2 id="he-tabs-title">{tieLastWords(tabsTitle, 24)}</h2>
+          </div>
           {tabsIntro && <p class="he-tabs__intro">{tabsIntro}</p>}
         </div>
         <ol class="he-tabs__cards">
@@ -138,6 +142,7 @@ const line = (value: string, index: number) => (index > 0 ? ` ${value}` : value)
 
     <section class="he-cards s26-band s26-band--white" aria-labelledby="he-cards-title">
       <div class="he-shell">
+        {eyebrowFor('he-cards-title') && <p class="home2-eyebrow">{eyebrowFor('he-cards-title')}</p>}
         <h2 id="he-cards-title">{tieLastWords(cardsTitle)}</h2>
         <ul class="he-cards__grid">
           {cards.map((card: { title?: string; lead?: string; body?: unknown }) => (

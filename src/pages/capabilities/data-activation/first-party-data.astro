@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
@@ -139,6 +140,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {tabsTitle && (
       <section class={`fpd-tabs s26-band ${bandTone.tabs}`} aria-labelledby="fpd-tabs-title">
         <div class="fpd-shell">
+          {eyebrowFor('fpd-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('fpd-tabs-title')}</p>}
           <h2 id="fpd-tabs-title">{tabsTitle}</h2>
           {tabsSubtitle && <p class="fpd-tabs__sub">{tabsSubtitle}</p>}
           <div class="fpd-tabs__layout" data-fpd-tabs>
@@ -211,6 +213,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {creativeTitle && (
       <section class={`fpd-creative s26-band ${bandTone.creative}`} aria-labelledby="fpd-creative-title">
         <div class="fpd-shell">
+          {eyebrowFor('fpd-creative-title') && <p class="home2-eyebrow">{eyebrowFor('fpd-creative-title')}</p>}
           <h2 id="fpd-creative-title">{creativeTitle}</h2>
           <ul class="fpd-creative__grid">
             {creativeCards.map((card: { title?: string; lead?: string; body?: unknown }) => (

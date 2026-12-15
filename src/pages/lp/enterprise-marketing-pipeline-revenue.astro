@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import MediaAsset from '../../components/MediaAsset.astro';
@@ -141,6 +142,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
         <div class="emr-shell">
           <div class="emr-tabs__layout" data-emr-tabs>
             <div class="emr-tabs__nav">
+              {eyebrowFor('emr-tabs-title') && <p class="home2-eyebrow">{eyebrowFor('emr-tabs-title')}</p>}
               <h2 id="emr-tabs-title">{tabsTitle}</h2>
               {tabsSubtitle && <p class="emr-sub">{tie(tabsSubtitle)}</p>}
               <div role="tablist" aria-label={tabsTitle}>
@@ -196,6 +198,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     {answersTitle && (
       <section class="emr-list s26-band s26-band--white" aria-labelledby="emr-answers-title">
         <div class="emr-shell">
+          {eyebrowFor('emr-answers-title') && <p class="home2-eyebrow">{eyebrowFor('emr-answers-title')}</p>}
           <h2 id="emr-answers-title">{answersTitle}</h2>
           {answersSubtitle && <p class="emr-sub">{tie(answersSubtitle)}</p>}
           <ul class="emr-cards emr-cards--three">
@@ -214,6 +217,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/lp/enterprise-marke
     {practiceTitle && (
       <section class="emr-list s26-band s26-band--mint" aria-labelledby="emr-practice-title">
         <div class="emr-shell">
+          {eyebrowFor('emr-practice-title') && <p class="home2-eyebrow">{eyebrowFor('emr-practice-title')}</p>}
           <h2 id="emr-practice-title">{practiceTitle}</h2>
           {practiceSubtitle && <p class="emr-sub">{tie(practiceSubtitle)}</p>}
           <ul class="emr-cards emr-cards--four">

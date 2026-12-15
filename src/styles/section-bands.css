@@ -940,5 +940,26 @@ body.site-2026 main .industry-logos li img {
   .s26-text-media {
     grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
     gap: 48px;
+
+/* Grids that already space their children: the eyebrow margin is trimmed so
+   the eyebrow-to-heading gap stays 14px (home logos grid 28px). */
+.home2 .home2-logos > p.home2-eyebrow {
+  margin-bottom: -0.875rem !important;
+}
+
+/* LP tab sections: the eyebrow sits in the tab nav grid, which already gaps
+   14px on phones and becomes display: contents with a fixed panel row from 900px. */
+body.site-2026 main :is(.emr-tabs__nav, .epm-tabs__nav, .ers-tabs__nav, .pmc-tabs__nav) > p.home2-eyebrow {
+  margin-bottom: 0 !important;
+}
+
+@media (min-width: 900px) {
+  body.site-2026 main :is(.emr-tabs__nav, .epm-tabs__nav, .ers-tabs__nav, .pmc-tabs__nav) > p.home2-eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 0.875rem !important;
+  }
+
+  body.site-2026 main :is(.emr-tabs__layout, .epm-tabs__layout, .ers-tabs__layout, .pmc-tabs__layout):has(p.home2-eyebrow) :is(.emr-tabs__panels, .epm-tabs__panels, .ers-tabs__panels, .pmc-tabs__panels) {
+    grid-row: 4 !important;
   }
 }

@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro'
 import CtaPanel from '../../components/modern/CtaPanel.astro';
@@ -103,6 +104,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/ad-acc
     {watchTitle && (
       <section class="am-watch s26-band s26-band--white" aria-labelledby="am-watch-title">
         <div class="am-shell">
+          {eyebrowFor('am-watch-title') && <p class="home2-eyebrow">{eyebrowFor('am-watch-title')}</p>}
           <h2 id="am-watch-title">{watchTitle}</h2>
           <ul class="am-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (

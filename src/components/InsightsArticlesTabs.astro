@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../lib/sectionEyebrows';
 interface ArticleTab {
   label: string;
   filter: string;
@@ -33,6 +34,7 @@ const normalizedTabs = tabs.map((tab, index) => ({
 >
   <header class="insights-articles-tabs__intro" data-source-section="2816d29">
     <div class="insights-articles-tabs__inner">
+      {eyebrowFor('insights-articles-tabs-heading') && <p class="home2-eyebrow">{eyebrowFor('insights-articles-tabs-heading')}</p>}
       <h2
         class="insights-articles-tabs__title"
         id="insights-articles-tabs-heading"

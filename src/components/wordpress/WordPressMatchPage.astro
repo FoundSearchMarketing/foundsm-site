@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { legacyUploadAsset, normalizeLegacyAssetUrl } from '../../lib/legacyAssets';
 import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import CtaPanel from '../modern/CtaPanel.astro';
@@ -254,6 +255,7 @@ const firstPartyBullets = [
     </section>
     <section class="wp-safelist-steps s26-band s26-band--mint" aria-labelledby="safelist-steps-title">
       <div class="wp-shell">
+        {eyebrowFor('safelist-steps-title') && <p class="home2-eyebrow">{eyebrowFor('safelist-steps-title')}</p>}
         <h2 id="safelist-steps-title">How to Safelist Our Emails</h2>
         <div class="wp-safelist-columns">
           {safelistColumns.map((column) => (
@@ -295,6 +297,7 @@ const firstPartyBullets = [
     </section>
     <section class="wp-insights s26-band s26-band--mint" aria-labelledby="thanks-insights-title">
       <div class="wp-shell">
+        {eyebrowFor('thanks-insights-title') && <p class="home2-eyebrow">{eyebrowFor('thanks-insights-title')}</p>}
         <h2 id="thanks-insights-title">Curious? Dive Into Our Latest Insights Below.</h2>
         <div class="wp-insights-grid">
           {insightPosts.map((post) => (
@@ -343,6 +346,7 @@ const firstPartyBullets = [
     <section class="wp-first-party-body s26-band s26-band--mint" aria-labelledby="first-party-gain">
       <div class="wp-first-party-body__grid wp-first-party-body__grid--media">
         <div class="wp-first-party-copy">
+          {eyebrowFor('first-party-gain') && <p class="home2-eyebrow">{eyebrowFor('first-party-gain')}</p>}
           <h2 id="first-party-gain">What You'll Gain</h2>
           <p>Marketers, revenue leaders, and technical operators will walk away with a deep understanding of:</p>
           <ul class="wp-first-party-gains">
@@ -364,6 +368,7 @@ const firstPartyBullets = [
     <section class="wp-first-party-body s26-band s26-band--white" aria-labelledby="first-party-who">
       <div class="wp-first-party-body__grid wp-first-party-body__grid--copy">
         <div class="wp-first-party-copy">
+          {eyebrowFor('first-party-who') && <p class="home2-eyebrow">{eyebrowFor('first-party-who')}</p>}
           <h2 id="first-party-who">Who This Is For</h2>
           <p>This resource is designed for <strong>Revenue Operations, Marketing Operations, Data Engineering, and Paid Media leaders</strong> who need more than conceptual advice and recognize the need for a detailed architectural plan.</p>
           <p>If you're responsible for scaling revenue, improving measurement, or modernizing your marketing infrastructure, this white paper will give you the strategic clarity and technical depth required to build an AI-ready organization.</p>
@@ -1526,6 +1531,11 @@ const firstPartyBullets = [
 
   .wp-first-party-copy h2:not(:first-child) {
     margin-block-start: 2.5rem;
+  }
+
+  /* An eyebrow above the heading sets the 14px gap; the heading drops its top margin. */
+  .wp-first-party-copy .home2-eyebrow + h2 {
+    margin-top: 0;
   }
 
   .wp-first-party-copy p,

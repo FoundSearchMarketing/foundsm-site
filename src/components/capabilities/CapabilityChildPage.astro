@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { cardIconSrc } from '../../lib/cardIconWeight';
 import { tieLastWords, tieLastWordsHtml } from '../../lib/noOrphans';
 /*
@@ -227,6 +228,7 @@ const relatedBackButton = shownTone('related') === 'ink' ? 'btn--primary' : 'btn
         <div class="home2-shell">
           {grid.title && (
             <div class="home2-head capability-child__grid-title">
+              {eyebrowFor(titleId) && <p class="home2-eyebrow">{eyebrowFor(titleId)}</p>}
               <h2 id={titleId}>{grid.title}</h2>
               {grid.subtitle && <p>{grid.subtitle}</p>}
             </div>

@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import { cardIconSrc } from '../../../lib/cardIconWeight';
 import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -113,6 +114,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/paid-m
     {budgetTitle && (
       <section class="pg-budget s26-band s26-band--white" aria-labelledby="pg-budget-title">
         <div class="pg-shell">
+          {eyebrowFor('pg-budget-title') && <p class="home2-eyebrow">{eyebrowFor('pg-budget-title')}</p>}
           <h2 id="pg-budget-title">{budgetTitle}</h2>
           <ul class="pg-budget__grid">
             {budgetCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string }) => (

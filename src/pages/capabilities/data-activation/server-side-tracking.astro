@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../../lib/sectionEyebrows';
 import { tieLastWords } from '../../../lib/noOrphans';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../../components/HeroBreadcrumbs.astro'
@@ -108,6 +109,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/capabilities/data-a
     {watchTitle && (
       <section class="sst-watch s26-band s26-band--white" aria-labelledby="sst-watch-title">
         <div class="sst-shell">
+          {eyebrowFor('sst-watch-title') && <p class="home2-eyebrow">{eyebrowFor('sst-watch-title')}</p>}
           <h2 id="sst-watch-title">{watchTitle}</h2>
           <ul class="sst-watch__grid">
             {watchCards.map((card: { title?: string; lead?: string; body?: unknown; icon?: string; imageAlt?: string }) => (

@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import { legacyUploadAsset, normalizeLegacyAssetUrl } from '../../lib/legacyAssets';
 import HeroBreadcrumbs from '../HeroBreadcrumbs.astro';
 import type { InsightResourcePage } from '../../lib/insightResourceContent';
@@ -29,6 +30,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
     <section class="resource-listing s26-band s26-band--mint" aria-labelledby="resource-listing-title">
       <div class="resource-listing__inner">
         <header class="resource-listing__header">
+          {eyebrowFor('resource-listing:' + Astro.url.pathname) && <p class="home2-eyebrow">{eyebrowFor('resource-listing:' + Astro.url.pathname)}</p>}
           <h2 id="resource-listing-title">{page.sectionTitle}</h2>
         </header>
 
@@ -88,7 +90,10 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 
     <section class="webinar-body s26-band s26-band--mint" aria-label="Webinar details">
       <div class="webinar-body__inner webinar-body__split">
-        <h2>{page.bodyHeading}</h2>
+        <div class="webinar-body__head">
+          {eyebrowFor('webinar-body-title') && <p class="home2-eyebrow">{eyebrowFor('webinar-body-title')}</p>}
+          <h2>{page.bodyHeading}</h2>
+        </div>
         <div class="webinar-body__copy">
           {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
@@ -97,6 +102,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 
     <section class="webinar-takeaways s26-band s26-band--white" aria-labelledby="webinar-takeaways-title">
       <div class="webinar-body__inner">
+        {eyebrowFor('webinar-takeaways-title') && <p class="home2-eyebrow">{eyebrowFor('webinar-takeaways-title')}</p>}
         <h2 id="webinar-takeaways-title">{page.takeawayHeading}</h2>
         <p class="webinar-takeaways__intro"><strong>{page.takeawayIntro}</strong></p>
         <ul class="webinar-cards webinar-cards--takeaways">
@@ -114,6 +120,7 @@ const resourceImage = (src: string | undefined) => normalizeLegacyAssetUrl(src) 
 
     <section class="webinar-topics s26-band s26-band--mint" aria-labelledby="webinar-topics-title">
       <div class="webinar-body__inner">
+        {eyebrowFor('webinar-topics-title') && <p class="home2-eyebrow">{eyebrowFor('webinar-topics-title')}</p>}
         <h2 id="webinar-topics-title">{page.topicsHeading}</h2>
         <ul class="webinar-cards webinar-cards--topics">
           {page.topics.map((item) => (

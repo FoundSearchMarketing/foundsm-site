@@ -1,4 +1,5 @@
 ---
+import { eyebrowFor } from '../../lib/sectionEyebrows';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroBreadcrumbs from '../../components/HeroBreadcrumbs.astro';
 import CtaPanel from '../../components/modern/CtaPanel.astro';
@@ -114,6 +115,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     {showUpcoming && (
       <section class="ev-list s26-band s26-band--mint" aria-labelledby="ev-upcoming-title">
         <div class="ev-shell">
+          {eyebrowFor('ev-upcoming-title') && <p class="home2-eyebrow">{eyebrowFor('ev-upcoming-title')}</p>}
           <h2 id="ev-upcoming-title">{upcomingTitle}</h2>
           {upcomingSubtitle && <p class="ev-sub">{upcomingSubtitle}</p>}
           {hasUpcoming ? (
@@ -140,6 +142,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     {pastTitle && (
       <section class:list={['ev-list', 's26-band', pastBand]} aria-labelledby="ev-past-title">
         <div class="ev-shell">
+          {eyebrowFor('ev-past-title') && <p class="home2-eyebrow">{eyebrowFor('ev-past-title')}</p>}
           <h2 id="ev-past-title">{pastTitle}</h2>
           {pastSubtitle && <p class="ev-sub">{pastSubtitle}</p>}
           <ul class="ev-cards ev-cards--past">
@@ -159,6 +162,7 @@ const canonical = page?.canonicalUrl || 'https://foundsm.com/events/';
     {learningTitle && (
       <section class:list={['ev-list', 's26-band', learningBand]} aria-labelledby="ev-learning-title">
         <div class="ev-shell">
+          {eyebrowFor('ev-learning-title') && <p class="home2-eyebrow">{eyebrowFor('ev-learning-title')}</p>}
           <h2 id="ev-learning-title">{learningTitle}</h2>
           {learningSubtitle && <p class="ev-sub">{learningSubtitle}</p>}
           <ul class="ev-cards ev-cards--learning">

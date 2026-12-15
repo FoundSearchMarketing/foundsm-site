@@ -565,6 +565,11 @@ const schema = {
       position: relative;
     }
 
+    /* Crop toward the lower wall art so the blue portrait sits out of frame. */
+    .about-who__body > .s26-text-media__media :global(img) {
+      object-position: center 76%;
+    }
+
     .about-who__body > h2 {
       margin-bottom: 2.625rem;
       text-align: start;

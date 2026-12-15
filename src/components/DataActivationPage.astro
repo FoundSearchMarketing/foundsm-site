@@ -12,6 +12,12 @@ interface Props {
 const { page } = Astro.props;
 const heroImage = imageProps(page.hero, 'eager');
 const taskCards = cardsFor(page.primaryCards?.cards);
+/* Why It's Needed image: the AI Automation illustration (data layer, model,
+   automation), with the alt text it carries on the AI Automation page. */
+const whyImage = {
+  src: '/images/pages/data-activation/ai-driven-marketing.webp',
+  alt: 'Illustration of a three-layer stack, data layer, model and automation, with live automations and the share of conversions reaching the model',
+};
 
 const taskText = (value?: string) => (value || '').trim();
 const actionItems = taskCards.length === 4
@@ -72,9 +78,14 @@ const secondActionColumn = actionItems.slice(3);
   {page.statement && (
     <section class="da-why s26-band s26-band--white" aria-labelledby="data-activation-why-heading">
       <div class="da-why__inner">
-        <p class="da-eyebrow">AI-Driven Marketing</p>
-        <h2 id="data-activation-why-heading">{page.statement.lead}</h2>
-        <div class="da-why__panel" set:html={richHtml(page.statement.body)} />
+        <div class="da-why__copy">
+          <p class="da-eyebrow">AI-Driven Marketing</p>
+          <h2 id="data-activation-why-heading">{page.statement.lead}</h2>
+          <div class="da-why__panel" set:html={richHtml(page.statement.body)} />
+        </div>
+        <div class="da-why__media">
+          <MediaAsset src={whyImage.src} alt={whyImage.alt} width="1212" height="1212" loading="lazy" />
+        </div>
       </div>
     </section>
   )}
@@ -222,6 +233,38 @@ const secondActionColumn = actionItems.slice(3);
 
   .da-why h2 {
     color: #231f20;
+  }
+
+  /* Why It's Needed: copy left, the illustration right (696/606, 48px gap), its
+     top level with the eyebrow. Tablets and phones stack it after the copy. */
+  .da-why__inner {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .da-why__media {
+    overflow: hidden;
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    background: #f7f7f5;
+    --media-asset-inline-size: 100%;
+    --media-asset-block-size: 100%;
+    --media-asset-fit: cover;
+    --media-asset-radius: 1rem;
+  }
+
+  @media (min-width: 1025px) {
+    .da-why__inner {
+      grid-template-columns: minmax(0, 696fr) minmax(0, 606fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+
+    .da-why__media {
+      max-inline-size: none;
+    }
   }
 
   .da-why__panel {

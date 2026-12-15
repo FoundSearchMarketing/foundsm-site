@@ -1,7 +1,6 @@
-/* Section eyebrows added Dec 15, 2026 (drafts pending Megan's approval).
+/* Section eyebrows added Dec 15, 2026 (wording approved by Megan Dec 15, 2026).
    Keyed by the section H2 id (or a page-specific key). Edit the text here. */
 export const SECTION_EYEBROWS: Record<string, string> = {
-  "home2-logos-title": "CLIENTS",
   "am-watch-title": "TWO ACCOUNTS",
   "aa-watch-title": "AI PROJECTS",
   "aa-shipped-title": "SHIPPED AI",

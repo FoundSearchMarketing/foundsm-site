@@ -5,7 +5,6 @@ import LatestPostsSection from '../components/LatestPostsSection.astro';
 import InsightsArticlesTabs from '../components/InsightsArticlesTabs.astro';
 import InsightsArticleCards from '../components/InsightsArticleCards.astro';
 import InsightsPagination from '../components/InsightsPagination.astro';
-import HomeTalk from '../components/home/HomeTalk.astro';
 import { getAllBlogCategories, getAllBlogPosts, toInsightsArticleCards, toLatestPostCards, type BlogPost } from '../lib/blogPosts';
 import { defaultInsightsPageData, mergeInsightsPageData } from '../lib/insightsPageData';
 import { homeV2Content } from '../lib/homeV2Content';
@@ -93,9 +92,6 @@ const schema = {
     </InsightsArticleCards>
     </section>
 
-    <div class="s26-band s26-band--mint">
-      <HomeTalk talk={homeV2Content.talk} />
-    </div>
     </div>
 
 </BaseLayout>

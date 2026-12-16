@@ -52,7 +52,7 @@ const imageAlt = (item: { imageAlt?: string; alt?: string; title?: string } = {}
   item.imageAlt || item.alt || fallback.imageAlt || fallback.alt || item.title || fallback.title || '';
 
 const heroImage = mediaSrc(page.hero, defaults.hero);
-const splitImage = '/images/pages/capabilities/performance-media-ecosystem.webp';
+const splitImage = '/images/pages/capabilities/performance-media-ecosystem-v2.webp';
 const tabs = mergeIndexed(page.featureTabs?.tabs, defaults.featureTabs?.tabs).map((tab, index) => {
   const fallback = defaults.featureTabs?.tabs[index] || {};
   return {
